@@ -1,0 +1,7 @@
+id,name,vent_moyen_beaufort,vent_max_beaufort,nb_releves,vent_max_moyen_ms,part_vent_fort
+drake,Passage de Drake,3.95,8,20,11.29,0.301
+shetland,Shetland du Sud,3.6,6,5,8.53,0.12
+gerlache-nord,Gerlache nord et Trinity,3.0,4,4,5.44,0.013
+errera,"Errera, Andvord et Paradise",1.89,3,9,5.49,0.009
+neumayer,Chenal Neumayer (Port Lockroy),2.0,2,4,6.33,0.011
+penola,Lemaire et Penola,2.25,4,4,6.83,0.019

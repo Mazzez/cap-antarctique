@@ -1,0 +1,33 @@
+id,name,type,latitude,longitude,zone_id,no_fiche,revision,source
+barrientos,Barrientos Island,site,-62.4,-59.7833,shetland,2,2013,https://guidelines.ats.aq/GuideLinePDF/194171b7-fa4d-440a-b73f-ceb443a9bd16/2018-12-04%20Aitcho-e.pdf
+cuverville,Cuverville Island,site,-64.6833,-62.6333,errera,3,2013,https://guidelines.ats.aq/GuideLinePDF/0f0b44b5-6b96-42af-b88e-dfdf5944fe7b/3_Cuverville_2018_e.pdf
+jougla,Jougla Point,site,-64.8333,-63.5,neumayer,4,2013,https://guidelines.ats.aq/GuideLinePDF/168cbdd8-56ae-45ad-8682-cdb7196f754e/4_Jougla_2019_e.pdf
+goudier,Goudier Island (Port Lockroy),site,-64.8167,-63.4833,neumayer,5,2006,https://guidelines.ats.aq/GuideLinePDF/3f501547-1981-40f2-b8ce-1d84ff31a76d/5_Goudier_2018_e.pdf
+hannah,Hannah Point,site,-62.65,-60.6167,shetland,6,2013,https://guidelines.ats.aq/GuideLinePDF/d84cdccc-6a2a-4fc2-81f4-841af179724c/6_Hannah_2018_e.pdf
+neko,Neko Harbour,site,-64.8333,-62.55,errera,7,2025,https://guidelines.ats.aq/GuideLinePDF/6ccbefc1-85af-495a-bf56-5f9a25253623/7_Neko_2025_e.pdf
+petermann,Petermann Island,site,-65.1667,-64.1667,penola,9,2013,https://guidelines.ats.aq/GuideLinePDF/ec310aa8-bccd-493d-9773-22f9cee801d9/9_Petermann_2019_e%20rev.pdf
+pleneau,Pléneau Island,site,-65.1,-64.0667,penola,10,2013,https://guidelines.ats.aq/GuideLinePDF/07966a2e-f6d2-4794-b9df-13a89c6985fa/10_Pleneau_2018_e.pdf
+yankee,Yankee Harbour,site,-62.5333,-59.7833,shetland,12,2019,https://guidelines.ats.aq/GuideLinePDF/0c5e1c26-65e5-4c4e-8404-4ee640145d52/12_Yankee_2019_e.pdf
+whalers,Whalers Bay (Deception Island),site,-62.9833,-60.5667,shetland,17,2018,https://guidelines.ats.aq/GuideLinePDF/30c44ada-60be-404c-9665-331b79c81ecf/17_Whalers_2018_e%20rev.pdf
+half-moon,Half Moon Island,site,-62.59,-59.9203,shetland,18,2019,https://guidelines.ats.aq/GuideLinePDF/d31a8aaf-cc8b-4d3b-9215-9b0e661bf70c/18_Half_2019_e_rev1.pdf
+baily,Baily Head (Deception Island),site,-62.9667,-60.5,shetland,19,2013,https://guidelines.ats.aq/GuideLinePDF/b509e543-a156-4ac7-a824-c2503b2a3d85/19_Baily_2018_e.pdf
+telefon,Telefon Bay (Deception Island),site,-62.9242,-60.6631,shetland,20,2018,https://guidelines.ats.aq/GuideLinePDF/37dd76bd-0441-4276-aed0-39223d6caf87/20_Telefon_2019_e%20rev.pdf
+wordie,Wordie House (Winter Island),site,-65.25,-64.2667,penola,22,2009,https://guidelines.ats.aq/GuideLinePDF/51f71ba9-5fe1-414d-ba20-29960053b2ab/22_Wordie_2022_e.pdf
+danco,Danco Island,site,-64.7333,-62.6,errera,27,2013,https://guidelines.ats.aq/GuideLinePDF/8e21f6da-0c45-45d4-b122-5dd99603f0d6/27_Danco_2018_e.pdf
+damoy,Damoy Point,site,-64.8167,-63.5167,neumayer,29,2026,https://guidelines.ats.aq/GuideLinePDF/e0e86762-d9a9-4309-8fe2-0ef6c7dfc6d2/29_Damoy_2026_e.pdf
+mikkelsen,D'Hainaut Island (Mikkelsen Harbour),site,-63.9,-60.7833,gerlache-nord,33,2012,https://guidelines.ats.aq/GuideLinePDF/6f3ff17e-bb52-45ea-b540-c7e35a826eef/33_D'Hainaut_2018_e%20rev.pdf
+charcot,Port Charcot (Booth Island),site,-65.0667,-64.0333,penola,34,2012,https://guidelines.ats.aq/GuideLinePDF/4b0e4a3c-f1ec-418a-9b32-5a23e99d7bdd/34_Charcot_2018_e%20rev.pdf
+pendulum,Pendulum Cove (Deception Island),site,-62.9333,-60.6,shetland,35,2018,https://guidelines.ats.aq/GuideLinePDF/1f36044a-88e6-4ac3-a10b-c764d1981949/35_Pendulum_2018_e%20rev.pdf
+orne-harbour,Orne Harbour,site,-64.6333,-62.55,errera,36,2013,https://guidelines.ats.aq/GuideLinePDF/70e0928b-4e64-4c02-9f85-3ce207ce2304/36_OrneHarbour_2018_e.pdf
+orne-islands,Orne Islands,site,-64.65,-62.6667,errera,37,2013,https://guidelines.ats.aq/GuideLinePDF/00ea9d54-7fa8-456f-b1af-410abbf3c130/37_OrneIslands_2018_e.pdf
+yalour,Yalour Islands,site,-65.2333,-64.1667,penola,39,2016,https://guidelines.ats.aq/GuideLinePDF/62033379-6fb8-4d8a-b527-cb46041b0538/39_Yalour_2018_e%20rev.pdf
+georges,Georges Point (Rongé Island),site,-64.6667,-62.6667,errera,41,2018,https://guidelines.ats.aq/GuideLinePDF/5e1e8f70-0dc7-45dd-b98f-790894d57f3a/41_Georges_2018_e%20rev.pdf
+portal,Portal Point,site,-64.5,-61.7667,gerlache-nord,42,2018,https://guidelines.ats.aq/GuideLinePDF/6d7ca336-859f-473e-bd55-3ad8fd4b3edb/42_Portal_2018_e.pdf
+girard,Girard Bay,lieu,-65.1333,-64.0,penola,,,"SCAR Composite Gazetteer, n° 109032"
+paradise,Paradise Harbour,lieu,-64.85,-62.9,errera,,,"SCAR Composite Gazetteer, n° 110496"
+leith,Leith Cove,lieu,-64.8667,-62.8,errera,,,"SCAR Composite Gazetteer, n° 109789"
+recess,Recess Cove,lieu,-64.5,-61.5167,gerlache-nord,,,"SCAR Composite Gazetteer, n° 110815"
+foyn,Foyn Harbour,lieu,-64.55,-62.0167,gerlache-nord,,,"SCAR Composite Gazetteer, n° 108898"
+elephant-point,Elephant Point (Livingston Island),lieu,-62.6924,-60.8573,shetland,,,"SCAR Composite Gazetteer, n° 108660"
+hovgaard,Hovgaard Island,lieu,-65.1333,-64.1167,penola,,,"SCAR Composite Gazetteer, n° 109398"
+ushuaia,Ushuaia,port,-54.8167,-68.3,drake,,,"World Port Index (NGA), n° 13980"

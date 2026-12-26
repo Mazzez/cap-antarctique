@@ -1,0 +1,5 @@
+id,name,passagers_max,longueur_m,largeur_m,tirant_eau_m,vitesse_noeuds,classe_glace,vitesse_max_noeuds,puissance_kw,source
+plancius,M/V Plancius,108,89,14.5,5,10.5,1D,12,2714,https://oceanwide-expeditions.com/our-fleet/m-v-plancius
+ortelius,M/V Ortelius,108,90.95,17.2,5.4,10.5,UL1,,,https://oceanwide-expeditions.com/our-fleet/m-v-ortelius
+hondius,M/V Hondius,170,107.6,17.6,5.3,15,PC6,15,4200,https://oceanwide-expeditions.com/our-fleet/m-v-hondius
+nansen,MS Fridtjof Nansen,490,140,23.6,,15,PC6,,,https://travelhx.com/en/ships/fridtjof-nansen

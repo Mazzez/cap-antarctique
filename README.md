@@ -1,0 +1,78 @@
+# Cap Antarctique
+
+Planifier une croisière d'expédition en Antarctique : voir le plus d'espèces possible, avec le moins de carburant possible, sans enfreindre une seule règle.
+
+Projet de recherche opérationnelle, 2e année, ESSAI (2026-2027).
+
+## Le résultat
+
+![Vrai voyage et plan du modèle](resultats/carte_voyages.png)
+
+Avec autant d'escales que le vrai voyage du Plancius, le modèle fait 69 milles de moins (4,6 %) et passe de 14 à 16 espèces. Les hypothèses et les limites sont dans [modele/MODELE.md](modele/MODELE.md).
+
+## Le graphe
+
+```mermaid
+graph LR
+  Ship -->|SAILS| Route
+  Route -->|HAS_LEG| Leg
+  Leg -->|DEPARTS_FROM / ARRIVES_AT| Port["Port (dont LandingSite)"]
+  Leg -->|CROSSES| WeatherZone
+  Port -->|IN_ZONE| WeatherZone
+  Regulation -->|APPLIES_TO| Port
+  Regulation -->|APPLIES_TO| WeatherZone
+  Ship -->|SUBJECT_TO| Regulation
+  Leg -->|SUBJECT_TO| Regulation
+  Species -->|LIVES_AT| Port
+  HistoricSite -->|LOCATED_AT| Port
+  Port -->|SEA_ROUTE| Port
+  Ship -->|HAS_SCENARIO| Scenario
+  Scenario -->|VISITS| Port
+  Scenario -->|SHOWS| Species
+```
+
+## Lancer le projet
+
+Il faut une base Neo4j Aura et son fichier d'identifiants, copié ici sous le nom `.env` (modèle : `.env.example`).
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python graphe/charger.py       # charge les données, puis les contrôle
+python modele/exemple.py       # l'exemple à trois sites
+python modele/planifier.py     # cherche les meilleurs voyages, écrit les scénarios
+python graphe/interroger.py    # lance les requêtes Q1 à Q7
+```
+
+## Lancer le site
+
+Il faut Node 20.9 ou plus.
+
+```bash
+cd web
+cp ../.env .env.local    # les identifiants Neo4j, lus seulement par le serveur
+npm install
+npm run dev              # puis ouvrir http://localhost:3000
+```
+
+Le site lit Neo4j à chaque visite. Si la base ne répond pas, il affiche `web/data/secours.json`. Pour refaire cette copie, site lancé et base en marche : `npm run secours`.
+
+Sur Vercel : importer ce dépôt, choisir `web` comme « Root Directory », et ajouter les quatre variables de `.env.example`.
+
+## Les dossiers
+
+| Dossier | Rôle |
+|---|---|
+| `donnees/` | Les données et leurs [sources](donnees/SOURCES.md) |
+| `graphe/charger.py` | Remplit Neo4j et contrôle le résultat |
+| `graphe/requetes.cypher` | Sept requêtes : sites compatibles, règles sur la route, zones sensibles, entrées du modèle, site de remplacement, espèces rares, scénarios |
+| `graphe/captures.cypher` | Quatre vues du graphe |
+| `graphe/CAPTURES.md` | Deux captures, et ce qu'on y remarque |
+| `modele/` | Le modèle, l'exemple à trois sites et leurs [explications](modele/MODELE.md) |
+| `web/` | Le site : carte, voyages, programme, fiche des navires (Next.js) |
+| `resultats/` | Les scénarios (copie de secours) et la carte |
+
+## Aide de l'IA
+
+Ce projet est réalisé avec l'aide de Claude (Anthropic). La part de l'IA est déclarée dans le rendu.

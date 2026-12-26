@@ -1,0 +1,17 @@
+id,route_id,ordre,date,moment,depart_id,arrivee_id,activite,milles,note
+PLA25-26-01,PLA25-26,1,2025-12-31,matin,ushuaia,cuverville,débarquement,653.5,"Traversée du passage de Drake, départ le 28 décembre"
+PLA25-26-02,PLA25-26,2,2025-12-31,après-midi,cuverville,orne-islands,débarquement,2.2,Kayak déplacé vers Cuverville à cause du vent. Un petit groupe débarque au nord de Rongé
+PLA25-26-03,PLA25-26,3,2025-12-31,nuit,orne-islands,damoy,camping,24.8,Camping à Dorian Bay
+PLA25-26-04,PLA25-26,4,2026-01-01,matin,damoy,goudier,débarquement,1.3,Base de Port Lockroy
+PLA25-26-05,PLA25-26,5,2026-01-01,matin,goudier,jougla,débarquement,0.9,Un manchot Adélie isolé aperçu
+PLA25-26-06,PLA25-26,6,2026-01-01,après-midi,jougla,hovgaard,camping,25.4,"Débarquement prévu annulé faute de temps, à cause de la glace dans le chenal Lemaire. Point le plus au sud : 65°13' S. Deux manchots Adélie isolés vus au camp"
+PLA25-26-07,PLA25-26,7,2026-01-02,matin,hovgaard,girard,zodiac,4.5,
+PLA25-26-08,PLA25-26,8,2026-01-02,après-midi,girard,pleneau,débarquement,2.7,Un petit groupe d'alpinistes visite Port Charcot en même temps
+PLA25-26-09,PLA25-26,9,2026-01-03,matin,pleneau,paradise,zodiac,34.8,Avec un débarquement à Punta Vidt
+PLA25-26-10,PLA25-26,10,2026-01-03,après-midi,paradise,leith,zodiac,2.7,
+PLA25-26-11,PLA25-26,11,2026-01-04,matin,leith,neko,débarquement,11.8,
+PLA25-26-12,PLA25-26,12,2026-01-04,après-midi,neko,danco,débarquement,8.9,
+PLA25-26-13,PLA25-26,13,2026-01-05,matin,danco,recess,zodiac,35.5,
+PLA25-26-14,PLA25-26,14,2026-01-05,après-midi,recess,foyn,zodiac,14.0,
+PLA25-26-15,PLA25-26,15,2026-01-06,matin,foyn,elephant-point,débarquement,116.1,Site sans fiche officielle dans la liste
+PLA25-26-16,PLA25-26,16,2026-01-09,matin,elephant-point,ushuaia,arrivée,557.2,Traversée du passage de Drake

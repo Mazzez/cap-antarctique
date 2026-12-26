@@ -1,0 +1,22 @@
+id,name,groupe
+papou,Manchot papou,manchot
+jugulaire,Manchot à jugulaire,manchot
+adelie,Manchot Adélie,manchot
+gorfou-dore,Gorfou doré,manchot
+cormoran,Cormoran antarctique,oiseau
+sterne,Sterne antarctique,oiseau
+goeland,Goéland dominicain,oiseau
+labbe,Labbe,oiseau
+chionis,Chionis blanc,oiseau
+damier,Damier du Cap,oiseau
+petrel-neiges,Pétrel des neiges,oiseau
+petrel-geant,Pétrel géant,oiseau
+oceanite-wilson,Océanite de Wilson,oiseau
+oceanite-ventre-noir,Océanite à ventre noir,oiseau
+weddell,Phoque de Weddell,phoque
+crabier,Phoque crabier,phoque
+leopard,Léopard de mer,phoque
+elephant-mer,Éléphant de mer,phoque
+otarie,Otarie à fourrure,phoque
+baleine-bosse,Baleine à bosse,cétacé
+orque,Orque,cétacé

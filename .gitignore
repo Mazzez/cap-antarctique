@@ -1,0 +1,19 @@
+# Secrets : ne jamais les publier
+.env
+.env.*
+!.env.example
+Neo4j-*.txt
+
+# Python
+.venv/
+__pycache__/
+
+# Next.js
+node_modules/
+.next/
+.vercel/
+next-env.d.ts
+AGENTS.md
+*.tsbuildinfo
+
+.DS_Store
