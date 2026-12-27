@@ -45,8 +45,15 @@ const REGIONS: { nom: string; lat: number; lon: number; min: number; max: number
   { nom: "Île Anvers", lat: -64.56, lon: -63.75, min: 0.25, max: 2 },
   { nom: "Péninsule Antarctique", lat: -65.12, lon: -62.62, min: 0.42, max: 1.6 },
   { nom: "Passage de Drake", lat: -58.9, lon: -64.0, min: 0.01, max: 0.2, mer: true },
-  { nom: "Terre de Feu", lat: -53.9, lon: -68.6, min: 0.01, max: 0.2 },
+  { nom: "Terre de Feu", lat: -53.9, lon: -68.6, min: 0.018, max: 0.2 },
+  { nom: "Mer de Weddell", lat: -71.0, lon: -38.0, min: 0.008, max: 0.1, mer: true },
+  { nom: "Amérique du Sud", lat: -39.0, lon: -66.5, min: 0, max: 0.04 },
+  { nom: "Antarctique", lat: -82.0, lon: -70.0, min: 0, max: 0.04 },
 ];
+
+// Les côtes sont dessinées jusqu'à 14 000 km du voyage. Ces limites empêchent d'en sortir et de se perdre en pleine mer.
+const zoomMin = (largeur: number) => Math.max(0.0085, largeur / 210000);
+const borner = (v: Vue): Vue => ({ ...v, x: Math.min(32000, Math.max(-32000, v.x)), y: Math.min(42000, Math.max(-32000, v.y)) });
 
 const LEMAIRE = projeter(-65.101, -63.979);
 
@@ -212,8 +219,8 @@ export default function Carte({
 
   const zoomer = (f: number, cx = w / 2, cy = h / 2, doux = true) => {
     const v = courante.current;
-    const k = Math.min(6, Math.max(0.03, v.k * f));
-    aller({ x: v.x + (cx - w / 2) * (1 / v.k - 1 / k), y: v.y + (cy - h / 2) * (1 / v.k - 1 / k), k }, doux);
+    const k = Math.min(6, Math.max(zoomMin(w), v.k * f));
+    aller(borner({ x: v.x + (cx - w / 2) * (1 / v.k - 1 / k), y: v.y + (cy - h / 2) * (1 / v.k - 1 / k), k }), doux);
   };
 
   // Pincer sur le pavé tactile (ou ctrl + molette) zoome ; la molette seule fait défiler la page.
@@ -290,7 +297,7 @@ export default function Carte({
     .map((r) => ({ ...r, p: ecran(projeter(r.lat, r.lon)), demi: r.nom.length * 3.8 }))
     .filter(({ p, demi }) => !places.some((n) => n.r[0] < p[0] + demi && n.r[2] > p[0] - demi && n.r[1] < p[1] + 5 && n.r[3] > p[1] - 13));
 
-  const echelle = [1, 2, 5, 10, 20, 50, 100, 200].find((m) => m * MILLE * vue.k > 60) ?? 200;
+  const echelle = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((m) => m * MILLE * vue.k > 60) ?? 500;
   const [ux, uy] = ecran(position.get("ushuaia") ?? [0, 0]);
 
   return (
@@ -306,7 +313,7 @@ export default function Carte({
         const g = glisse.current;
         if (!g || Math.hypot(e.clientX - g.x, e.clientY - g.y) < 4) return;
         e.currentTarget.setPointerCapture(e.pointerId);
-        courante.current = { ...g.v, x: g.v.x - (e.clientX - g.x) / g.v.k, y: g.v.y - (e.clientY - g.y) / g.v.k };
+        courante.current = borner({ ...g.v, x: g.v.x - (e.clientX - g.x) / g.v.k, y: g.v.y - (e.clientY - g.y) / g.v.k });
         setVue(courante.current);
       }}
       onPointerUp={() => (glisse.current = null)}

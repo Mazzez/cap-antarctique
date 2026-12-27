@@ -258,7 +258,7 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
       <footer>
         <p>Projet de recherche opérationnelle, ESSAI, 2026-2027. Mazzez Mohamed Amine. Réalisé avec l'aide de Claude (Anthropic).</p>
         <p>
-          Trait de côte : <a href="https://www.add.scar.org">SCAR Antarctic Digital Database</a>. Sites : <a href="https://www.ats.aq/devAS/Ats/VisitorSiteGuidelines?lang=e">Secrétariat du Traité sur l'Antarctique</a>. Vent : <a href="https://power.larc.nasa.gov/">NASA POWER</a>. Vrais voyages : journaux de bord d'<a href="https://oceanwide-expeditions.com/trip-log/pla25-26-trip-log-antarctica-basecamp">Oceanwide Expeditions</a>.
+          Trait de côte : <a href="https://www.add.scar.org">SCAR Antarctic Digital Database</a>, et <a href="https://www.naturalearthdata.com">Natural Earth</a> au loin. Sites : <a href="https://www.ats.aq/devAS/Ats/VisitorSiteGuidelines?lang=e">Secrétariat du Traité sur l'Antarctique</a>. Vent : <a href="https://power.larc.nasa.gov/">NASA POWER</a>. Vrais voyages : journaux de bord d'<a href="https://oceanwide-expeditions.com/trip-log/pla25-26-trip-log-antarctica-basecamp">Oceanwide Expeditions</a>.
         </p>
       </footer>
     </>
