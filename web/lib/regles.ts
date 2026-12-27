@@ -1,4 +1,4 @@
-import type { Compatibilite, Donnees, EscaleFermee, Remplacant } from "./types";
+import type { Compatibilite, Donnees, EscaleFermee, Remplacant, Verification } from "./types";
 
 /** La requête COMPATIBLES refaite sur la copie de secours, quand Neo4j ne répond pas. */
 export function compatibles(donnees: Donnees, navireId: string, jour: string): Compatibilite[] {
@@ -52,4 +52,34 @@ export function remplacants(donnees: Donnees, q: EscaleFermee): Remplacant[] {
     }))
     .sort((a, b) => a.perdues.length - b.perdues.length || a.detour - b.detour || (a.id < b.id ? -1 : 1))
     .slice(0, 5);
+}
+
+/** Un voyage composé, d'Ushuaia à Ushuaia : les lieux dans l'ordre, avec la date et le moment d'arrivée. */
+export interface Trajets {
+  route: string;
+  lieux: string[];
+  dates: string[];
+  moments: string[];
+}
+
+/** La requête VERIFIER refaite sur la copie de secours. */
+export function verifications(donnees: Donnees, q: Trajets): Verification[] {
+  const vrai = donnees.vrais.find((v) => v.id === q.route);
+  const navire = donnees.navires.find((n) => n.id === vrai?.reel.navire);
+  if (!vrai || !navire) return [];
+  const vitesse = Math.min(navire.vitesse, ...donnees.zones.flatMap((z) => (z.vitesseMax ? [z.vitesseMax] : [])));
+  return q.lieux.slice(1).flatMap((lieu, i) => {
+    const avant = q.lieux[i];
+    const d = donnees.distances.find((x) => (x.a === avant && x.b === lieu) || (x.a === lieu && x.b === avant));
+    if (!d) return [];
+    const site = compatibles(donnees, navire.id, q.dates[i + 1]).find((s) => s.id === lieu);
+    return {
+      ordre: i + 1,
+      lieu,
+      regle: site?.regle ?? null,
+      milles: d.milles,
+      heures: (1.1 * d.milles) / vitesse,
+      dejaFait: vrai.reel.escales.some((e, j, faites) => e.lieu === lieu && faites[j - 1]?.lieu === avant && e.moment === q.moments[i + 1]),
+    };
+  });
 }

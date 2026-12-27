@@ -1,4 +1,4 @@
-import type { Escale } from "./types";
+import type { Escale, Plan } from "./types";
 
 const entier = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 0 });
 const decimal = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 1 });
@@ -35,3 +35,6 @@ export function demiJournee(e: Escale, premierJour: string): number {
   const jours = Math.round((Date.parse(e.date) - Date.parse(premierJour)) / 86_400_000);
   return 2 * jours + (e.moment === "matin" ? 1 : 2);
 }
+
+/** La date de la première demi-journée d'un voyage. */
+export const premierJour = (v: Plan) => v.jour1 ?? v.escales[0].date;

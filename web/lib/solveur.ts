@@ -5,17 +5,22 @@ import type { Highs } from "highs";
 
 export const PORT = "ushuaia";
 export const PROCHE = 2; // milles : deux sites aussi proches se visitent dans la même demi-journée
-const MARGE = 1.1; // le navire réel fait 10 % de plus que le plus court chemin
+export const MARGE = 1.1; // le navire réel fait 10 % de plus que le plus court chemin
 const PENALITE = 20_000; // dixièmes de mille : le prix d'une promesse perdue, plus cher que n'importe quel détour
 const LIMITE = 90; // secondes
 
 const debut = (k: number) => 24 * Math.floor((k - 1) / 2) + (k % 2 ? 9 : 15); // escales de 9 h à 12 h et de 15 h à 18 h
 const fin = (k: number) => debut(k) + 3;
 
+/** Les heures de mer entre deux demi-journées : 3 h à midi, 15 h la nuit. */
+export const heuresEntre = (a: number, b: number) => debut(b) - fin(a);
+/** Les heures gagnées si on arrive à la demi-journée k au lieu de la première, ou si on repart après la demi-journée k au lieu de la dernière. */
+export const heuresAvant = (k: number) => debut(k) - debut(1);
+export const heuresApres = (k: number, nb: number) => fin(nb) - fin(k);
 /** La plus grande distance possible entre la fin de la demi-journée a et le début de la demi-journée b. */
-export const portee = (a: number, b: number, vitesse: number) => ((debut(b) - fin(a)) * vitesse) / MARGE;
+export const portee = (a: number, b: number, vitesse: number) => (heuresEntre(a, b) * vitesse) / MARGE;
 /** Le détour permis au retour après la demi-journée k, pour être à Ushuaia en même temps que le vrai navire. */
-export const porteeRetour = (k: number, nb: number, vitesse: number) => ((fin(nb) - fin(k)) * vitesse) / MARGE;
+export const porteeRetour = (k: number, nb: number, vitesse: number) => (heuresApres(k, nb) * vitesse) / MARGE;
 
 export interface LieuPossible {
   id: string;

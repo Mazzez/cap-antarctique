@@ -40,10 +40,10 @@ export function tableDesMilles(donnees: Donnees, lemaire: boolean): Record<strin
 }
 
 /** La vitesse du navire, limitée par la règle la plus stricte de la zone. */
-const vitesseDe = (donnees: Donnees, v: Voyage) =>
-  Math.min(donnees.navires.find((n) => n.id === v.navire)!.vitesse, ...donnees.zones.flatMap((z) => (z.vitesseMax ? [z.vitesseMax] : [])));
+export const vitesseDe = (donnees: Donnees, navire: string) =>
+  Math.min(donnees.navires.find((n) => n.id === navire)!.vitesse, ...donnees.zones.flatMap((z) => (z.vitesseMax ? [z.vitesseMax] : [])));
 
-const regulieres = (l: Lieu | undefined) => (l?.especes ?? []).filter((e) => e.presence !== "possible").map((e) => e.id);
+export const regulieres = (l: Lieu | undefined) => (l?.especes ?? []).filter((e) => e.presence !== "possible").map((e) => e.id);
 
 /** Traduit la situation en problème pour le solveur. Même préparation que modele/suite.py. */
 export function preparer(donnees: Donnees, reel: Voyage, s: Situation, regle: Regle): Probleme {
@@ -85,7 +85,7 @@ export function preparer(donnees: Donnees, reel: Voyage, s: Situation, regle: Re
     depart: { k: s.k0, lieu: fait[fait.length - 1].lieu },
     nb,
     dernierLieu: reel.escales[reel.escales.length - 1].lieu,
-    vitesse: vitesseDe(donnees, s.voyage),
+    vitesse: vitesseDe(donnees, s.voyage.navire),
     lieux,
     milles: tableDesMilles(donnees, s.lemaire),
     demandes: {
@@ -151,7 +151,7 @@ export const sauter = (donnees: Donnees, s: Situation): Voyage =>
 /** L'escale fermée, vue du graphe : entre quelles escales, et avec quel temps de trajet de chaque côté. */
 export function encadrer(donnees: Donnees, reel: Voyage, s: Situation, ferme: string): EscaleFermee {
   const { voyage, fermetures } = s;
-  const vitesse = vitesseDe(donnees, voyage);
+  const vitesse = vitesseDe(donnees, voyage.navire);
   const i = voyage.escales.findIndex((e) => e.lieu === ferme);
   const k = rang(voyage, voyage.escales[i]);
   const ouvertes = (e: Escale) => !fermetures[e.lieu];

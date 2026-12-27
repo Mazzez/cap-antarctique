@@ -18,6 +18,7 @@ export interface Lieu {
   longitude: number;
   zone: string;
   monument: string | null;
+  continent: boolean | null; // null : pas de fiche officielle
   ventFort: number | null;
   especes: { id: string; presence: "reproduction" | "repos" | "possible" }[];
   regles: Regle[];
@@ -36,14 +37,15 @@ export interface Escale {
   ventFort: number;
 }
 
-export interface Voyage {
+/** Un vrai voyage ou un plan du modèle : les escales et leurs indicateurs. */
+export interface Plan {
   id: string;
   navire: string;
   nom: string;
   milles: number;
   heures: number;
-  carburant: number;
-  co2: number;
+  carburant: number | null; // null : la puissance du navire n'est pas publiée
+  co2: number | null;
   nbEspeces: number;
   debarquements: number;
   sorties: number;
@@ -53,6 +55,52 @@ export interface Voyage {
   prouve: boolean | null;
   escales: Escale[];
   especes: string[];
+  jour1?: string; // date de la première demi-journée, pour un voyage composé par le visiteur ; sinon, celle de la première escale
+}
+
+/** Un scénario du premier onglet : le Plancius, dont la consommation est connue. */
+export interface Voyage extends Plan {
+  carburant: number;
+  co2: number;
+}
+
+/** Les deux calculs faits pour chaque vrai voyage. */
+export type Calcul = "ordre" | "choix";
+/** Un scénario de cette comparaison compte aussi les débarquements sur le continent. */
+export type PlanCompare = Plan & { continent: number };
+
+/** Un vrai voyage, ce que dit son journal de bord, et les deux plans du modèle. */
+export interface VraiVoyage {
+  id: string; // « PLA25-26 »
+  nomNavire: string;
+  debut: string; // départ d'Ushuaia
+  fin: string;
+  journal: number | null; // milles écrits dans le journal de bord
+  source: string; // adresse du journal
+  reel: PlanCompare;
+  ordre: PlanCompare;
+  choix: PlanCompare;
+  compromis: PlanCompare[]; // le voyage le plus court pour chaque nombre d'espèces, du plus petit au plus grand
+  refus: Refus[]; // les sites absents du plan « choix »
+}
+
+/** Pourquoi un site n'est pas dans le plan : une règle le bloque, ou l'imposer allonge le voyage. */
+export interface Refus {
+  id: string;
+  nom: string;
+  permis: boolean; // ouvert au navire au moins un jour du voyage
+  regle: string | null; // la règle qui le ferme, tout le voyage ou quelques jours
+  surcout: number | null; // milles de plus si on l'impose ; null pour un site permis : impossible à placer
+}
+
+/** Ce que le graphe répond pour une escale d'un voyage composé par le visiteur. */
+export interface Verification {
+  ordre: number;
+  lieu: string;
+  regle: string | null; // la règle qui bloque ce site, pour ce navire et ce jour-là
+  milles: number; // depuis l'escale précédente
+  heures: number; // de mer, avec la marge du modèle
+  dejaFait: boolean; // le vrai navire a fait ce trajet
 }
 
 export interface Navire {
@@ -98,6 +146,7 @@ export interface Donnees {
   ecritLe: string | null;
   lieux: Lieu[];
   voyages: Voyage[];
+  vrais: VraiVoyage[];
   navires: Navire[];
   zones: Zone[];
   especes: Espece[];

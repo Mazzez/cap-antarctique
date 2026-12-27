@@ -3,7 +3,7 @@
 export const LIEUX = `MATCH (p:Port)-[:IN_ZONE]->(z:WeatherZone)
 OPTIONAL MATCH (h:HistoricSite)-[:LOCATED_AT]->(p)
 RETURN p.id AS id, p.name AS nom, p.type AS type, p.latitude AS latitude, p.longitude AS longitude,
-  z.id AS zone, h.name AS monument, p.part_vent_fort AS ventFort,
+  z.id AS zone, h.name AS monument, p.continent AS continent, p.part_vent_fort AS ventFort,
   COLLECT { MATCH (e:Species)-[v:LIVES_AT]->(p)
             RETURN {id: e.id, presence: v.presence} ORDER BY e.id } AS especes,
   COLLECT { MATCH (g:Regulation)-[:APPLIES_TO]->(p)
@@ -19,8 +19,58 @@ RETURN c.id AS id, n.id AS navire, c.name AS nom, c.milles AS milles, c.heures_d
   COLLECT { MATCH (c)-[:SHOWS]->(e:Species) RETURN e.id ORDER BY e.id } AS especes
 ORDER BY c.ordre`;
 
+export const VRAIS_VOYAGES = `// Chaque vrai voyage, avec ses deux plans du modèle et la distance écrite dans le journal de bord
+MATCH (n:Ship)-[:SAILS]->(r:Route)-[:HAS_SCENARIO]->(c:Scenario)
+WHERE c.calcul IN ['reel', 'ordre', 'choix']
+RETURN r.id AS route, n.name AS nomNavire, toString(r.debut) AS debut, toString(r.fin) AS fin,
+  r.distance_journal_milles AS journal, r.source AS source, c.calcul AS calcul,
+  c.id AS id, n.id AS navire, c.name AS nom, c.milles AS milles, c.heures_de_mer AS heures,
+  c.carburant_t AS carburant, c.co2_t AS co2, c.especes AS nbEspeces, c.debarquements AS debarquements,
+  c.sorties_zodiac AS sorties, c.monuments AS monuments, c.continent AS continent,
+  c.demi_journees_libres AS libres, c.risque_vent AS risqueVent, c.optimum_prouve AS prouve,
+  COLLECT { MATCH (c)-[:SHOWS]->(e:Species) RETURN e.id ORDER BY e.id } AS especes
+ORDER BY r.debut, c.ordre`;
+
+export const COMPROMIS = `// Pour chaque vrai voyage : le plan le plus court, selon le nombre d'espèces à voir
+MATCH (n:Ship)-[:SAILS]->(r:Route)-[:HAS_SCENARIO]->(c:Scenario {calcul: 'compromis'})
+RETURN r.id AS route, c.id AS id, n.id AS navire, c.name AS nom, c.milles AS milles, c.heures_de_mer AS heures,
+  c.carburant_t AS carburant, c.co2_t AS co2, c.especes AS nbEspeces, c.debarquements AS debarquements,
+  c.sorties_zodiac AS sorties, c.monuments AS monuments, c.continent AS continent,
+  c.demi_journees_libres AS libres, c.risque_vent AS risqueVent, c.optimum_prouve AS prouve,
+  COLLECT { MATCH (c)-[:SHOWS]->(e:Species) RETURN e.id ORDER BY e.id } AS especes
+ORDER BY r.debut, c.especes`;
+
+export const REFUS = `// Pourquoi pas ce site ? Une règle du graphe le ferme pendant le voyage, sinon : combien de milles coûterait-il ?
+MATCH (n:Ship)-[:SAILS]->(r:Route)-[:HAS_SCENARIO]->(c:Scenario {calcul: 'choix'})
+MATCH (p:Port) WHERE NOT EXISTS { (c)-[:VISITS]->(p) } AND (p:LandingSite OR EXISTS { (c)-[:REJECTS]->(p) })
+WITH n, r, c, p, COLLECT { MATCH (r)-[:HAS_SCENARIO]->(:Scenario {calcul: 'reel'})-[v:VISITS]->()
+                           RETURN DISTINCT substring(toString(v.date), 5) } AS jours
+OPTIONAL MATCH (p)<-[:APPLIES_TO]-(g:Regulation)
+  WHERE (g.type = 'passagers_a_bord_max' AND n.passagers_max > g.valeur)
+     OR (g.type = 'saison_deconseillee' AND any(j IN jours WHERE j >= g.debut OR j <= g.fin))
+OPTIONAL MATCH (c)-[x:REJECTS]->(p) // le modèle pouvait choisir ce site au moins un jour, et l'a laissé
+WITH r, p, x, head(collect(g.texte)) AS regle
+RETURN r.id AS route, p.id AS id, p.name AS nom, x IS NOT NULL AS permis, regle, x.surcout AS surcout
+ORDER BY r.debut, surcout, nom`;
+
+export const VERIFIER = `// Le voyage du visiteur : pour chaque trajet, la règle qui bloque l'arrivée, et le temps de mer
+MATCH (n:Ship)-[:SAILS]->(r:Route {id: $route}), (g:Regulation {type: 'vitesse_max'})
+WITH n, r, min(g.valeur) AS limite
+WITH n, r, CASE WHEN n.vitesse_noeuds < limite THEN n.vitesse_noeuds ELSE limite END AS vitesse
+UNWIND range(1, size($lieux) - 1) AS i
+MATCH (avant:Port {id: $lieux[i - 1]})-[d:SEA_ROUTE]-(p:Port {id: $lieux[i]})
+WITH n, r, vitesse, i, avant, d, p, substring($dates[i], 5) AS jour
+OPTIONAL MATCH (p)<-[:APPLIES_TO]-(b:Regulation)
+  WHERE (b.type = 'passagers_a_bord_max' AND n.passagers_max > b.valeur)
+     OR (b.type = 'saison_deconseillee' AND (jour >= b.debut OR jour <= b.fin))
+RETURN i AS ordre, p.id AS lieu, head(collect(b.texte)) AS regle, d.milles AS milles,
+  1.1 * d.milles / vitesse AS heures, // un navire fait environ 10 % de plus que le plus court chemin
+  EXISTS { (r)-[:HAS_SCENARIO]->(c:Scenario {calcul: 'reel'})-[v:VISITS {moment: $moments[i]}]->(p), (c)-[w:VISITS]->(avant)
+           WHERE w.ordre = v.ordre - 1 } AS dejaFait // le vrai navire a fait ce trajet
+ORDER BY ordre`;
+
 export const PROGRAMME = `// Chaque escale, avec ce que les règles du graphe demandent au navire
-MATCH (n:Ship)-[:HAS_SCENARIO]->(c:Scenario)-[v:VISITS]->(p:Port)-[:IN_ZONE]->(z:WeatherZone)
+MATCH (n:Ship)-[:SAILS]->(:Route)-[:HAS_SCENARIO]->(c:Scenario)-[v:VISITS]->(p:Port)-[:IN_ZONE]->(z:WeatherZone)
 OPTIONAL MATCH (g:Regulation {type: 'visiteurs_a_terre_max'}) WHERE (g)-[:APPLIES_TO]->(p) OR (g)-[:APPLIES_TO]->(z)
 WITH n, c, v, p, min(g.valeur) AS a_terre
 RETURN c.id AS voyage, v.ordre AS ordre, p.id AS lieu, p.name AS nom,

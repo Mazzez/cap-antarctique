@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { demiJournee, nomCourt } from "@/lib/format";
 import { MILLE, projeter, type Point } from "@/lib/projection";
-import type { Compatibilite, Donnees, Voyage } from "@/lib/types";
+import type { Compatibilite, Donnees, Plan } from "@/lib/types";
 
 interface Traces {
   cote: string;
@@ -61,8 +61,9 @@ function chemin(t: Traces, a: string, b: string, sansLemaire: boolean): Point[] 
 }
 
 /** La route d'un voyage, coupée après les `n` premières escales : ce qui est fait, ce qui reste. */
-function route(t: Traces, v: Voyage, n = 1, sansLemaire = false) {
+function route(t: Traces, v: Plan, n = 1, sansLemaire = false) {
   const lieux = v.escales.map((e) => e.lieu);
+  if (!lieux.length) return { aller: [], fait: [], zone: [], retour: [] };
   const troncons = lieux.slice(1).map((b, i) => chemin(t, lieux[i], b, sansLemaire && i + 1 >= n));
   return {
     aller: chemin(t, "ushuaia", lieux[0], false),
@@ -72,7 +73,7 @@ function route(t: Traces, v: Voyage, n = 1, sansLemaire = false) {
   };
 }
 
-const faites = (v: Voyage, k0: number) => v.escales.filter((e) => demiJournee(e, v.escales[0].date) <= k0).length;
+const faites = (v: Plan, k0: number) => v.escales.filter((e) => demiJournee(e, v.escales[0].date) <= k0).length;
 
 /** Place chaque nom près de son point, sans chevauchement ; un nom facultatif sans place disparaît. */
 function placer(noms: Etiquette[], points: Point[], w: number, h: number) {
@@ -104,12 +105,14 @@ function placer(noms: Etiquette[], points: Point[], w: number, h: number) {
 }
 
 export default function Carte({
-  donnees, voyage, reel, mode, sites, suite, choisi, onChoisir,
+  donnees, voyage, reel, mode, autreRoute, soucis, sites, suite, choisi, onChoisir,
 }: {
   donnees: Donnees;
-  voyage: Voyage;
-  reel: Voyage;
-  mode: "voyages" | "navire" | "suite";
+  voyage: Plan;
+  reel: Plan;
+  mode: "voyages" | "vrais" | "compromis" | "navire" | "suite" | "jeu";
+  autreRoute: string; // le nom de la route en pointillés, dans la légende
+  soucis: string[]; // les escales impossibles du voyage composé par le visiteur
   sites: Compatibilite[];
   suite: VueSuite | null;
   choisi: string | null;
@@ -153,7 +156,8 @@ export default function Carte({
       const e = p < 0.5 ? 2 * p * p : 1 - (2 - 2 * p) ** 2 / 2;
       const k = depart.k * (cible.k / depart.k) ** e;
       // Le déplacement suit le zoom, pour que la cible reste à l'écran.
-      const s = cible.k === depart.k ? e : (1 / k - 1 / depart.k) / (1 / cible.k - 1 / depart.k);
+      // Deux zooms presque égaux (mêmes lieux, autre ordre) donneraient 0 / 0 : la carte disparaîtrait.
+      const s = Math.abs(cible.k / depart.k - 1) < 1e-6 ? e : (1 / k - 1 / depart.k) / (1 / cible.k - 1 / depart.k);
       courante.current = { x: depart.x + (cible.x - depart.x) * s, y: depart.y + (cible.y - depart.y) * s, k };
       setVue(courante.current);
       if (p < 1) animation.current = requestAnimationFrame(pas);
@@ -177,14 +181,18 @@ export default function Carte({
   );
 
   // Pendant un voyage, on regarde ce qui reste : l'escale en cours et les deux suites, prévue et recalculée.
+  // Pour un vrai voyage, les deux routes en entier.
   const k0 = suite?.k0 ?? 0;
+  const deuxRoutes = mode === "vrais" || mode === "compromis" || mode === "jeu";
   const vueEscales = useCallback(() => {
-    const reste = k0 ? [...voyage.escales.slice(faites(voyage, k0) - 1), ...reel.escales.slice(faites(reel, k0))] : voyage.escales;
+    const reste = k0 ? [...voyage.escales.slice(faites(voyage, k0) - 1), ...reel.escales.slice(faites(reel, k0))] : deuxRoutes ? [...voyage.escales, ...reel.escales] : voyage.escales;
     return cadrer(reste.map((e) => position.get(e.lieu)!), Math.min(122, w * 0.14));
-  }, [cadrer, voyage, reel, k0, position, w]);
+  }, [cadrer, voyage, reel, k0, deuxRoutes, position, w]);
+  // Pour composer un voyage : tous les sites, et les escales du vrai voyage. La carte ne bouge pas à chaque choix.
+  const enJeu = mode === "jeu";
   const vueSites = useCallback(
-    () => cadrer(donnees.lieux.filter((l) => l.type === "site").map((l) => position.get(l.id)!), 44),
-    [cadrer, donnees.lieux, position],
+    () => cadrer([...donnees.lieux.filter((l) => l.type === "site").map((l) => l.id), ...(enJeu ? reel.escales.map((e) => e.lieu) : [])].map((id) => position.get(id)!), enJeu ? Math.min(100, w * 0.12) : 44),
+    [cadrer, donnees.lieux, position, enJeu, reel, w],
   );
   const vueRoute = useCallback(
     () => cadrer([position.get("ushuaia")!, ...voyage.escales.map((e) => position.get(e.lieu)!)], 40),
@@ -197,10 +205,10 @@ export default function Carte({
   useEffect(() => {
     if (!pret) return;
     const p = choisi ? position.get(choisi) : undefined;
-    const cible = p ? { x: p[0], y: p[1], k: 1.5 } : mode === "navire" ? vueSites() : vueEscales();
+    const cible = p ? { x: p[0], y: p[1], k: 1.5 } : mode === "navire" || enJeu ? vueSites() : vueEscales();
     aller(cible, !premiere.current);
     premiere.current = false;
-  }, [pret, choisi, mode, position, vueSites, vueEscales, aller]);
+  }, [pret, choisi, mode, enJeu, position, vueSites, vueEscales, aller]);
 
   const zoomer = (f: number, cx = w / 2, cy = h / 2, doux = true) => {
     const v = courante.current;
@@ -254,7 +262,7 @@ export default function Carte({
   const nbFaites = k0 ? faites(voyage, k0) : 0;
   const ici = nbFaites ? voyage.escales[nbFaites - 1] : null;
   const fermes = new Set(suite?.fermes);
-  const abandonnes = new Set(k0 ? reel.escales.map((e) => e.lieu).filter((id) => !etapes.has(id)) : []);
+  const abandonnes = new Set(k0 || deuxRoutes ? reel.escales.map((e) => e.lieu).filter((id) => !etapes.has(id)) : []);
   const autres = donnees.lieux.filter((l) => (l.type === "site" || abandonnes.has(l.id)) && !etapes.has(l.id));
 
   const faite = new Set(voyage.escales.slice(0, nbFaites).map((e) => e.lieu));
@@ -265,7 +273,7 @@ export default function Carte({
     ...(barrage ? [{ id: "lemaire", texte: "Chenal Lemaire, fermé", x: barrage[0], y: barrage[1], obligatoire: true, classe: "bloque" }] : []),
     ...escales.map((e) => {
       const [x, y] = ecran(position.get(e.lieu)!);
-      return { id: e.lieu, texte: `${e.ordre}  ${nomCourt(e.nom)}`, x, y, obligatoire: vue.k > 0.3, classe: "etape" };
+      return { id: e.lieu, texte: `${e.ordre}  ${nomCourt(e.nom)}`, x, y, obligatoire: vue.k > 0.3, classe: soucis.includes(e.lieu) ? "etape bloque" : "etape" };
     }),
     ...autres.map((l) => {
       const [x, y] = ecran(position.get(l.id)!);
@@ -355,7 +363,7 @@ export default function Carte({
         {escales.map((e) => {
           const [x, y] = ecran(position.get(e.lieu)!);
           return (
-            <g key={e.lieu} className={`escale ${e.activite === "zodiac" ? "zodiac" : "debarquement"}${faite.has(e.lieu) ? " faite" : ""}`} onClick={() => onChoisir(e.lieu)}>
+            <g key={e.lieu} className={`escale ${e.activite === "zodiac" ? "zodiac" : "debarquement"}${faite.has(e.lieu) ? " faite" : ""}${soucis.includes(e.lieu) ? " souci" : ""}`} onClick={() => onChoisir(e.lieu)}>
               <circle className="cible" cx={x} cy={y} r={12} />
               <circle className="point" cx={x} cy={y} r={5.5} />
               <title>{`${e.nom}, ${e.activite}`}</title>
@@ -382,7 +390,8 @@ export default function Carte({
             <>
               <span><i className="cle debarquement" />Débarquement</span>
               <span><i className="cle zodiac" />Sortie en zodiac</span>
-              {voyage.id !== reel.id && <span><i className="cle reelle" />{suite ? "Plan prévu" : "Vrai voyage"}</span>}
+              {voyage.id !== reel.id && <span><i className="cle reelle" />{autreRoute}</span>}
+              {soucis.length > 0 && <span><i className="cle souci" />À corriger</span>}
               {suite && <span><i className="cle ici" />Escale en cours</span>}
               {fermes.size > 0 && <span><i className="cle interdit" />Fermé</span>}
             </>

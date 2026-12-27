@@ -1,6 +1,6 @@
 import { alertes } from "@/lib/alertes";
-import { dateCourte, demiJournee, nomCourt } from "@/lib/format";
-import type { Donnees, Escale, Voyage } from "@/lib/types";
+import { dateCourte, demiJournee, nomCourt, premierJour } from "@/lib/format";
+import type { Donnees, Escale, Plan } from "@/lib/types";
 
 const GROUPES = [
   { id: "manchot", nom: "Manchots" },
@@ -9,10 +9,10 @@ const GROUPES = [
 ];
 
 /** Range les escales d'un voyage par demi-journée. */
-function parDemiJournee(v: Voyage): Map<number, Escale[]> {
+function parDemiJournee(v: Plan): Map<number, Escale[]> {
   const m = new Map<number, Escale[]>();
   for (const e of v.escales) {
-    const k = demiJournee(e, v.escales[0].date);
+    const k = demiJournee(e, premierJour(v));
     m.set(k, [...(m.get(k) ?? []), e]);
   }
   return m;
@@ -22,8 +22,8 @@ export default function Grille({
   donnees, voyage, reel, repere = "du vrai voyage", suite = null, choisi, onLieu,
 }: {
   donnees: Donnees;
-  voyage: Voyage;
-  reel: Voyage; // le voyage de comparaison
+  voyage: Plan;
+  reel: Plan; // le voyage de comparaison
   repere?: string;
   suite?: { k0: number; fermes: string[] } | null;
   choisi: string | null;
@@ -33,10 +33,10 @@ export default function Grille({
   const vrai = parDemiJournee(reel);
   const nombre = Math.max(...vrai.keys(), ...plan.keys());
   const colonnes = Array.from({ length: nombre }, (_, i) => i + 1);
-  const premier = Date.parse(voyage.escales[0].date);
+  const premier = Date.parse(premierJour(voyage));
   const jours = Array.from({ length: Math.ceil(nombre / 2) }, (_, i) => new Date(premier + i * 86_400_000).toISOString().slice(0, 10));
   const colonneChoisie = voyage.escales.find((e) => e.lieu === choisi);
-  const kChoisi = colonneChoisie ? demiJournee(colonneChoisie, voyage.escales[0].date) : 0;
+  const kChoisi = colonneChoisie ? demiJournee(colonneChoisie, premierJour(voyage)) : 0;
   const lieux = new Map(donnees.lieux.map((l) => [l.id, l]));
 
   const presence = (espece: string, k: number) => {
@@ -72,7 +72,7 @@ export default function Grille({
   return (
     <>
       <h2 id="titre-grille">
-        {vues.length} espèces possibles{fragiles.length > 0 && `, dont ${fragiles.length} pendant une seule demi-journée`}
+        {vues.length > 1 ? `${vues.length} espèces possibles` : vues.length ? "Une espèce possible" : "Aucune espèce pour l'instant"}{fragiles.length > 0 && `, dont ${fragiles.length} pendant une seule demi-journée`}
       </h2>
       <p className="lire">
         Chaque colonne est une demi-journée. Un point plein : l'espèce se reproduit à cette escale. Un cercle : elle s'y repose.
@@ -100,7 +100,7 @@ export default function Grille({
         <tbody>
           {voyage.id !== reel.id && (
             <tr className="programme reel">
-              <th scope="row">{reel.nom}{suite && <small>plan prévu</small>}{reel.escales[0].date !== voyage.escales[0].date && <small>dès le {dateCourte(reel.escales[0].date)}</small>}</th>
+              <th scope="row">{reel.nom}{suite && <small>plan prévu</small>}{premierJour(reel) !== premierJour(voyage) && <small>dès le {dateCourte(premierJour(reel))}</small>}</th>
               {programme(vrai, false)}
               <td />
             </tr>

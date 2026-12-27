@@ -5,7 +5,7 @@ export default function Requete({ source, cypher }: { source: string; cypher: st
       <p>Source : {source}</p>
       <details>
         <summary>Voir la requête Cypher</summary>
-        <pre><code>{cypher}</code></pre>
+        <pre tabIndex={0} role="region" aria-label="Requête Cypher"><code>{cypher}</code></pre>
       </details>
     </div>
   );

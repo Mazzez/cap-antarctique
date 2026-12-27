@@ -2,34 +2,42 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, useTransition } from "react";
-import { COMPATIBLES, LIEUX, PROGRAMME, REMPLACANTS, VOYAGES, ZONES } from "@/lib/requetes";
-import type { Compatibilite, Donnees } from "@/lib/types";
+import { COMPATIBLES, LIEUX, PROGRAMME, REMPLACANTS, VERIFIER, VOYAGES, VRAIS_VOYAGES, ZONES } from "@/lib/requetes";
+import { vitesseDe } from "@/lib/suite";
+import type { Calcul, Compatibilite, Donnees, Plan } from "@/lib/types";
 import Carte from "./Carte";
+import Compromis from "./Compromis";
 import FicheLieu from "./FicheLieu";
 import Grille from "./Grille";
+import Jeu, { PlacerIci } from "./Jeu";
 import Navires from "./Navires";
 import Requete from "./Requete";
 import Suite, { EtatDuSite } from "./Suite";
 import Theme from "./Theme";
+import { useJeu } from "./useJeu";
 import { useSuite } from "./useSuite";
 import { ChoixVoyage, DetailVoyage } from "./Voyages";
+import VraisVoyages from "./VraisVoyages";
 import Zones from "./Zones";
 
 const heure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Tunis" });
 const jourHeure = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Africa/Tunis" });
 const FICHES = "fiches des sites du Traité sur l'Antarctique";
 
-type Mode = "voyages" | "navire" | "suite";
+type Mode = "voyages" | "vrais" | "compromis" | "navire" | "suite" | "jeu";
 
 export default function Tableau({ donnees }: { donnees: Donnees }) {
   const routeur = useRouter();
   const [relit, relire] = useTransition();
-  const { voyages, navires } = donnees;
+  const { voyages, vrais, navires } = donnees;
   const reel = voyages.find((v) => v.id === "reel") ?? voyages[0];
   const base = voyages.find((v) => v.id === "choix");
 
   const [idVoyage, setIdVoyage] = useState((base ?? reel).id);
   const [mode, setMode] = useState<Mode>("voyages");
+  const [idVrai, setIdVrai] = useState("HDS26-26");
+  const [calcul, setCalcul] = useState<Calcul>("choix");
+  const [idPlan, setIdPlan] = useState<string | null>(null);
   const [lieu, setLieu] = useState<string | null>(null);
   const [idNavire, setIdNavire] = useState("plancius");
   const [jour, setJour] = useState("2025-12-31");
@@ -43,8 +51,19 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
   // Pendant un voyage : le plan montré est la suite recalculée, comparée au plan prévu.
   const suite = useSuite(donnees, reel, voyage, mode === "suite");
   const enSuite = mode === "suite";
-  const montre = enSuite ? suite.affichee : voyage;
-  const compare = enSuite ? voyage : reel;
+  // Pour les vrais voyages : le plan choisi, comparé à ce que le navire a fait.
+  const vrai = vrais.find((v) => v.id === idVrai) ?? vrais[0];
+  const enVrai = mode === "vrais";
+  // Pour les compromis : le plan qui montre le plus d'espèces, sauf si le visiteur en choisit un autre.
+  const enCompromis = mode === "compromis";
+  const compromis = vrai.compromis.find((c) => c.id === idPlan) ?? vrai.compromis[vrai.compromis.length - 1];
+  // À vous de jouer : le voyage composé par le visiteur, vérifié par le graphe.
+  const enJeu = mode === "jeu";
+  const jeu = useJeu(donnees, vrai, enJeu);
+  const montre: Plan = enSuite ? suite.affichee : enVrai ? vrai[calcul] : enCompromis ? compromis : enJeu ? jeu.plan : voyage;
+  const compare: Plan = enSuite ? voyage : enCompromis ? vrai.compromis[0] : enVrai || enJeu ? vrai.reel : reel;
+  // Dans la fiche d'un lieu : pourquoi le plan « même service » ne le garde pas.
+  const refus = enJeu || enSuite || enCompromis ? (enCompromis ? vrai : null) : (vrais.find((v) => v.choix.id === montre.id) ?? null);
   const vueSuite = useMemo(
     () => (enSuite ? { k0: suite.situation.k0, fermes: Object.keys(suite.situation.fermetures), lemaire: suite.situation.lemaire } : null),
     [enSuite, suite.situation],
@@ -75,12 +94,21 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
     setIdVoyage(id);
     setLieu(null);
   };
+  const choisirVrai = (id: string) => {
+    setIdVrai(id);
+    setIdPlan(null);
+    setLieu(null);
+  };
+  const choisirPlan = (id: string) => {
+    setIdPlan(id);
+    setLieu(null);
+  };
   const choisirMode = (m: Mode) => {
     setMode(m);
     setLieu(null);
   };
   const choisirDepuisGrille = (id: string) => {
-    if (!enSuite) setMode("voyages");
+    if (mode === "navire") setMode("voyages");
     setLieu(id);
     haut.current?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
@@ -101,24 +129,39 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
 
       <main>
         <section className="console" ref={haut} aria-label="Carte et voyages">
-          <Carte donnees={donnees} voyage={montre} reel={compare} mode={mode} sites={sites ?? []} suite={vueSuite} choisi={lieu} onChoisir={setLieu} />
+          <Carte donnees={donnees} voyage={montre} reel={compare} mode={mode} autreRoute={enSuite ? "Plan prévu" : enCompromis ? "Le plus court" : "Vrai voyage"} soucis={enJeu ? (jeu.avis?.escales ?? []).filter((a) => a.souci).map((a) => a.lieu) : []} sites={sites ?? []} suite={vueSuite} choisi={lieu} onChoisir={setLieu} />
           <div className="volet" ref={volet}>
             <h1>Où débarquer en Antarctique, et dans quel ordre ?</h1>
             <p className="intro">
               {enSuite
                 ? "En plein voyage, la glace, le vent ou un autre navire ferme un site. Le graphe donne les sites encore permis, le solveur refait la suite. Changez une escale dans la colonne « Prévu »."
+                : enCompromis
+                ? "Voir une espèce de plus demande parfois un détour. Pour chaque nombre d'espèces, le modèle cherche le voyage le plus court. Il explique aussi chaque site refusé : une règle, ou trop de milles."
+                : enJeu
+                ? "Composez votre voyage, une escale par demi-journée. Le graphe vérifie les règles et les temps de mer. Ferez-vous plus court que le vrai navire, sans rien perdre ?"
+                : enVrai
+                ? "Le modèle a été réglé sur un seul voyage du Plancius. Tient-il pour les autres ? Les mêmes réglages sont appliqués ici à cinq vrais voyages de la saison 2025-2026, faits par trois navires."
                 : "Une croisière d'expédition choisit une escale par demi-journée, pendant une semaine. Le modèle cherche la route la plus courte qui offre au moins autant que le vrai voyage."}
             </p>
             <div className="onglets" role="group" aria-label="Que voulez-vous préparer ?">
               <button type="button" aria-pressed={mode === "voyages"} onClick={() => choisirMode("voyages")}>Comparer les voyages</button>
+              <button type="button" aria-pressed={mode === "vrais"} onClick={() => choisirMode("vrais")}>Cinq vrais voyages</button>
+              <button type="button" aria-pressed={mode === "compromis"} onClick={() => choisirMode("compromis")}>Compromis et refus</button>
               <button type="button" aria-pressed={mode === "navire"} onClick={() => choisirMode("navire")}>Vérifier un navire</button>
               <button type="button" aria-pressed={mode === "suite"} onClick={() => choisirMode("suite")}>Fermer un site</button>
+              <button type="button" aria-pressed={mode === "jeu"} onClick={() => choisirMode("jeu")}>À vous de jouer</button>
             </div>
             {mode === "voyages" && <ChoixVoyage voyages={voyages} reel={reel} choisi={voyage} onChoisir={choisirVoyage} />}
             {lieu ? (
-              <FicheLieu id={lieu} donnees={donnees} voyage={montre} onFermer={() => setLieu(null)} action={enSuite && <EtatDuSite id={lieu} donnees={donnees} suite={suite} />} />
+              <FicheLieu id={lieu} donnees={donnees} voyage={montre} refus={refus?.refus.find((r) => r.id === lieu)} onFermer={() => setLieu(null)} action={enSuite ? <EtatDuSite id={lieu} donnees={donnees} suite={suite} /> : enJeu && <PlacerIci id={lieu} donnees={donnees} jeu={jeu} />} />
             ) : mode === "voyages" ? (
               <DetailVoyage voyage={voyage} reel={reel} base={base} onLieu={setLieu} />
+            ) : enVrai ? (
+              <VraisVoyages vrais={vrais} lieux={donnees.lieux} choisi={vrai} onChoisir={choisirVrai} calcul={calcul} onCalcul={setCalcul} vitesse={vitesseDe(donnees, vrai.reel.navire)} />
+            ) : enCompromis ? (
+              <Compromis vrais={vrais} choisi={vrai} onChoisir={choisirVrai} plan={compromis} onPlan={choisirPlan} especes={donnees.especes} onLieu={setLieu} />
+            ) : enJeu ? (
+              <Jeu donnees={donnees} vrais={vrais} jeu={jeu} onChoisir={choisirVrai} onLieu={setLieu} />
             ) : enSuite ? (
               <Suite donnees={donnees} reel={reel} suite={suite} onVoyage={choisirVoyage} onLieu={setLieu} />
             ) : (
@@ -128,6 +171,10 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
               <Requete source={`${FICHES} ; vent : NASA POWER`} cypher={LIEUX} />
             ) : mode === "voyages" ? (
               <Requete source="modèle du projet, écrit dans Neo4j ; journal de bord PLA25-26 (Oceanwide Expeditions) ; trait de côte du SCAR" cypher={VOYAGES} />
+            ) : enVrai ? (
+              <Requete source="cinq journaux de bord (Oceanwide Expeditions) ; modèle du projet, écrit dans Neo4j ; trait de côte du SCAR" cypher={VRAIS_VOYAGES} />
+            ) : enCompromis ? null : enJeu ? (
+              <Requete source={`${FICHES} ; distances en mer calculées sur le trait de côte du SCAR ; journaux de bord (Oceanwide Expeditions)`} cypher={VERIFIER} />
             ) : enSuite ? (
               <Requete source={`${FICHES} ; distances en mer calculées sur le trait de côte du SCAR ; solveur HiGHS (Université d'Édimbourg)`} cypher={REMPLACANTS} />
             ) : (
@@ -137,7 +184,7 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
         </section>
 
         <section className="bande" aria-label="Programme et espèces">
-          <Grille donnees={donnees} voyage={montre} reel={compare} repere={enSuite ? "du plan prévu" : "du vrai voyage"} suite={vueSuite} choisi={lieu} onLieu={choisirDepuisGrille} />
+          <Grille donnees={donnees} voyage={montre} reel={compare} repere={enSuite ? "du plan prévu" : enCompromis ? "du plan le plus court" : "du vrai voyage"} suite={vueSuite} choisi={lieu} onLieu={choisirDepuisGrille} />
           <Requete source={`${FICHES}, rubrique « Flora and fauna »`} cypher={PROGRAMME} />
         </section>
 
@@ -154,6 +201,20 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
           <p>
             Le navire avance à 10 nœuds au plus, limite fixée pour protéger les baleines. Il dispose de 3 heures de mer à midi et de 15 heures la nuit.
           </p>
+          <h3>Sur cinq vrais voyages</h3>
+          <p>
+            Le modèle a été réglé sur un seul voyage, celui du Plancius. Il est ensuite appliqué à quatre autres, sans changer ses réglages : vitesse, horaires et marge de 10 %. Chaque plan offre le même service que le vrai voyage : autant de débarquements, d'espèces, de monuments et de demi-journées occupées, les mêmes sorties en zodiac, et la même date de retour.
+          </p>
+          <p>
+            La comparaison a montré une promesse que le modèle ne connaissait pas : poser le pied sur le continent, et pas seulement sur des îles. Les cinq vrais voyages la tiennent, trois plans l'oubliaient. Elle fait maintenant partie du service, pour 2 milles de plus en tout.
+          </p>
+          <p>
+            Les sites de débarquement permis changent avec le navire et la date : Hannah Point, déconseillé jusqu'au 15 janvier, s'ouvre aux deux derniers voyages. Les lieux du vrai voyage restent au choix, même sans fiche officielle. Un trajet que le navire a vraiment fait reste permis, même s'il dépasse la règle de temps.
+          </p>
+          <h3>Une espèce ou un site de plus</h3>
+          <p>
+            Pour chaque nombre d'espèces, le solveur cherche le voyage le plus court, avec les mêmes promesses pour le reste : c'est la méthode ε-contrainte. Pour chaque site laissé de côté, le calcul impose le site et compte les milles ajoutés. Chaque site est imposé seul : ces milles ne s'additionnent pas. Un second calcul, sans solveur, passe en revue tous les voyages possibles et trouve les mêmes milles.
+          </p>
           <h3>Quand un site ferme</h3>
           <p>
             Les escales déjà faites ne bougent plus. Le solveur HiGHS, qui tourne dans votre navigateur, refait la suite avec les mêmes règles. S'il ne peut pas tout garder, il perd le moins de choses possible. Sur 100 cas tirés au hasard, il donne la même réponse qu'OR-Tools.
@@ -163,7 +224,7 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
           </p>
           <h3>Ce que le modèle ne voit pas</h3>
           <p>
-            Il connaît tout à l'avance, alors que le capitaine découvre la glace et la météo du jour. Les milles gagnés sont donc un gain possible, pas une erreur du vrai voyage, qui proposait aussi du camping, du kayak et de l'alpinisme. Le carburant est une estimation. Les espèces viennent des fiches officielles, pas de ce que les passagers ont vu.
+            Il connaît tout à l'avance, alors que le capitaine découvre la glace et la météo du jour. Il suppose aussi que chaque site est libre, alors que les navires réservent leurs créneaux. Il ne compte pas non plus la beauté d'un lieu : il n'a jamais choisi Neko Harbour, dont la fiche officielle cite d'abord les glaciers. Y aller coûterait pourtant de 1,6 à 10,4 milles seulement. Les milles gagnés sont donc un gain possible, pas une erreur du vrai voyage, qui proposait aussi du camping, du kayak et de l'alpinisme. Le carburant est une estimation. Les espèces viennent des fiches officielles, pas de ce que les passagers ont vu.
           </p>
           <p>
             <a href="https://github.com/Mazzez/cap-antarctique/blob/main/modele/MODELE.md">Formules, hypothèses et vérifications</a>
@@ -174,7 +235,7 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
       <footer>
         <p>Projet de recherche opérationnelle, ESSAI, 2026-2027. Mazzez Mohamed Amine. Réalisé avec l'aide de Claude (Anthropic).</p>
         <p>
-          Trait de côte : <a href="https://www.add.scar.org">SCAR Antarctic Digital Database</a>. Sites : <a href="https://www.ats.aq/devAS/Ats/VisitorSiteGuidelines?lang=e">Secrétariat du Traité sur l'Antarctique</a>. Vent : <a href="https://power.larc.nasa.gov/">NASA POWER</a>. Vrai voyage : <a href="https://oceanwide-expeditions.com/trip-log/pla25-26-trip-log-antarctica-basecamp">Oceanwide Expeditions</a>.
+          Trait de côte : <a href="https://www.add.scar.org">SCAR Antarctic Digital Database</a>. Sites : <a href="https://www.ats.aq/devAS/Ats/VisitorSiteGuidelines?lang=e">Secrétariat du Traité sur l'Antarctique</a>. Vent : <a href="https://power.larc.nasa.gov/">NASA POWER</a>. Vrais voyages : journaux de bord d'<a href="https://oceanwide-expeditions.com/trip-log/pla25-26-trip-log-antarctica-basecamp">Oceanwide Expeditions</a>.
         </p>
       </footer>
     </>

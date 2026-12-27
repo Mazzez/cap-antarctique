@@ -1,8 +1,8 @@
 import copie from "@/data/secours.json";
 import { ecrire, lire } from "./neo4j";
-import { compatibles, remplacants } from "./regles";
+import { compatibles, remplacants, verifications, type Trajets } from "./regles";
 import * as Q from "./requetes";
-import type { Compatibilite, Distance, Donnees, Escale, EscaleFermee, Espece, Lieu, Navire, Remplacant, Voyage, Zone } from "./types";
+import type { Calcul, Compatibilite, Distance, Donnees, Escale, EscaleFermee, Espece, Lieu, Navire, PlanCompare, Refus, Remplacant, Verification, Voyage, VraiVoyage, Zone } from "./types";
 
 const secours = copie as unknown as Donnees;
 const LIMITE = 6000; // ms : au-delà, la copie de secours prend le relais
@@ -27,11 +27,40 @@ async function essayer<T>(travail: () => Promise<T>): Promise<T | null> {
   }
 }
 
+/** Une ligne de la requête VRAIS_VOYAGES : un scénario, et le vrai voyage auquel il se compare. */
+type LigneVraie = Omit<PlanCompare, "escales"> & Pick<VraiVoyage, "nomNavire" | "debut" | "fin" | "journal" | "source"> & { route: string; calcul: "reel" | Calcul };
+
+type LigneCompromis = Omit<PlanCompare, "escales"> & { route: string };
+type LigneRefus = Refus & { route: string };
+
+/** Range les lignes par vrai voyage. Un voyage incomplet n'est pas montré. */
+function regrouper(lignes: LigneVraie[], compromis: LigneCompromis[], refus: LigneRefus[], avecEscales: (v: Omit<PlanCompare, "escales">) => PlanCompare): VraiVoyage[] {
+  return [...new Set(lignes.map((l) => l.route))].flatMap((id) => {
+    const siens = lignes.filter((l) => l.route === id);
+    const plan = (calcul: LigneVraie["calcul"]) => {
+      const ligne = siens.find((l) => l.calcul === calcul);
+      if (!ligne) return null;
+      const { route, calcul: _, nomNavire, debut, fin, journal, source, ...v } = ligne;
+      return avecEscales(v);
+    };
+    const [reel, ordre, choix] = [plan("reel"), plan("ordre"), plan("choix")];
+    const { nomNavire, debut, fin, journal, source } = siens[0];
+    const sans = <T extends { route: string }>(l: T[]) => l.filter((x) => x.route === id).map(({ route: _, ...x }) => x);
+    const siensCompromis = sans(compromis).map(avecEscales);
+    return reel && ordre && choix && siensCompromis.length
+      ? [{ id, nomNavire, debut, fin, journal, source, reel, ordre, choix, compromis: siensCompromis, refus: sans(refus) }]
+      : [];
+  });
+}
+
 export async function chargerDonnees(): Promise<Donnees> {
   const direct = await essayer(async (): Promise<Donnees> => {
-    const [lieux, voyages, escales, navires, zones, especes, distances, ecriture] = await Promise.all([
+    const [lieux, voyages, vrais, compromis, refus, escales, navires, zones, especes, distances, ecriture] = await Promise.all([
       lire<Lieu>(Q.LIEUX),
       lire<Omit<Voyage, "escales">>(Q.VOYAGES),
+      lire<LigneVraie>(Q.VRAIS_VOYAGES),
+      lire<LigneCompromis>(Q.COMPROMIS),
+      lire<LigneRefus>(Q.REFUS),
       lire<Escale & { voyage: string }>(Q.PROGRAMME),
       lire<Navire>(Q.NAVIRES),
       lire<Zone>(Q.ZONES),
@@ -39,16 +68,21 @@ export async function chargerDonnees(): Promise<Donnees> {
       lire<Distance>(Q.DISTANCES),
       lire<{ date: string | null }>(Q.LIRE_DATE),
     ]);
-    if (!voyages.length) throw new Error("aucun voyage dans la base, lancer modele/planifier.py");
+    // Un refus sans règle et sans relation REJECTS : les plans ont été recalculés, mais pas les refus.
+    if (!voyages.length || !vrais.length || !compromis.length || refus.some((r) => !r.permis && !r.regle)) {
+      throw new Error("il manque des résultats dans la base, lancer modele/planifier.py, modele/cinq_voyages.py, puis modele/compromis.py --ranger");
+    }
+    const avecEscales = <V extends { id: string }>(v: V) => ({
+      ...v,
+      escales: escales.filter((e) => e.voyage === v.id).map(({ voyage: _, ...e }) => e),
+    });
     return {
       source: "neo4j",
       luLe: new Date().toISOString(),
       ecritLe: ecriture[0]?.date ?? null,
       lieux,
-      voyages: voyages.map((v) => ({
-        ...v,
-        escales: escales.filter((e) => e.voyage === v.id).map(({ voyage: _, ...e }) => e),
-      })),
+      voyages: voyages.map(avecEscales),
+      vrais: regrouper(vrais, compromis, refus, avecEscales),
       navires,
       zones,
       especes,
@@ -67,6 +101,12 @@ export async function chargerCompatibles(navire: string, jour: string) {
 export async function chargerRemplacants(escale: EscaleFermee) {
   const direct = await essayer(() => lire<Remplacant>(Q.REMPLACANTS, { ...escale }));
   return direct ? { source: "neo4j" as const, sites: direct } : { source: "secours" as const, sites: remplacants(secours, escale) };
+}
+
+export async function chargerVerifications(trajets: Trajets) {
+  const direct = await essayer(() => lire<Verification>(Q.VERIFIER, { ...trajets }));
+  const complet = direct?.length === trajets.lieux.length - 1; // une réponse par trajet, sinon la base n'est pas à jour
+  return complet ? { source: "neo4j" as const, trajets: direct } : { source: "secours" as const, trajets: verifications(secours, trajets) };
 }
 
 /** Écrit l'heure dans la base et la renvoie. Pas de copie de secours ici : un échec doit se voir. */
