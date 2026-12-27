@@ -1,0 +1,5372 @@
+{
+ "route": "HDS26-26",
+ "voyages_possibles": 64144,
+ "navires_max": 5,
+ "conflits": [
+  {
+   "site": "Pléneau Island",
+   "date": "2026-01-05",
+   "moment": "matin",
+   "cede": "OTL26-26",
+   "garde": "PLA25-26",
+   "milles": 1489.8,
+   "surcout": 0.2
+  },
+  {
+   "site": "Pléneau Island",
+   "date": "2026-01-05",
+   "moment": "matin",
+   "cede": "PLA25-26",
+   "garde": "OTL26-26",
+   "milles": 1420.8,
+   "surcout": 1.8
+  }
+ ],
+ "plans": [
+  {
+   "id": "flotte-2-tour-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 2",
+   "navires": 2,
+   "partage": "tour",
+   "rang": 1,
+   "milles": 1461.0,
+   "milles_zone": 237.6,
+   "heures_de_mer": 160.7,
+   "carburant_t": 33.6,
+   "co2_t": 107.8,
+   "especes": 14,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 84.2
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-2-tour-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 2",
+   "navires": 2,
+   "partage": "tour",
+   "rang": 2,
+   "milles": 1475.7,
+   "milles_zone": 269.9,
+   "heures_de_mer": 162.3,
+   "carburant_t": 34.0,
+   "co2_t": 108.9,
+   "especes": 15,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 90.1
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 88.7
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-2-total-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 2",
+   "navires": 2,
+   "partage": "total",
+   "rang": 1,
+   "optimum_prouve": true,
+   "milles": 1464.1,
+   "milles_zone": 240.7,
+   "heures_de_mer": 161.1,
+   "carburant_t": 33.7,
+   "co2_t": 108.1,
+   "especes": 15,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 85.4
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-2-total-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 2",
+   "navires": 2,
+   "partage": "total",
+   "rang": 2,
+   "optimum_prouve": true,
+   "milles": 1472.6,
+   "milles_zone": 266.8,
+   "heures_de_mer": 162.0,
+   "carburant_t": 33.9,
+   "co2_t": 108.7,
+   "especes": 14,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 90.1
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 87.5
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-2-juste-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 2",
+   "navires": 2,
+   "partage": "juste",
+   "rang": 1,
+   "optimum_prouve": true,
+   "milles": 1467.4,
+   "milles_zone": 244.0,
+   "heures_de_mer": 161.4,
+   "carburant_t": 33.8,
+   "co2_t": 108.3,
+   "especes": 15,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 88.7
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-2-juste-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 2",
+   "navires": 2,
+   "partage": "juste",
+   "rang": 2,
+   "optimum_prouve": true,
+   "milles": 1469.7,
+   "milles_zone": 263.9,
+   "heures_de_mer": 161.7,
+   "carburant_t": 33.8,
+   "co2_t": 108.5,
+   "especes": 14,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 90.5
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 84.2
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-tour-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 3",
+   "navires": 3,
+   "partage": "tour",
+   "rang": 1,
+   "milles": 1461.0,
+   "milles_zone": 237.6,
+   "heures_de_mer": 160.7,
+   "carburant_t": 33.6,
+   "co2_t": 107.8,
+   "especes": 14,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 84.2
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-tour-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 3",
+   "navires": 3,
+   "partage": "tour",
+   "rang": 2,
+   "milles": 1475.7,
+   "milles_zone": 269.9,
+   "heures_de_mer": 162.3,
+   "carburant_t": 34.0,
+   "co2_t": 108.9,
+   "especes": 15,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 90.1
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 88.7
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-tour-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 3",
+   "navires": 3,
+   "partage": "tour",
+   "rang": 3,
+   "milles": 1483.6,
+   "milles_zone": 265.8,
+   "heures_de_mer": 163.2,
+   "carburant_t": 34.2,
+   "co2_t": 109.5,
+   "especes": 12,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.64,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 663.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 91.7
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-total-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 3",
+   "navires": 3,
+   "partage": "total",
+   "rang": 1,
+   "optimum_prouve": true,
+   "milles": 1464.1,
+   "milles_zone": 240.7,
+   "heures_de_mer": 161.1,
+   "carburant_t": 33.7,
+   "co2_t": 108.1,
+   "especes": 15,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 85.4
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-total-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 3",
+   "navires": 3,
+   "partage": "total",
+   "rang": 2,
+   "optimum_prouve": true,
+   "milles": 1477.9,
+   "milles_zone": 260.1,
+   "heures_de_mer": 162.6,
+   "carburant_t": 34.0,
+   "co2_t": 109.1,
+   "especes": 12,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.43,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 663.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 90.1
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 87.5
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-total-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 3",
+   "navires": 3,
+   "partage": "total",
+   "rang": 3,
+   "optimum_prouve": true,
+   "milles": 1478.3,
+   "milles_zone": 272.5,
+   "heures_de_mer": 162.6,
+   "carburant_t": 34.0,
+   "co2_t": 109.1,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.64,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 91.7
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-juste-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 3",
+   "navires": 3,
+   "partage": "juste",
+   "rang": 1,
+   "optimum_prouve": true,
+   "milles": 1475.5,
+   "milles_zone": 252.1,
+   "heures_de_mer": 162.3,
+   "carburant_t": 34.0,
+   "co2_t": 108.9,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.43,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 10.6
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 79
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 88.7
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-juste-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 3",
+   "navires": 3,
+   "partage": "juste",
+   "rang": 2,
+   "optimum_prouve": true,
+   "milles": 1475.8,
+   "milles_zone": 270.7,
+   "heures_de_mer": 162.3,
+   "carburant_t": 34.0,
+   "co2_t": 108.9,
+   "especes": 13,
+   "debarquements": 6,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.53,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-islands",
+     "nom": "Orne Islands",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.2
+    },
+    {
+     "ordre": 2,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 24.8
+    },
+    {
+     "ordre": 3,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 56.5
+    },
+    {
+     "ordre": 10,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 11,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  },
+  {
+   "id": "flotte-3-juste-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 3",
+   "navires": 3,
+   "partage": "juste",
+   "rang": 3,
+   "optimum_prouve": true,
+   "milles": 1475.9,
+   "milles_zone": 270.1,
+   "heures_de_mer": 162.3,
+   "carburant_t": 34.0,
+   "co2_t": 108.9,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.64,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 91.7
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 38.8
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-tour-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 4",
+   "navires": 4,
+   "partage": "tour",
+   "rang": 1,
+   "milles": 1461.0,
+   "milles_zone": 237.6,
+   "heures_de_mer": 160.7,
+   "carburant_t": 33.6,
+   "co2_t": 107.8,
+   "especes": 14,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 84.2
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-tour-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 4",
+   "navires": 4,
+   "partage": "tour",
+   "rang": 2,
+   "milles": 1475.7,
+   "milles_zone": 269.9,
+   "heures_de_mer": 162.3,
+   "carburant_t": 34.0,
+   "co2_t": 108.9,
+   "especes": 15,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 90.1
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 88.7
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-tour-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 4",
+   "navires": 4,
+   "partage": "tour",
+   "rang": 3,
+   "milles": 1483.6,
+   "milles_zone": 265.8,
+   "heures_de_mer": 163.2,
+   "carburant_t": 34.2,
+   "co2_t": 109.5,
+   "especes": 12,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.64,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 663.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 91.7
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-tour-4",
+   "calcul": "flotte",
+   "ordre": 4,
+   "nom": "Navire 4 sur 4",
+   "navires": 4,
+   "partage": "tour",
+   "rang": 4,
+   "milles": 1509.4,
+   "milles_zone": 297.2,
+   "heures_de_mer": 166.0,
+   "carburant_t": 34.7,
+   "co2_t": 111.4,
+   "especes": 14,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.65,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-geant",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 663.1
+    },
+    {
+     "ordre": 2,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 30
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 109.1
+    },
+    {
+     "ordre": 6,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 62
+    },
+    {
+     "ordre": 8,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 39.5
+    },
+    {
+     "ordre": 10,
+     "lieu": "barrientos",
+     "nom": "Barrientos Island",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 13.4
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-total-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 4",
+   "navires": 4,
+   "partage": "total",
+   "rang": 1,
+   "optimum_prouve": true,
+   "milles": 1468.9,
+   "milles_zone": 250.3,
+   "heures_de_mer": 161.6,
+   "carburant_t": 33.8,
+   "co2_t": 108.4,
+   "especes": 16,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-geant",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 88.1
+    },
+    {
+     "ordre": 10,
+     "lieu": "barrientos",
+     "nom": "Barrientos Island",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 13.4
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-total-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 4",
+   "navires": 4,
+   "partage": "total",
+   "rang": 2,
+   "optimum_prouve": true,
+   "milles": 1475.9,
+   "milles_zone": 270.1,
+   "heures_de_mer": 162.3,
+   "carburant_t": 34.0,
+   "co2_t": 108.9,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.64,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 91.7
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 38.8
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-total-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 4",
+   "navires": 4,
+   "partage": "total",
+   "rang": 3,
+   "optimum_prouve": true,
+   "milles": 1481.0,
+   "milles_zone": 263.2,
+   "heures_de_mer": 162.9,
+   "carburant_t": 34.1,
+   "co2_t": 109.3,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.43,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 663.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 90.1
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 88.7
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-total-4",
+   "calcul": "flotte",
+   "ordre": 4,
+   "nom": "Navire 4 sur 4",
+   "navires": 4,
+   "partage": "total",
+   "rang": 4,
+   "optimum_prouve": true,
+   "milles": 1502.9,
+   "milles_zone": 333.0,
+   "heures_de_mer": 165.3,
+   "carburant_t": 34.6,
+   "co2_t": 110.9,
+   "especes": 13,
+   "debarquements": 6,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.53,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 616
+    },
+    {
+     "ordre": 2,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 3,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 4,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 5,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 7,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 8,
+     "lieu": "orne-islands",
+     "nom": "Orne Islands",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 24.8
+    },
+    {
+     "ordre": 9,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 118.8
+    },
+    {
+     "ordre": 10,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 11,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-juste-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 4",
+   "navires": 4,
+   "partage": "juste",
+   "rang": 1,
+   "optimum_prouve": true,
+   "milles": 1472.2,
+   "milles_zone": 253.6,
+   "heures_de_mer": 161.9,
+   "carburant_t": 33.9,
+   "co2_t": 108.7,
+   "especes": 16,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-geant",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 91.4
+    },
+    {
+     "ordre": 10,
+     "lieu": "barrientos",
+     "nom": "Barrientos Island",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 13.4
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-juste-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 4",
+   "navires": 4,
+   "partage": "juste",
+   "rang": 2,
+   "optimum_prouve": true,
+   "milles": 1486.3,
+   "milles_zone": 268.5,
+   "heures_de_mer": 163.5,
+   "carburant_t": 34.2,
+   "co2_t": 109.7,
+   "especes": 12,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.65,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 663.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 91.3
+    },
+    {
+     "ordre": 6,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 62
+    },
+    {
+     "ordre": 8,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 35.5
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-juste-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 4",
+   "navires": 4,
+   "partage": "juste",
+   "rang": 3,
+   "optimum_prouve": true,
+   "milles": 1487.0,
+   "milles_zone": 270.0,
+   "heures_de_mer": 163.6,
+   "carburant_t": 34.2,
+   "co2_t": 109.8,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.43,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 663.1
+    },
+    {
+     "ordre": 2,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 41.6
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 90.5
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 85.4
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-4-juste-4",
+   "calcul": "flotte",
+   "ordre": 4,
+   "nom": "Navire 4 sur 4",
+   "navires": 4,
+   "partage": "juste",
+   "rang": 4,
+   "optimum_prouve": true,
+   "milles": 1487.7,
+   "milles_zone": 281.9,
+   "heures_de_mer": 163.6,
+   "carburant_t": 34.3,
+   "co2_t": 109.8,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.64,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 23.6
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 109.4
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-tour-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 5",
+   "navires": 5,
+   "partage": "tour",
+   "rang": 1,
+   "milles": 1461.0,
+   "milles_zone": 237.6,
+   "heures_de_mer": 160.7,
+   "carburant_t": 33.6,
+   "co2_t": 107.8,
+   "especes": 14,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 84.2
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-tour-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 5",
+   "navires": 5,
+   "partage": "tour",
+   "rang": 2,
+   "milles": 1475.7,
+   "milles_zone": 269.9,
+   "heures_de_mer": 162.3,
+   "carburant_t": 34.0,
+   "co2_t": 108.9,
+   "especes": 15,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 90.1
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 88.7
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-tour-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 5",
+   "navires": 5,
+   "partage": "tour",
+   "rang": 3,
+   "milles": 1483.6,
+   "milles_zone": 265.8,
+   "heures_de_mer": 163.2,
+   "carburant_t": 34.2,
+   "co2_t": 109.5,
+   "especes": 12,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.64,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 663.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 91.7
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-tour-4",
+   "calcul": "flotte",
+   "ordre": 4,
+   "nom": "Navire 4 sur 5",
+   "navires": 5,
+   "partage": "tour",
+   "rang": 4,
+   "milles": 1509.4,
+   "milles_zone": 297.2,
+   "heures_de_mer": 166.0,
+   "carburant_t": 34.7,
+   "co2_t": 111.4,
+   "especes": 14,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.65,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-geant",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 663.1
+    },
+    {
+     "ordre": 2,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 30
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 109.1
+    },
+    {
+     "ordre": 6,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 62
+    },
+    {
+     "ordre": 8,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 39.5
+    },
+    {
+     "ordre": 10,
+     "lieu": "barrientos",
+     "nom": "Barrientos Island",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 13.4
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-total-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 5",
+   "navires": 5,
+   "partage": "total",
+   "rang": 1,
+   "optimum_prouve": true,
+   "milles": 1468.9,
+   "milles_zone": 250.3,
+   "heures_de_mer": 161.6,
+   "carburant_t": 33.8,
+   "co2_t": 108.4,
+   "especes": 16,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-geant",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 88.1
+    },
+    {
+     "ordre": 10,
+     "lieu": "barrientos",
+     "nom": "Barrientos Island",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 13.4
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-total-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 5",
+   "navires": 5,
+   "partage": "total",
+   "rang": 2,
+   "optimum_prouve": true,
+   "milles": 1489.5,
+   "milles_zone": 271.7,
+   "heures_de_mer": 163.8,
+   "carburant_t": 34.3,
+   "co2_t": 109.9,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.65,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 663.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 91.3
+    },
+    {
+     "ordre": 6,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 62
+    },
+    {
+     "ordre": 8,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 36.8
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-total-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 5",
+   "navires": 5,
+   "partage": "total",
+   "rang": 3,
+   "optimum_prouve": true,
+   "milles": 1495.3,
+   "milles_zone": 289.5,
+   "heures_de_mer": 164.5,
+   "carburant_t": 34.4,
+   "co2_t": 110.4,
+   "especes": 16,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-geant",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 21
+    },
+    {
+     "ordre": 6,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 90.1
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "barrientos",
+     "nom": "Barrientos Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 101.4
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 13.4
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-total-4",
+   "calcul": "flotte",
+   "ordre": 4,
+   "nom": "Navire 4 sur 5",
+   "navires": 5,
+   "partage": "total",
+   "rang": 4,
+   "optimum_prouve": true,
+   "milles": 1496.2,
+   "milles_zone": 279.2,
+   "heures_de_mer": 164.6,
+   "carburant_t": 34.4,
+   "co2_t": 110.4,
+   "especes": 12,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.65,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 663.1
+    },
+    {
+     "ordre": 2,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 30
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 109.4
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 38.8
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-total-5",
+   "calcul": "flotte",
+   "ordre": 5,
+   "nom": "Navire 5 sur 5",
+   "navires": 5,
+   "partage": "total",
+   "rang": 5,
+   "optimum_prouve": true,
+   "milles": 1502.9,
+   "milles_zone": 333.0,
+   "heures_de_mer": 165.3,
+   "carburant_t": 34.6,
+   "co2_t": 110.9,
+   "especes": 13,
+   "debarquements": 6,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.53,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 616
+    },
+    {
+     "ordre": 2,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 3,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 4,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 5,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 7,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.3
+    },
+    {
+     "ordre": 8,
+     "lieu": "orne-islands",
+     "nom": "Orne Islands",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 24.8
+    },
+    {
+     "ordre": 9,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 118.8
+    },
+    {
+     "ordre": 10,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 11,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-juste-1",
+   "calcul": "flotte",
+   "ordre": 1,
+   "nom": "Navire 1 sur 5",
+   "navires": 5,
+   "partage": "juste",
+   "rang": 1,
+   "optimum_prouve": true,
+   "milles": 1468.9,
+   "milles_zone": 250.3,
+   "heures_de_mer": 161.6,
+   "carburant_t": 33.8,
+   "co2_t": 108.4,
+   "especes": 16,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-geant",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 669.5
+    },
+    {
+     "ordre": 2,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 21
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 64.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 88.1
+    },
+    {
+     "ordre": 10,
+     "lieu": "barrientos",
+     "nom": "Barrientos Island",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 13.4
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-juste-2",
+   "calcul": "flotte",
+   "ordre": 2,
+   "nom": "Navire 2 sur 5",
+   "navires": 5,
+   "partage": "juste",
+   "rang": 2,
+   "optimum_prouve": true,
+   "milles": 1489.5,
+   "milles_zone": 271.7,
+   "heures_de_mer": 163.8,
+   "carburant_t": 34.3,
+   "co2_t": 109.9,
+   "especes": 13,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.65,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 663.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 91.3
+    },
+    {
+     "ordre": 6,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 62
+    },
+    {
+     "ordre": 8,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "yankee",
+     "nom": "Yankee Harbour",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 36.8
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 6.5
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-juste-3",
+   "calcul": "flotte",
+   "ordre": 3,
+   "nom": "Navire 3 sur 5",
+   "navires": 5,
+   "partage": "juste",
+   "rang": 3,
+   "optimum_prouve": true,
+   "milles": 1495.8,
+   "milles_zone": 290.0,
+   "heures_de_mer": 164.5,
+   "carburant_t": 34.4,
+   "co2_t": 110.4,
+   "especes": 16,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.42,
+   "liste_especes": [
+    "adelie",
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "elephant-mer",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-geant",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 651.9
+    },
+    {
+     "ordre": 2,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 17.3
+    },
+    {
+     "ordre": 3,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 4,
+     "lieu": "charcot",
+     "nom": "Port Charcot (Booth Island)",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 4.9
+    },
+    {
+     "ordre": 5,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 20.3
+    },
+    {
+     "ordre": 6,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 1.3
+    },
+    {
+     "ordre": 7,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 91.3
+    },
+    {
+     "ordre": 8,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 9,
+     "lieu": "barrientos",
+     "nom": "Barrientos Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 101.4
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 13.4
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-juste-4",
+   "calcul": "flotte",
+   "ordre": 4,
+   "nom": "Navire 4 sur 5",
+   "navires": 5,
+   "partage": "juste",
+   "rang": 4,
+   "optimum_prouve": true,
+   "milles": 1496.2,
+   "milles_zone": 279.2,
+   "heures_de_mer": 164.6,
+   "carburant_t": 34.4,
+   "co2_t": 110.4,
+   "especes": 12,
+   "debarquements": 5,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.65,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 663.1
+    },
+    {
+     "ordre": 2,
+     "lieu": "neko",
+     "nom": "Neko Harbour",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 10.6
+    },
+    {
+     "ordre": 3,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 30
+    },
+    {
+     "ordre": 4,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 5,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 109.4
+    },
+    {
+     "ordre": 6,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 8.2
+    },
+    {
+     "ordre": 7,
+     "lieu": "whalers",
+     "nom": "Whalers Bay (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 53.2
+    },
+    {
+     "ordre": 8,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 3.7
+    },
+    {
+     "ordre": 9,
+     "lieu": "half-moon",
+     "nom": "Half Moon Island",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 38.8
+    },
+    {
+     "ordre": 10,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 4.6
+    }
+   ]
+  },
+  {
+   "id": "flotte-5-juste-5",
+   "calcul": "flotte",
+   "ordre": 5,
+   "nom": "Navire 5 sur 5",
+   "navires": 5,
+   "partage": "juste",
+   "rang": 5,
+   "optimum_prouve": true,
+   "milles": 1502.7,
+   "milles_zone": 332.8,
+   "heures_de_mer": 165.3,
+   "carburant_t": 34.6,
+   "co2_t": 110.9,
+   "especes": 13,
+   "debarquements": 6,
+   "sorties_zodiac": 5,
+   "monuments": 2,
+   "continent": 1,
+   "demi_journees_libres": 0,
+   "risque_vent": 0.54,
+   "liste_especes": [
+    "chionis",
+    "cormoran",
+    "crabier",
+    "damier",
+    "goeland",
+    "jugulaire",
+    "labbe",
+    "oceanite-wilson",
+    "otarie",
+    "papou",
+    "petrel-neiges",
+    "sterne",
+    "weddell"
+   ],
+   "escales": [
+    {
+     "ordre": 1,
+     "lieu": "spert",
+     "nom": "Spert Island",
+     "date": "2026-01-11",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 616
+    },
+    {
+     "ordre": 2,
+     "lieu": "mikkelsen",
+     "nom": "D'Hainaut Island (Mikkelsen Harbour)",
+     "date": "2026-01-11",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 8.2
+    },
+    {
+     "ordre": 3,
+     "lieu": "damoy",
+     "nom": "Damoy Point",
+     "date": "2026-01-12",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 90.5
+    },
+    {
+     "ordre": 4,
+     "lieu": "jougla",
+     "nom": "Jougla Point",
+     "date": "2026-01-12",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 1.2
+    },
+    {
+     "ordre": 5,
+     "lieu": "goudier",
+     "nom": "Goudier Island (Port Lockroy)",
+     "date": "2026-01-13",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 0.9
+    },
+    {
+     "ordre": 6,
+     "lieu": "lemaire",
+     "nom": "Lemaire Channel",
+     "date": "2026-01-13",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 20.7
+    },
+    {
+     "ordre": 7,
+     "lieu": "paradise",
+     "nom": "Paradise Harbour",
+     "date": "2026-01-14",
+     "moment": "matin",
+     "activite": "zodiac",
+     "milles": 31.9
+    },
+    {
+     "ordre": 8,
+     "lieu": "orne-harbour",
+     "nom": "Orne Harbour",
+     "date": "2026-01-14",
+     "moment": "après-midi",
+     "activite": "débarquement",
+     "milles": 17.3
+    },
+    {
+     "ordre": 9,
+     "lieu": "pendulum",
+     "nom": "Pendulum Cove (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 116.3
+    },
+    {
+     "ordre": 10,
+     "lieu": "telefon",
+     "nom": "Telefon Bay (Deception Island)",
+     "date": "2026-01-15",
+     "moment": "matin",
+     "activite": "débarquement",
+     "milles": 1.9
+    },
+    {
+     "ordre": 11,
+     "lieu": "edinburgh",
+     "nom": "Edinburgh Hill",
+     "date": "2026-01-15",
+     "moment": "après-midi",
+     "activite": "zodiac",
+     "milles": 43.9
+    }
+   ]
+  }
+ ]
+}

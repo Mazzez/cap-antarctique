@@ -122,6 +122,7 @@ caption { text-align: left; }
 .onglets { display: grid; grid-template-columns: 1fr 1fr; margin: 16px 0 12px; }
 .onglets button:nth-child(odd) { border-left: 0; }
 .onglets button:nth-child(n + 3) { border-top: 1px solid var(--trait); }
+.onglets button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .voyages { width: 100%; font-size: 14px; }
 .voyages th, .voyages td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--trait); }
 .voyages thead th { padding-top: 0; font-size: 13px; color: var(--encre-2); }
@@ -266,6 +267,14 @@ caption { text-align: left; }
 .programme-jeu p { margin-top: 3px; font-size: 12px; line-height: 1.4; }
 .programme-jeu .lien { padding-top: 6px; font-size: 13px; }
 .souci { color: var(--alerte); }
+
+/* Plusieurs navires : une ligne par taille de flotte */
+.detours tr > :first-child { width: 112px; }
+.detours tr > :last-child { width: auto; padding-right: 0; text-align: left; }
+.sans-plan { fill: none; stroke: var(--alerte-vive); stroke-width: 2.5; stroke-linecap: round; }
+.flotte tr > :first-child { width: 128px; }
+.flotte .lien { margin-right: 8px; }
+.flotte .choisi .lien { font-weight: 700; }
 
 /* Source et requête, sous chaque figure */
 .requete { margin-top: 18px; font-size: 13px; color: var(--encre-2); }

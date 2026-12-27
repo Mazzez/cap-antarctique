@@ -240,6 +240,69 @@ Il reste de 0,3 à 34 millions d'états par voyage, traités en 10 secondes au p
 
 Dans cet onglet, le visiteur compose son voyage, une escale par demi-journée. Pour chaque trajet, la requête `VERIFIER` demande au graphe la règle qui bloque l'arrivée et le temps de mer. La page applique ensuite les mêmes règles que `noyau.controler` : temps de trajet, sites voisins, arrivée et retour. Un voyage possible est comparé au vrai voyage et au plan « sites au choix ».
 
+## La flotte
+
+Un site n'accueille qu'un navire à la fois. C'est écrit dans les fiches des sites et dans la Mesure 15 (2009) du Traité sur l'Antarctique, adoptée mais pas encore en vigueur, et déjà appliquée par l'IAATO. Quand plusieurs navires veulent les mêmes sites, qui fait le détour ? La question intéresse d'abord l'IAATO, l'association qui gère les réservations. Aujourd'hui, elle attribue les créneaux « premier arrivé, premier servi » ([règles de l'IAATO](https://iaato.org/members_handbook/member-obligations/pre-season)). `python modele/flotte.py` y répond en deux minutes environ.
+
+### Nos cinq plans se gênent-ils ?
+
+Les cinq vrais voyages ne se gênent jamais. Nos plans « sites au choix », calculés séparément, se gênent une fois : le 5 janvier au matin, le Plancius et l'Ortelius sont tous les deux à Pléneau Island (requête Q11). Si l'Ortelius évite tous les créneaux du Plancius, il fait 0,2 mille de plus. Si c'est le Plancius qui laisse la place, 1,8 mille de plus. C'est une limite des plans calculés un par un, facile à corriger ici.
+
+### Plusieurs navires le même jour
+
+Ce cas est imaginé : des navires identiques partent le même jour, avec les dates et les promesses d'un vrai voyage du Hondius, HDS26-26. On compare deux façons de partager les sites :
+
+- **chacun son tour** : le premier réserve son meilleur voyage, le deuxième choisit parmi les créneaux qui restent, et ainsi de suite ;
+- **plan commun** : on choisit tous les voyages ensemble.
+
+Un **créneau** est un site pendant une demi-journée. Un voyage réserve un créneau pour chaque site officiel et pour chaque lieu de débarquement. Les simples lieux de sortie en zodiac (Lemaire, Paradise Harbour, Spert Island, Edinburgh Hill) se partagent. La limite de deux ou trois navires par jour est respectée d'office, car il y a deux demi-journées par jour. Hannah Point, limité à un navire par jour, est fermé à ces dates.
+
+### Les formules
+
+D'abord, le programme écrit la liste $P$ de tous les voyages possibles d'un navire : ils sont 64 144. Le voyage $p$ fait $c_p$ milles et réserve les créneaux $R_p$. La décision est $w_p = 1$ si un navire fait le voyage $p$. Pour $N$ navires :
+
+$$\min \sum_{p \in P} c_p w_p$$
+
+1. Un voyage par navire : $\sum_p w_p = N$.
+2. Un navire à la fois : pour chaque créneau $r$, la somme des $w_p$ des voyages qui réservent $r$ est au plus 1.
+
+Ce problème s'appelle « set packing » : choisir des ensembles qui n'ont rien en commun.
+
+Pour le plan commun **le plus juste**, on cherche en deux temps. D'abord, la plus petite longueur $C$ que personne ne dépasse : on garde seulement les voyages avec $c_p \le C$, et on baisse $C$ tant que $N$ voyages compatibles existent (dichotomie). Ensuite, sans dépasser $C$, le plus petit total.
+
+Pourquoi une liste ? Un seul grand modèle, avec un graphe espace-temps par navire, ne prouvait rien à partir de quatre navires en quatre minutes : les navires sont identiques, et le solveur perd son temps à les échanger. Avec la liste, un voyage n'a pas de numéro de navire. Tout est prouvé. Deux choses raccourcissent encore le calcul : on retire les voyages qui réservent plus qu'un autre sans être plus courts (il en reste 19 632), et ceux qui sont trop longs pour battre la meilleure flotte connue.
+
+### Les résultats
+
+Milles de chaque navire. Seul, un navire fait 1 461,0 milles. Le « plus grand détour » est l'écart entre le navire le plus mal servi et ces 1 461,0 milles.
+
+| Navires | Façon de partager | Milles de chaque navire | Total | Plus grand détour |
+|---|---|---|---|---|
+| 2 | chacun son tour | 1 461,0 ; 1 475,7 | 2 936,7 | + 14,7 |
+| 2 | plan commun, le plus petit total | 1 464,1 ; 1 472,6 | 2 936,7 | + 11,6 |
+| 2 | plan commun, le plus juste | 1 467,4 ; 1 469,7 | 2 937,1 | + 8,7 |
+| 3 | chacun son tour | 1 461,0 ; 1 475,7 ; 1 483,6 | 4 420,3 | + 22,6 |
+| 3 | plan commun, le plus petit total | 1 464,1 ; 1 477,9 ; 1 478,3 | 4 420,3 | + 17,3 |
+| 3 | plan commun, le plus juste | 1 475,5 ; 1 475,8 ; 1 475,9 | 4 427,2 | + 14,9 |
+| 4 | chacun son tour | 1 461,0 ; 1 475,7 ; 1 483,6 ; 1 509,4 | 5 929,7 | + 48,4 |
+| 4 | plan commun, le plus petit total | 1 468,9 ; 1 475,9 ; 1 481,0 ; 1 502,9 | 5 928,7 | + 41,9 |
+| 4 | plan commun, le plus juste | 1 472,2 ; 1 486,3 ; 1 487,0 ; 1 487,7 | 5 933,2 | + 26,7 |
+| **5** | **chacun son tour** | **le cinquième navire n'a aucun plan** | | |
+| 5 | plan commun, le plus petit total | 1 468,9 ; 1 489,5 ; 1 495,3 ; 1 496,2 ; 1 502,9 | 7 452,8 | + 41,9 |
+| **5** | **plan commun, le plus juste** | 1 468,9 ; 1 489,5 ; 1 495,8 ; 1 496,2 ; 1 502,7 | 7 453,1 | + 41,7 |
+| 6 | plan commun | impossible | | |
+
+Tous les plans communs sont des optimums prouvés, et l'impossibilité à six navires aussi. À total égal, on garde la flotte la plus juste.
+
+### Ce qu'on remarque
+
+- **« Premier arrivé, premier servi » ne gaspille presque rien.** Jusqu'à trois navires, son total est déjà le plus petit possible. À quatre, il fait 1,0 mille de trop sur 5 929,7.
+- **Mais l'ordre d'arrivée décide qui paie.** À quatre navires, le premier ne perd rien et le dernier fait 48,4 milles de plus. Le plan le plus juste ramène ce plus grand détour à 26,7 milles, pour 3,5 milles de plus au total.
+- **Un plan commun fait passer un navire de plus.** Chacun son tour, le cinquième navire ne trouve plus aucun plan qui tient ses promesses. Ensemble, les cinq y arrivent.
+- **Six navires, c'est impossible, et on peut le voir sans solveur.** Le dernier jour, chaque navire doit être dans les Shetland du Sud, faire sa sortie à Edinburgh Hill et rentrer à temps. Il n'y a que cinq façons de finir : Telefon Bay, Half Moon Island ou Yankee Harbour le matin, Barrientos Island le matin ou l'après-midi.
+
+Ces nombres dépendent des dates et des promesses choisies. Avec d'autres voyages, la place peut manquer plus tôt, ou plus tard.
+
 ## Les hypothèses
 
 | Hypothèse | Valeur | D'où elle vient |
@@ -259,7 +322,7 @@ Cela donne environ 29 kg de carburant par mille à 10 nœuds. C'est une estimati
 ## Les limites
 
 - Le modèle connaît tout à l'avance. Il ne voit ni la glace, ni la météo du jour. L'écart avec le vrai voyage est donc un gain possible, pas une erreur du capitaine.
-- Il suppose que chaque site est libre. En vrai, les navires de l'IAATO réservent leurs créneaux : le meilleur plan n'était peut-être plus disponible.
+- Il suppose que chaque site est libre. En vrai, les navires de l'IAATO réservent leurs créneaux : le meilleur plan n'était peut-être plus disponible. La partie « La flotte » montre ce que cela change.
 - La durée d'une escale est la même pour tous les navires. Le Hondius a 170 passagers : il débarque en deux groupes, ce qui prend plus de temps.
 - Le vent fort est mesuré du 28 décembre au 12 janvier. Pour les voyages plus tardifs, c'est une approximation.
 - Le vrai voyage proposait aussi du camping, du kayak et de l'alpinisme, qui demandent des lieux précis.
@@ -281,6 +344,8 @@ Cela donne environ 29 kg de carburant par mille à 10 nœuds. C'est une estimati
   - « sites au choix » sans la règle du continent, puis sans celle des demi-journées : ce que coûte chacune.
 - « Sites au choix » a aussi été résolu avec un troisième solveur, SCIP : mêmes milles pour les quatre voyages ajoutés.
 - Compromis et refus : `python modele/compromis.py` compare lui-même HiGHS et la programmation dynamique, qui retrouve aussi le plan « sites au choix » des cinq voyages. Pour HDS26-26, PLA26-26 et HDS27-26, les 52 refus ont en plus été recalculés un par un avec HiGHS : mêmes milles.
+- La flotte : `python modele/flotte.py` vérifie chaque voyage avec `noyau.controler`, puis demande au graphe si un créneau sert deux fois. Il refait aussi « chacun son tour » par programmation dynamique, sans la liste : mêmes milles, et aucun plan pour le cinquième navire. À milles égaux, le premier, le deuxième, le troisième et le quatrième navire n'ont chacun qu'un seul meilleur voyage : le résultat ne dépend donc pas d'un choix au hasard.
+- Autres contrôles de la flotte : le grand modèle espace-temps donne les mêmes totaux pour deux et trois navires. Un autre solveur, CP-SAT, retrouve l'optimum pour quatre navires et l'impossibilité pour six. Pour cinq, il trouve le même total, sans le prouver en 400 secondes.
 - « À vous de jouer » : 3 000 voyages tirés au hasard ont été jugés par la page, puis par `noyau.controler`. Même verdict à chaque fois. Parmi les 886 voyages possibles et complets, aucun n'est plus court que le modèle.
 
 ## Référence

@@ -110,7 +110,7 @@ export default function Carte({
   donnees: Donnees;
   voyage: Plan;
   reel: Plan;
-  mode: "voyages" | "vrais" | "compromis" | "navire" | "suite" | "jeu";
+  mode: "voyages" | "vrais" | "compromis" | "navire" | "suite" | "jeu" | "flotte";
   autreRoute: string; // le nom de la route en pointillés, dans la légende
   soucis: string[]; // les escales impossibles du voyage composé par le visiteur
   sites: Compatibilite[];
@@ -183,7 +183,7 @@ export default function Carte({
   // Pendant un voyage, on regarde ce qui reste : l'escale en cours et les deux suites, prévue et recalculée.
   // Pour un vrai voyage, les deux routes en entier.
   const k0 = suite?.k0 ?? 0;
-  const deuxRoutes = mode === "vrais" || mode === "compromis" || mode === "jeu";
+  const deuxRoutes = mode === "vrais" || mode === "compromis" || mode === "jeu" || mode === "flotte";
   const vueEscales = useCallback(() => {
     const reste = k0 ? [...voyage.escales.slice(faites(voyage, k0) - 1), ...reel.escales.slice(faites(reel, k0))] : deuxRoutes ? [...voyage.escales, ...reel.escales] : voyage.escales;
     return cadrer(reste.map((e) => position.get(e.lieu)!), Math.min(122, w * 0.14));

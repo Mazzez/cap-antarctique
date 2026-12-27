@@ -106,3 +106,19 @@ MATCH (r:Route)-[:HAS_SCENARIO]->(:Scenario {calcul: 'choix'})-[x:REJECTS]->(p:P
 RETURN p.name AS site, count(*) AS refus, min(x.surcout) AS le_moins_cher, max(x.surcout) AS le_plus_cher,
   collect(CASE WHEN x.surcout IS NULL THEN r.id END) AS impossible
 ORDER BY le_moins_cher, site;
+
+// Q11. Nos cinq plans se gênent-ils ? Deux navires au même site, la même demi-journée (après modele/flotte.py)
+MATCH (n:Ship)-[:SAILS]->(:Route)-[:HAS_SCENARIO]->(a:Scenario {calcul: 'choix'})-[v:VISITS]->(p:LandingSite)
+MATCH (p)<-[w:VISITS]-(b:Scenario {calcul: 'choix'})<-[:HAS_SCENARIO]-(:Route)<-[:SAILS]-(m:Ship)
+WHERE a <> b AND v.date = w.date AND v.moment = w.moment
+OPTIONAL MATCH (a)-[x:YIELDS_TO]->(b)
+RETURN p.name AS site, v.date AS jour, v.moment AS moment, n.name AS laisse_la_place, m.name AS reste, x.surcout AS milles_de_plus
+ORDER BY milles_de_plus;
+
+// Q12. Plusieurs navires le même jour : combien de milles de plus pour chacun ? (après modele/flotte.py)
+MATCH (seul:Scenario {calcul: 'choix'})<-[:HAS_SCENARIO]-(r:Route)-[:HAS_SCENARIO]->(c:Scenario {calcul: 'flotte'})
+WITH seul, c ORDER BY c.rang
+WITH c.navires AS navires, c.partage AS partage, seul.milles AS seul, collect(c.milles) AS milles
+RETURN navires, partage, [m IN milles | round(m - seul, 1)] AS milles_de_plus, navires - size(milles) AS sans_plan,
+  round(reduce(s = 0.0, m IN milles | s + m), 1) AS total
+ORDER BY navires, partage DESC;

@@ -2,7 +2,7 @@ import copie from "@/data/secours.json";
 import { ecrire, lire } from "./neo4j";
 import { compatibles, remplacants, verifications, type Trajets } from "./regles";
 import * as Q from "./requetes";
-import type { Calcul, Compatibilite, Distance, Donnees, Escale, EscaleFermee, Espece, Lieu, Navire, PlanCompare, Refus, Remplacant, Verification, Voyage, VraiVoyage, Zone } from "./types";
+import type { Calcul, Compatibilite, Conflit, Distance, Donnees, Escale, EscaleFermee, Espece, Flotte, Lieu, Navire, PlanCompare, PlanFlotte, Refus, Remplacant, Verification, Voyage, VraiVoyage, Zone } from "./types";
 
 const secours = copie as unknown as Donnees;
 const LIMITE = 6000; // ms : au-delà, la copie de secours prend le relais
@@ -32,6 +32,7 @@ type LigneVraie = Omit<PlanCompare, "escales"> & Pick<VraiVoyage, "nomNavire" | 
 
 type LigneCompromis = Omit<PlanCompare, "escales"> & { route: string };
 type LigneRefus = Refus & { route: string };
+type LigneFlotte = Omit<PlanFlotte, "escales"> & Pick<Flotte, "route" | "voyagesPossibles" | "naviresMax">;
 
 /** Range les lignes par vrai voyage. Un voyage incomplet n'est pas montré. */
 function regrouper(lignes: LigneVraie[], compromis: LigneCompromis[], refus: LigneRefus[], avecEscales: (v: Omit<PlanCompare, "escales">) => PlanCompare): VraiVoyage[] {
@@ -55,12 +56,14 @@ function regrouper(lignes: LigneVraie[], compromis: LigneCompromis[], refus: Lig
 
 export async function chargerDonnees(): Promise<Donnees> {
   const direct = await essayer(async (): Promise<Donnees> => {
-    const [lieux, voyages, vrais, compromis, refus, escales, navires, zones, especes, distances, ecriture] = await Promise.all([
+    const [lieux, voyages, vrais, compromis, refus, flotte, conflits, escales, navires, zones, especes, distances, ecriture] = await Promise.all([
       lire<Lieu>(Q.LIEUX),
       lire<Omit<Voyage, "escales">>(Q.VOYAGES),
       lire<LigneVraie>(Q.VRAIS_VOYAGES),
       lire<LigneCompromis>(Q.COMPROMIS),
       lire<LigneRefus>(Q.REFUS),
+      lire<LigneFlotte>(Q.FLOTTE),
+      lire<Conflit>(Q.CONFLITS),
       lire<Escale & { voyage: string }>(Q.PROGRAMME),
       lire<Navire>(Q.NAVIRES),
       lire<Zone>(Q.ZONES),
@@ -69,9 +72,10 @@ export async function chargerDonnees(): Promise<Donnees> {
       lire<{ date: string | null }>(Q.LIRE_DATE),
     ]);
     // Un refus sans règle et sans relation REJECTS : les plans ont été recalculés, mais pas les refus.
-    if (!voyages.length || !vrais.length || !compromis.length || refus.some((r) => !r.permis && !r.regle)) {
-      throw new Error("il manque des résultats dans la base, lancer modele/planifier.py, modele/cinq_voyages.py, puis modele/compromis.py --ranger");
+    if (!voyages.length || !vrais.length || !compromis.length || !flotte.length || refus.some((r) => !r.permis && !r.regle)) {
+      throw new Error("il manque des résultats dans la base, lancer modele/planifier.py, modele/cinq_voyages.py, puis modele/compromis.py --ranger et modele/flotte.py --ranger");
     }
+    const { route, voyagesPossibles, naviresMax } = flotte[0];
     const avecEscales = <V extends { id: string }>(v: V) => ({
       ...v,
       escales: escales.filter((e) => e.voyage === v.id).map(({ voyage: _, ...e }) => e),
@@ -83,6 +87,10 @@ export async function chargerDonnees(): Promise<Donnees> {
       lieux,
       voyages: voyages.map(avecEscales),
       vrais: regrouper(vrais, compromis, refus, avecEscales),
+      flotte: {
+        route, voyagesPossibles, naviresMax, conflits,
+        plans: flotte.map(({ route: _, voyagesPossibles: __, naviresMax: ___, ...p }) => avecEscales(p)),
+      },
       navires,
       zones,
       especes,

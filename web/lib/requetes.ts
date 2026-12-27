@@ -53,6 +53,24 @@ WITH r, p, x, head(collect(g.texte)) AS regle
 RETURN r.id AS route, p.id AS id, p.name AS nom, x IS NOT NULL AS permis, regle, x.surcout AS surcout
 ORDER BY r.debut, surcout, nom`;
 
+export const FLOTTE = `// Plusieurs navires partent le même jour : le voyage de chacun, selon la façon de partager les sites
+MATCH (n:Ship)-[:SAILS]->(r:Route)-[:HAS_SCENARIO]->(c:Scenario {calcul: 'flotte'})
+RETURN r.id AS route, r.voyages_possibles AS voyagesPossibles, r.navires_max AS naviresMax,
+  c.navires AS navires, c.partage AS partage, c.rang AS rang,
+  c.id AS id, n.id AS navire, c.name AS nom, c.milles AS milles, c.heures_de_mer AS heures,
+  c.carburant_t AS carburant, c.co2_t AS co2, c.especes AS nbEspeces, c.debarquements AS debarquements,
+  c.sorties_zodiac AS sorties, c.monuments AS monuments, c.continent AS continent,
+  c.demi_journees_libres AS libres, c.risque_vent AS risqueVent, c.optimum_prouve AS prouve,
+  COLLECT { MATCH (c)-[:SHOWS]->(e:Species) RETURN e.id ORDER BY e.id } AS especes
+ORDER BY navires, partage, rang`;
+
+export const CONFLITS = `// Deux plans du modèle au même site, au même moment : combien de milles de plus pour celui qui laisse la place ?
+MATCH (n:Ship)-[:SAILS]->(:Route)-[:HAS_SCENARIO]->(a:Scenario {calcul: 'choix'})-[x:YIELDS_TO]->(b:Scenario)
+MATCH (a)-[v:VISITS]->(p:LandingSite)<-[w:VISITS]-(b)
+WHERE v.date = w.date AND v.moment = w.moment
+RETURN p.name AS site, toString(v.date) AS date, v.moment AS moment, n.name AS cede, v.activite AS activite, x.surcout AS surcout
+ORDER BY surcout`;
+
 export const VERIFIER = `// Le voyage du visiteur : pour chaque trajet, la règle qui bloque l'arrivée, et le temps de mer
 MATCH (n:Ship)-[:SAILS]->(r:Route {id: $route}), (g:Regulation {type: 'vitesse_max'})
 WITH n, r, min(g.valeur) AS limite

@@ -84,6 +84,31 @@ export interface VraiVoyage {
   refus: Refus[]; // les sites absents du plan « choix »
 }
 
+/** Façon de partager les sites entre plusieurs navires : réserver chacun son tour, ou faire un plan commun
+ *  (le plus petit total, ou le plus petit détour pour le navire le plus mal servi). */
+export type Partage = "tour" | "total" | "juste";
+/** Le voyage d'un navire de la flotte. */
+export type PlanFlotte = PlanCompare & { navires: number; partage: Partage; rang: number };
+
+/** Deux plans du modèle au même site, au même moment, et ce que coûte à un navire de laisser la place. */
+export interface Conflit {
+  site: string;
+  date: string;
+  moment: "matin" | "après-midi";
+  cede: string; // le navire qui laisse la place
+  activite: Activite;
+  surcout: number;
+}
+
+/** Plusieurs navires identiques, le même jour. */
+export interface Flotte {
+  route: string; // le vrai voyage que chacun veut faire
+  voyagesPossibles: number; // pour un navire seul, avec toutes les promesses tenues
+  naviresMax: number;
+  plans: PlanFlotte[];
+  conflits: Conflit[];
+}
+
 /** Pourquoi un site n'est pas dans le plan : une règle le bloque, ou l'imposer allonge le voyage. */
 export interface Refus {
   id: string;
@@ -147,6 +172,7 @@ export interface Donnees {
   lieux: Lieu[];
   voyages: Voyage[];
   vrais: VraiVoyage[];
+  flotte: Flotte;
   navires: Navire[];
   zones: Zone[];
   especes: Espece[];

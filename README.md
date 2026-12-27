@@ -8,7 +8,7 @@ Projet de recherche opérationnelle, 2e année, ESSAI (2026-2027).
 
 ![Vrai voyage et plan du modèle](resultats/carte_voyages.png)
 
-Avec autant d'escales que le vrai voyage du Plancius, le modèle fait 69 milles de moins (4,6 %) et passe de 14 à 16 espèces. Sur cinq vrais voyages de la même saison, faits par trois navires, il fait 1 à 5 % de milles de moins, à service égal et sans changer ses réglages. Voir une espèce de plus coûte le plus souvent 3 à 11 milles. Les hypothèses et les limites sont dans [modele/MODELE.md](modele/MODELE.md).
+Avec autant d'escales que le vrai voyage du Plancius, le modèle fait 69 milles de moins (4,6 %) et passe de 14 à 16 espèces. Sur cinq vrais voyages de la même saison, faits par trois navires, il fait 1 à 5 % de milles de moins, à service égal et sans changer ses réglages. Voir une espèce de plus coûte le plus souvent 3 à 11 milles. Si plusieurs navires partent le même jour, un plan commun en fait passer cinq, contre quatre quand chacun réserve à son tour. Les hypothèses et les limites sont dans [modele/MODELE.md](modele/MODELE.md).
 
 ## Le graphe
 
@@ -30,6 +30,7 @@ graph LR
   Route -->|HAS_SCENARIO| Scenario
   Scenario -->|VISITS| Port
   Scenario -->|REJECTS| Port
+  Scenario -->|YIELDS_TO| Scenario
   Scenario -->|SHOWS| Species
 ```
 
@@ -46,11 +47,12 @@ python modele/exemple.py       # l'exemple à trois sites
 python modele/planifier.py     # cherche les meilleurs voyages, écrit les scénarios
 python modele/cinq_voyages.py  # compare le modèle à cinq vrais voyages (après planifier.py)
 python modele/compromis.py     # ce que coûte une espèce, ou un site, de plus (environ 3 min)
-python graphe/interroger.py    # lance les requêtes Q1 à Q10
+python modele/flotte.py        # plusieurs navires le même jour, un seul par site à la fois (environ 2 min)
+python graphe/interroger.py    # lance les requêtes Q1 à Q12
 python modele/suite.py choix 8 pleneau    # un site ferme en plein voyage : quelle suite ?
 ```
 
-Les résultats de `compromis.py` sont déjà dans `resultats/compromis.json`. Pour les ranger dans Neo4j sans rien recalculer : `python modele/compromis.py --ranger`.
+Les résultats de `compromis.py` et de `flotte.py` sont déjà dans `resultats/`. Pour les ranger dans Neo4j sans rien recalculer : `python modele/compromis.py --ranger`, puis `python modele/flotte.py --ranger`.
 
 ## Lancer le site
 
@@ -89,11 +91,11 @@ MATCH (n:Ship {id: 'plancius'}) RETURN n.derniere_ecriture
 |---|---|
 | `donnees/` | Les données et leurs [sources](donnees/SOURCES.md) |
 | `graphe/charger.py` | Remplit Neo4j et contrôle le résultat |
-| `graphe/requetes.cypher` | Dix requêtes : sites compatibles, règles sur la route, zones sensibles, entrées du modèle, site de remplacement, espèces rares, scénarios, cinq vrais voyages, une espèce de plus, sites refusés |
+| `graphe/requetes.cypher` | Douze requêtes : sites compatibles, règles sur la route, zones sensibles, entrées du modèle, site de remplacement, espèces rares, scénarios, cinq vrais voyages, une espèce de plus, sites refusés, plans qui se gênent, plusieurs navires |
 | `graphe/captures.cypher` | Quatre vues du graphe |
 | `graphe/CAPTURES.md` | Deux captures, et ce qu'on y remarque |
 | `modele/` | Le modèle, l'exemple à trois sites et leurs [explications](modele/MODELE.md) |
-| `web/` | Le site : carte, voyages, cinq vrais voyages, compromis et refus, fiche des navires, site fermé, voyage à composer soi-même (Next.js) |
+| `web/` | Le site : carte, voyages, cinq vrais voyages, compromis et refus, fiche des navires, site fermé, voyage à composer soi-même, plusieurs navires (Next.js) |
 | `resultats/` | Les scénarios (copie de secours), la carte et les cas du contrôle |
 
 ## Aide de l'IA
