@@ -1,4 +1,4 @@
-/* Deux styles. Glace : terre blanche, mer bleu glacier. Nuit polaire : bleu nuit, lignes claires.
+/* Deux styles. Clair (« glace ») : terre blanche, mer bleu glacier. Sombre (« nuit ») : bleu nuit, lignes claires.
    L'orange des vestes polaires ne sert qu'aux alertes. */
 :root {
   color-scheme: light;

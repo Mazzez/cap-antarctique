@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 
 const THEMES = [
-  { id: "glace", nom: "Glace" },
-  { id: "nuit", nom: "Nuit polaire" },
+  { id: "glace", nom: "Clair" },
+  { id: "nuit", nom: "Sombre" },
 ];
 
 export default function Theme() {
