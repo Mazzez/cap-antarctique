@@ -28,6 +28,28 @@ const FICHES = "fiches des sites du Traité sur l'Antarctique";
 
 type Mode = "voyages" | "vrais" | "compromis" | "navire" | "suite" | "jeu" | "flotte";
 
+/** Les sept onglets, en deux groupes. Chacun a son adresse : on peut partager un lien, et le bouton Retour marche. */
+const GROUPES: { nom: string; onglets: { mode: Mode; nom: string; adresse: string }[] }[] = [
+  {
+    nom: "Les résultats",
+    onglets: [
+      { mode: "voyages", nom: "Comparer les voyages", adresse: "#comparer-les-voyages" },
+      { mode: "vrais", nom: "Cinq vrais voyages", adresse: "#cinq-vrais-voyages" },
+      { mode: "compromis", nom: "Compromis et refus", adresse: "#compromis-et-refus" },
+      { mode: "flotte", nom: "Plusieurs navires", adresse: "#plusieurs-navires" },
+    ],
+  },
+  {
+    nom: "À essayer",
+    onglets: [
+      { mode: "navire", nom: "Vérifier un navire", adresse: "#verifier-un-navire" },
+      { mode: "suite", nom: "Fermer un site", adresse: "#fermer-un-site" },
+      { mode: "jeu", nom: "À vous de jouer", adresse: "#a-vous-de-jouer" },
+    ],
+  },
+];
+const ONGLETS = GROUPES.flatMap((g) => g.onglets);
+
 export default function Tableau({ donnees }: { donnees: Donnees }) {
   const routeur = useRouter();
   const [relit, relire] = useTransition();
@@ -86,6 +108,26 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
     return () => arret.abort();
   }, [idNavire, jour, donnees.luLe]);
 
+  // L'adresse de la page dit quel onglet montrer : à l'arrivée, et quand le visiteur revient en arrière.
+  // Les liens vers le bas de la page (#especes, #vent…) ne changent pas d'onglet.
+  useEffect(() => {
+    const lire = () => {
+      const onglet = ONGLETS.find((o) => o.adresse === window.location.hash);
+      if (!onglet && window.location.hash) return;
+      setMode(onglet?.mode ?? "voyages");
+      setLieu(null);
+    };
+    lire();
+    window.addEventListener("hashchange", lire);
+    return () => window.removeEventListener("hashchange", lire);
+  }, []);
+
+  // Un nouvel onglet se lit depuis le haut.
+  useEffect(() => {
+    volet.current?.scrollTo(0, 0);
+    document.title = mode === "voyages" ? "Cap Antarctique" : `${ONGLETS.find((o) => o.mode === mode)!.nom} – Cap Antarctique`;
+  }, [mode]);
+
   // La fiche du lieu s'ouvre sous le tableau : le volet descend jusqu'à elle. Échap la ferme.
   useEffect(() => {
     const v = volet.current;
@@ -117,9 +159,11 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
   const choisirMode = (m: Mode) => {
     setMode(m);
     setLieu(null);
+    const { adresse } = ONGLETS.find((o) => o.mode === m)!;
+    if (window.location.hash !== adresse) window.history.pushState(null, "", adresse);
   };
   const choisirDepuisGrille = (id: string) => {
-    if (mode === "navire") setMode("voyages");
+    if (mode === "navire") choisirMode("voyages");
     setLieu(id);
     haut.current?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
@@ -131,6 +175,7 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" /><path d="M6.5 6.5h11L12 20z" /></svg>
           Cap Antarctique
         </p>
+        <h1>Où débarquer en Antarctique, et dans quel ordre ?</h1>
         <p className="etat">
           {donnees.source === "neo4j" ? `Neo4j en direct, lu à ${heure.format(new Date(donnees.luLe))}` : `Copie de secours du ${jourHeure.format(new Date(donnees.luLe))} : Neo4j ne répond pas`}
           <button type="button" disabled={relit} onClick={() => relire(() => routeur.refresh())}>{relit ? "Lecture…" : "Relire la base"}</button>
@@ -140,9 +185,20 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
 
       <main>
         <section className="console" ref={haut} aria-label="Carte et voyages">
+          <nav className="onglets" aria-label="Que voulez-vous voir ?">
+            {GROUPES.map((g) => (
+              <div key={g.nom} className="groupe" role="group" aria-label={g.nom}>
+                <p>{g.nom}</p>
+                <div>
+                  {g.onglets.map((o) => (
+                    <button key={o.mode} type="button" aria-pressed={mode === o.mode} onClick={() => choisirMode(o.mode)}>{o.nom}</button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </nav>
           <Carte donnees={donnees} voyage={montre} reel={compare} mode={mode} autreRoute={enFlotte ? "Navire seul" : enSuite ? "Plan prévu" : enCompromis ? "Le plus court" : "Vrai voyage"} soucis={enJeu ? (jeu.avis?.escales ?? []).filter((a) => a.souci).map((a) => a.lieu) : []} sites={sites ?? []} suite={vueSuite} choisi={lieu} onChoisir={setLieu} />
           <div className="volet" ref={volet}>
-            <h1>Où débarquer en Antarctique, et dans quel ordre ?</h1>
             <p className="intro">
               {enFlotte
                 ? "Un site n'accueille qu'un navire à la fois. Si plusieurs navires partent le même jour, qui fait le détour ? Réserver chacun son tour, ou faire un plan commun : voici ce que chaque navire y gagne ou y perd."
@@ -154,17 +210,10 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
                 ? "Composez votre voyage, une escale par demi-journée. Le graphe vérifie les règles et les temps de mer. Ferez-vous plus court que le vrai navire, sans rien perdre ?"
                 : enVrai
                 ? "Le modèle a été réglé sur un seul voyage du Plancius. Tient-il pour les autres ? Les mêmes réglages sont appliqués ici à cinq vrais voyages de la saison 2025-2026, faits par trois navires."
+                : mode === "navire"
+                ? "Choisissez un navire et une date. Le graphe lit les règles de chaque site et donne ceux où le navire peut débarquer ce jour-là, avec la règle en cause pour les autres."
                 : "Une croisière d'expédition choisit une escale par demi-journée, pendant une semaine. Le modèle cherche la route la plus courte qui offre au moins autant que le vrai voyage."}
             </p>
-            <div className="onglets" role="group" aria-label="Que voulez-vous préparer ?">
-              <button type="button" aria-pressed={mode === "voyages"} onClick={() => choisirMode("voyages")}>Comparer les voyages</button>
-              <button type="button" aria-pressed={mode === "vrais"} onClick={() => choisirMode("vrais")}>Cinq vrais voyages</button>
-              <button type="button" aria-pressed={mode === "compromis"} onClick={() => choisirMode("compromis")}>Compromis et refus</button>
-              <button type="button" aria-pressed={mode === "navire"} onClick={() => choisirMode("navire")}>Vérifier un navire</button>
-              <button type="button" aria-pressed={mode === "suite"} onClick={() => choisirMode("suite")}>Fermer un site</button>
-              <button type="button" aria-pressed={mode === "jeu"} onClick={() => choisirMode("jeu")}>À vous de jouer</button>
-              <button type="button" aria-pressed={mode === "flotte"} onClick={() => choisirMode("flotte")}>Plusieurs navires</button>
-            </div>
             {mode === "voyages" && <ChoixVoyage voyages={voyages} reel={reel} choisi={voyage} onChoisir={choisirVoyage} />}
             {lieu ? (
               <FicheLieu id={lieu} donnees={donnees} voyage={montre} refus={refus?.refus.find((r) => r.id === lieu)} onFermer={() => setLieu(null)} action={enSuite ? <EtatDuSite id={lieu} donnees={donnees} suite={suite} /> : enJeu && <PlacerIci id={lieu} donnees={donnees} jeu={jeu} />} />
@@ -199,17 +248,25 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
           </div>
         </section>
 
-        <section className="bande" aria-label="Programme et espèces">
+        <nav className="plus-bas" aria-label="Suite de la page">
+          <span>Plus bas dans la page :</span>
+          <a href="#especes">les espèces, jour par jour</a>
+          <a href="#vent">le vent</a>
+          <a href="#methode">la méthode</a>
+          <a href="#limites">les limites</a>
+        </nav>
+
+        <section className="bande" id="especes" aria-label="Programme et espèces">
           <Grille donnees={donnees} voyage={montre} reel={compare} repere={enFlotte ? "du voyage d'un navire seul" : enSuite ? "du plan prévu" : enCompromis ? "du plan le plus court" : "du vrai voyage"} suite={vueSuite} choisi={lieu} onLieu={choisirDepuisGrille} />
           <Requete source={`${FICHES}, rubrique « Flora and fauna »`} cypher={PROGRAMME} />
         </section>
 
-        <section className="bande etroite" aria-label="Zones sensibles">
+        <section className="bande etroite" id="vent" aria-label="Zones sensibles">
           <Zones zones={donnees.zones} />
           <Requete source={`NASA POWER, vent maximal du jour, du 28 décembre au 12 janvier de 11 saisons ; règles : ${FICHES}, IAATO`} cypher={ZONES} />
         </section>
 
-        <section className="bande etroite methode">
+        <section className="bande etroite methode" id="methode">
           <h2>Comment le plan est calculé</h2>
           <p>
             Neo4j donne les sites permis au navire, leurs espèces et les distances en mer. Le solveur OR-Tools choisit ensuite les escales et leur ordre pour faire le moins de milles possible. Il garde au moins autant d'espèces, de débarquements et de monuments que le vrai voyage, et les mêmes sorties en zodiac.
@@ -245,7 +302,7 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
           <p>
             Cela arrive vraiment : le 1er janvier 2026, la glace du chenal Lemaire a ralenti le Plancius, et le débarquement de l'après-midi a été perdu.
           </p>
-          <h3>Ce que le modèle ne voit pas</h3>
+          <h3 id="limites">Ce que le modèle ne voit pas</h3>
           <p>
             Il connaît tout à l'avance, alors que le capitaine découvre la glace et la météo du jour. Pour un navire seul, il suppose aussi que chaque site est libre, alors que les navires réservent leurs créneaux. Il ne compte pas non plus la beauté d'un lieu : il n'a jamais choisi Neko Harbour, dont la fiche officielle cite d'abord les glaciers. Y aller coûterait pourtant de 1,6 à 10,4 milles seulement. Les milles gagnés sont donc un gain possible, pas une erreur du vrai voyage, qui proposait aussi du camping, du kayak et de l'alpinisme. Le carburant est une estimation. Les espèces viennent des fiches officielles, pas de ce que les passagers ont vu.
           </p>

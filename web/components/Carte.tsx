@@ -131,6 +131,11 @@ export default function Carte({
   const [erreur, setErreur] = useState(false);
   const [{ w, h }, setTaille] = useState({ w: 0, h: 0 });
   const [vue, setVue] = useState<Vue>({ x: 0, y: 0, k: 0.5 });
+  // Rien ne dit qu'un point s'ouvre : une phrase l'explique, jusqu'au premier site choisi.
+  const [astuce, setAstuce] = useState(true);
+  useEffect(() => {
+    if (choisi) setAstuce(false);
+  }, [choisi]);
   const courante = useRef(vue);
   const animation = useRef(0);
 
@@ -295,6 +300,7 @@ export default function Carte({
   const places = pret ? placer(noms, points.map(ecran), w, h) : [];
   const regions = REGIONS.filter((r) => vue.k >= r.min && vue.k <= r.max)
     .map((r) => ({ ...r, p: ecran(projeter(r.lat, r.lon)), demi: r.nom.length * 3.8 }))
+    .filter(({ p, demi }) => !(astuce && w >= 640 && p[0] + demi > w - 300 && p[1] < 64)) // sinon l'astuce les couvre
     .filter(({ p, demi }) => !places.some((n) => n.r[0] < p[0] + demi && n.r[2] > p[0] - demi && n.r[1] < p[1] + 5 && n.r[3] > p[1] - 13));
 
   const echelle = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((m) => m * MILLE * vue.k > 60) ?? 500;
@@ -409,12 +415,14 @@ export default function Carte({
               <span><i className="cle interdit" />Interdit</span>
             </>
           )}
+          {astuce && w > 0 && w < 640 && <span>Touchez un site pour ouvrir sa fiche</span>}
         </div>
         <div className="echelle" aria-hidden="true">
           <span style={{ width: echelle * MILLE * vue.k }} />
           {echelle} {echelle > 1 ? "milles marins" : "mille marin"}
         </div>
       </div>
+      {astuce && w >= 640 && <p className="astuce">Cliquez sur un site pour ouvrir sa fiche</p>}
       <div className="zoom">
         <button type="button" onClick={() => zoomer(1.6)} aria-label="Zoomer">+</button>
         <button type="button" onClick={() => zoomer(1 / 1.6)} aria-label="Dézoomer">−</button>

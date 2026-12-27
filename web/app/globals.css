@@ -38,7 +38,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--fond); color: var(--encre); font: 15px/1.5 "B612", system-ui, sans-serif; }
 h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
-h1 { font-size: 27px; line-height: 1.22; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-size: 16px; line-height: 1.35; text-wrap: balance; }
 h2 { font-size: 21px; line-height: 1.3; letter-spacing: -0.005em; text-wrap: balance; }
 h3 { font-size: 15px; line-height: 1.4; }
 h4 { font-size: 14px; }
@@ -52,20 +52,23 @@ caption { text-align: left; }
 .cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* En-tête */
-.entete { display: flex; align-items: center; gap: 12px var(--pas); flex-wrap: wrap; padding: 10px var(--pas); border-bottom: 1px solid var(--trait); }
-.marque { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; margin-right: auto; }
+.entete { display: flex; align-items: center; gap: 12px var(--pas); padding: 10px var(--pas); border-bottom: 1px solid var(--trait); }
+.entete > :not(h1) { flex-shrink: 0; }
+.marque { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; }
+.entete h1 { margin-right: auto; padding-left: var(--pas); border-left: 1px solid var(--trait); font-weight: 400; }
 .marque svg { width: 22px; height: 22px; }
 .marque circle { fill: var(--route); }
 .marque path { fill: var(--fond); }
 .etat { font-size: 13px; color: var(--encre-2); }
 .etat button { margin-left: 10px; padding: 0; border: 0; background: none; color: var(--route); text-decoration: underline; text-underline-offset: 3px; }
-.theme, .onglets { display: inline-flex; border: 1px solid var(--trait); border-radius: 3px; background: var(--surface); }
+.theme, .groupe div { display: inline-flex; border: 1px solid var(--trait); border-radius: 3px; background: var(--surface); }
 .theme button, .onglets button { padding: 6px 12px; border: 0; background: none; font-size: 13px; color: var(--encre-2); }
 .theme button + button, .onglets button + button { border-left: 1px solid var(--trait); }
 .theme [aria-pressed="true"], .onglets [aria-pressed="true"] { background: var(--route-pale); color: var(--encre); font-weight: 700; }
 
 /* Carte et volet */
-.console { display: grid; grid-template-columns: minmax(0, 1fr) 500px; height: clamp(600px, calc(100vh - 220px), 860px); border-bottom: 1px solid var(--trait); }
+/* L'en-tête, les onglets, la carte, le volet et les liens vers la suite tiennent sur le premier écran. */
+.console { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 500px; height: clamp(560px, calc(100vh - 95px), 940px); border-bottom: 1px solid var(--trait); }
 .carte { position: relative; overflow: hidden; background: var(--mer); cursor: grab; user-select: none; -webkit-user-select: none; }
 .carte:active { cursor: grabbing; }
 .carte svg { display: block; position: absolute; inset: 0; }
@@ -116,13 +119,13 @@ caption { text-align: left; }
 .zoom { position: absolute; left: 14px; top: 14px; display: flex; gap: 6px; }
 .zoom button { min-width: 32px; height: 32px; padding: 0; border: 1px solid var(--cote); border-radius: 3px; background: var(--surface); font-size: 13px; }
 .zoom .large { padding: 0 11px; }
+.astuce { position: absolute; right: 14px; top: 14px; padding: 5px 11px; border: 1px solid var(--cote); border-radius: 3px; background: var(--surface); font-size: 13px; color: var(--encre-2); pointer-events: none; }
 
 .volet { overflow-y: auto; padding: 20px var(--pas) var(--pas); background: var(--surface); border-left: 1px solid var(--trait); }
-.intro { margin-top: 8px; color: var(--encre-2); font-size: 14px; }
-.onglets { display: grid; grid-template-columns: 1fr 1fr; margin: 16px 0 12px; }
-.onglets button:nth-child(odd) { border-left: 0; }
-.onglets button:nth-child(n + 3) { border-top: 1px solid var(--trait); }
-.onglets button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.intro { margin-bottom: 14px; color: var(--encre-2); font-size: 14px; }
+.onglets { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px var(--pas); padding: 7px var(--pas) 10px; border-bottom: 1px solid var(--trait); }
+.groupe p { margin-bottom: 2px; font-size: 12px; color: var(--encre-2); }
+.plus-bas { display: flex; flex-wrap: wrap; gap: 4px 18px; padding: 9px var(--pas); border-bottom: 1px solid var(--trait); font-size: 13px; color: var(--encre-2); }
 .voyages { width: 100%; font-size: 14px; }
 .voyages th, .voyages td { padding: 7px 0 7px 10px; border-bottom: 1px solid var(--trait); }
 .voyages thead th { padding-top: 0; font-size: 13px; color: var(--encre-2); }
@@ -338,17 +341,25 @@ footer { margin-top: 40px; padding: 20px var(--pas) 32px; border-top: 1px solid 
 footer p + p { margin-top: 4px; }
 
 @media (max-width: 1080px) {
-  .console { grid-template-columns: 1fr; height: auto; }
-  .carte { height: 62vh; min-height: 380px; }
+  .console { grid-template: none / minmax(0, 1fr); height: auto; }
+  .carte { order: -1; height: 46vh; min-height: 340px; }
   .volet { --bord: 0; display: flex; flex-direction: column; overflow: visible; border-left: 0; border-top: 1px solid var(--trait); }
   .volet .fiche { order: -1; margin: 0 0 20px; padding-bottom: 16px; border-bottom: 1px solid var(--trait); }
-  .onglets { align-self: flex-start; }
+  .onglets { border-top: 1px solid var(--trait); }
+  .entete { flex-wrap: wrap; }
+  .entete > :not(h1) { flex-shrink: 1; }
 }
 @media (max-width: 640px) {
   :root { --pas: 16px; }
-  h1 { font-size: 23px; }
-  .marque { margin-right: 0; width: 100%; }
-  .etat { margin-right: auto; }
+  .entete { gap: 8px 12px; }
+  .entete h1 { order: 1; width: 100%; padding: 0; border: 0; font-size: 19px; font-weight: 700; }
+  .entete .marque { flex: 1; font-size: 15px; }
+  .entete .etat { order: 2; width: 100%; }
+  .groupe { width: 100%; }
+  .groupe div { display: grid; grid-template-columns: 1fr 1fr; }
+  .groupe button:nth-child(odd) { border-left: 0; }
+  .groupe button:nth-child(n + 3) { border-top: 1px solid var(--trait); }
+  .groupe button:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .mesures { grid-template-columns: 1fr; }
   .voyages th:last-child, .voyages td:last-child { display: none; }
   .grille { min-width: 1260px; }
