@@ -35,9 +35,16 @@ function useSolveur(questions: Questions | null): Etat | null {
         const actuel = e?.questions === questions ? e : { questions, reponses: {}, erreur: false };
         return { ...actuel, ...suite(actuel) };
       });
+    const arreter = () => {
+      // Un fil arrêté pendant son chargement envoie encore une erreur : on ne l'écoute plus.
+      ouvrier.onmessage = ouvrier.onerror = null;
+      ouvrier.terminate();
+      fil.current = null;
+    };
     const echec = (detail: string) => {
       console.error("HiGHS :", detail);
       attendues.clear();
+      arreter(); // la prochaine question partira avec un fil neuf
       noter(() => ({ erreur: true }));
     };
     ouvrier.onmessage = ({ data }: MessageEvent<Message<Regle>>) => {
@@ -48,9 +55,7 @@ function useSolveur(questions: Questions | null): Etat | null {
     ouvrier.onerror = () => echec("le fichier du solveur ne s'est pas chargé");
     ouvrier.postMessage(questions);
     return () => {
-      if (!attendues.size) return;
-      ouvrier.terminate();
-      fil.current = null;
+      if (attendues.size) arreter();
     };
   }, [questions]);
 

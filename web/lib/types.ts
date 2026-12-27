@@ -94,6 +94,8 @@ export interface Distance {
 export interface Donnees {
   source: "neo4j" | "secours";
   luLe: string;
+  /** Dernière écriture de la tâche quotidienne, ou null si elle n'a pas encore tourné. */
+  ecritLe: string | null;
   lieux: Lieu[];
   voyages: Voyage[];
   navires: Navire[];

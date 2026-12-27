@@ -61,7 +61,19 @@ Le site lit Neo4j à chaque visite. Si la base ne répond pas, il affiche `web/d
 
 L'onglet « Fermer un site » recalcule la suite d'un voyage dans le navigateur, avec le solveur HiGHS. Pour vérifier qu'il répond comme OR-Tools : `npm run controle` (Node 22.18 ou plus).
 
-Sur Vercel : importer ce dépôt, choisir `web` comme « Root Directory », et ajouter les quatre variables de `.env.example`.
+Sur Vercel : importer ce dépôt, choisir `web` comme « Root Directory », ajouter les quatre variables de `.env.example`, puis `CRON_SECRET` (partie suivante).
+
+## Une écriture par jour dans Neo4j
+
+Une base Neo4j Aura gratuite se met en pause après trois jours sans écriture, et les lectures du site ne comptent pas. Chaque jour, vers 18 h à Tunis, Vercel appelle donc `/api/ecriture`. Cette adresse écrit la date et l'heure sur le nœud du Plancius (`derniere_ecriture`). Le graphe garde le même nombre de nœuds et de relations.
+
+- **Réglage :** `web/vercel.json`.
+- **Protection :** l'adresse n'écrit que si la demande porte `CRON_SECRET`, un mot de passe tiré au hasard et gardé dans les variables du projet Vercel. Sans lui, elle répond 401 et n'écrit rien.
+- **Contrôle :** dans Vercel, « Observability », puis « Schedules ». La date se lit aussi au début de `/api/donnees` (`ecritLe`) et dans Neo4j :
+
+```cypher
+MATCH (n:Ship {id: 'plancius'}) RETURN n.derniere_ecriture
+```
 
 ## Les dossiers
 

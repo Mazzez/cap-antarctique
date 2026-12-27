@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "ecriture-quotidienne": {
+      "schedule": "0 18 * * *",
+      "timezone": "Africa/Tunis",
+      "path": "/api/ecriture",
+      "requestMethod": "GET"
+    }
+  }
+}

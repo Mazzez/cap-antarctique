@@ -23,3 +23,10 @@ export async function lire<T>(requete: string, parametres: Record<string, string
   });
   return records.map((r) => r.toObject() as T);
 }
+
+/** Lance une requête d'écriture et renvoie sa première ligne. Une écriture qui ne change rien est une erreur. */
+export async function ecrire<T>(requete: string): Promise<T> {
+  const { records, summary } = await ouvrir().executeQuery(requete, {}, { database: process.env.NEO4J_DATABASE || undefined });
+  if (!records.length || !summary.counters.containsUpdates()) throw new Error("la requête n'a rien écrit");
+  return records[0].toObject() as T;
+}

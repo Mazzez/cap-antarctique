@@ -217,7 +217,7 @@ export default function Suite({
   const secondes = colonnes.reduce((t, c) => t + c.r.secondes, 0);
   const enCours = colonnes.some((c) => c.r.enCours);
   const etat = suite.erreur
-    ? "HiGHS s'est arrêté avant la fin. Rechargez la page."
+    ? "HiGHS s'est arrêté avant la fin. Changez une option pour relancer le calcul."
     : enCours
       ? `HiGHS cherche dans votre navigateur, ${pluriel(demiJournees.length, "demi-journée")} à replanifier.${demiJournees.length > 8 ? " Cela peut prendre une minute." : ""}`
       : `Optimum ${colonnes.every((c) => c.r.prouve) ? "prouvé" : "non prouvé"} par le solveur HiGHS, dans votre navigateur, en ${nb1(Math.max(0.1, secondes))} s.`;

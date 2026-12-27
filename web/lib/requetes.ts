@@ -95,3 +95,11 @@ RETURN p.id AS id, p.name AS nom, round(detour, 1) AS detour,
   [e IN offrait WHERE NOT e IN offre AND NOT e IN ailleurs] AS perdues,
   [e IN offre WHERE NOT e IN offrait AND NOT e IN ailleurs] AS gagnees
 ORDER BY size(perdues), detour, id LIMIT 5`;
+
+// La seule écriture du site, une fois par jour : après trois jours sans écriture, la base gratuite se met en pause.
+export const ECRIRE_DATE = `MATCH (n:Ship {id: 'plancius'})
+SET n.derniere_ecriture = datetime()
+RETURN toString(n.derniere_ecriture) AS date`;
+
+export const LIRE_DATE = `MATCH (n:Ship {id: 'plancius'})
+RETURN toString(n.derniere_ecriture) AS date`;
