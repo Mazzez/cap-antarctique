@@ -9,6 +9,7 @@ PORT = "ushuaia"
 MATIN, APRES_MIDI, DUREE = 9, 15, 3  # une escale : 9 h - 12 h ou 15 h - 18 h
 MARGE = 1.10   # le Plancius a fait 1 656 milles ; le plus court chemin en compte 1 506
 PROCHE = 2.0   # milles : deux sites aussi proches se visitent dans la même demi-journée
+PENALITE = 2000  # milles : le prix d'une promesse perdue, plus cher que n'importe quel détour
 
 
 def debut(k):
@@ -32,14 +33,18 @@ def decalage(h, k):
     return n
 
 
-def optimiser(lieux, milles, nb, reference, vitesse, demandes, temps_max=120):
+def optimiser(lieux, milles, nb, reference, vitesse, demandes, temps_max=120, depart=None):
     """Cherche le voyage le plus court qui respecte les demandes.
 
     lieux      liste de fiches {id, debarquement, especes, monument, risque}
+               et, si besoin, fermees : les demi-journées où le lieu est fermé
     milles     milles[a][b], distance en mer entre deux lieux
     nb         nombre de demi-journées dans la zone
     reference  (première, dernière) escale du vrai voyage : elles fixent l'arrivée et le retour
-    demandes   {debarquements, especes, monuments, imposes}
+    demandes   {debarquements, especes, monuments, imposes} et, si besoin, escales (débarquements et sorties)
+    depart     None pour un voyage entier. Pour recalculer une suite (voir suite.py) : (demi-journée, lieu)
+               de la dernière escale faite. Les demandes deviennent souples : si tout garder est
+               impossible, le plan perd le moins de choses possible.
     """
     n = len(lieux)
     ids = [l["id"] for l in lieux]
@@ -66,13 +71,23 @@ def optimiser(lieux, milles, nb, reference, vitesse, demandes, temps_max=120):
         return x
 
     premiere, derniere = reference
+    if depart:  # plus aucune escale possible : retour direct
+        rentrer = arc(0, 0, milles[depart[1]][PORT])
+        modele.add(sum(y) == 0).only_enforce_if(rentrer)
     for i, a in enumerate(lieux):
         arcs.append((i + 1, i + 1, ~y[i]))
+        for k in a.get("fermees", ()):
+            modele.add(t[i] != k).only_enforce_if(y[i])
 
-        # Arrivée : à la première demi-journée, le vrai navire était déjà à sa première escale.
-        retard = heures(milles[PORT][a["id"]] - milles[PORT][premiere], vitesse)
-        x = arc(0, i + 1, milles[PORT][a["id"]])
-        modele.add(t[i] == next(k for k in range(1, nb + 1) if debut(k) - debut(1) >= retard)).only_enforce_if(x)
+        if depart:  # la suite part de la dernière escale faite
+            d = milles[depart[1]][a["id"]]
+            arrivee = depart[0] + decalage(heures(d, vitesse), depart[0])
+        else:  # arrivée : à la première demi-journée, le vrai navire était déjà à sa première escale
+            d = milles[PORT][a["id"]]
+            retard = heures(d - milles[PORT][premiere], vitesse)
+            arrivee = next(k for k in range(1, nb + 1) if debut(k) - debut(1) >= retard)
+        x = arc(0, i + 1, d)
+        modele.add(t[i] == arrivee).only_enforce_if(x)
         modele.add(ensemble[i] == 0).only_enforce_if(x)
 
         # Retour : partir assez tôt pour être à Ushuaia en même temps que le vrai navire.
@@ -105,15 +120,25 @@ def optimiser(lieux, milles, nb, reference, vitesse, demandes, temps_max=120):
         modele.add(vues[e] <= sum(y[i] for i, l in enumerate(lieux) if e in l["especes"]))
     nb_especes = sum(vues.values())
     nb_monuments = sum(y[i] for i, l in enumerate(lieux) if l["monument"])
-    modele.add(nb_especes >= demandes["especes"])
-    modele.add(nb_monuments >= demandes["monuments"])
-    modele.add(sum(y[i] for i, l in enumerate(lieux) if l["debarquement"]) >= demandes["debarquements"])
+    manques = []
+
+    def demander(quantite, minimum):
+        """Au moins ce minimum. Dans une suite, ce qui manque est permis, mais compté."""
+        manque = modele.new_int_var(0, max(0, minimum), "") if depart else 0
+        modele.add(quantite + manque >= minimum)
+        manques.append(manque)
+
+    demander(nb_especes, demandes["especes"])
+    demander(nb_monuments, demandes["monuments"])
+    demander(sum(y[i] for i, l in enumerate(lieux) if l["debarquement"]), demandes["debarquements"])
+    if "escales" in demandes:
+        demander(sum(y), demandes["escales"])
     for i, a in enumerate(ids):
         if a in demandes["imposes"]:
-            modele.add(y[i] == 1)
+            demander(y[i], 1)
 
-    # 1) Le moins de milles possible.
-    total = sum(cout)
+    # 1) Le moins de milles possible (et d'abord, dans une suite, le moins de manques).
+    total = sum(cout) + 10 * PENALITE * sum(manques)
     modele.minimize(total)
     solveur = cp_model.CpSolver()
     solveur.parameters.max_time_in_seconds = temps_max

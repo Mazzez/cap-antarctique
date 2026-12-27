@@ -19,11 +19,13 @@ function parDemiJournee(v: Voyage): Map<number, Escale[]> {
 }
 
 export default function Grille({
-  donnees, voyage, reel, choisi, onLieu,
+  donnees, voyage, reel, repere = "du vrai voyage", suite = null, choisi, onLieu,
 }: {
   donnees: Donnees;
   voyage: Voyage;
-  reel: Voyage;
+  reel: Voyage; // le voyage de comparaison
+  repere?: string;
+  suite?: { k0: number; fermes: string[] } | null;
   choisi: string | null;
   onLieu: (id: string) => void;
 }) {
@@ -50,13 +52,17 @@ export default function Grille({
   const vues = lignes.filter((l) => l.chances > 0);
   const fragiles = vues.filter((l) => l.chances === 1);
 
+  const k0 = suite?.k0 ?? 0;
+  const etat = (k: number, vise: boolean) => (vise ? "vise" : k <= k0 ? "fait" : undefined);
+  const ferme = (e: Escale, k: number) => k > k0 && !!suite?.fermes.includes(e.lieu);
+
   const programme = (m: Map<number, Escale[]>, actif: boolean) =>
     colonnes.map((k) => (
-      <td key={k} className={k === kChoisi && actif ? "vise" : undefined}>
+      <td key={k} className={etat(k, k === kChoisi && actif)}>
         {(m.get(k) ?? []).map((e) => (
-          <button key={e.lieu} type="button" className={`case ${e.activite === "zodiac" ? "zodiac" : "debarquement"}`} aria-pressed={e.lieu === choisi} onClick={() => onLieu(e.lieu)}>
+          <button key={e.lieu} type="button" className={`case ${e.activite === "zodiac" ? "zodiac" : "debarquement"}${!actif && ferme(e, k) ? " ferme" : ""}`} aria-pressed={e.lieu === choisi} onClick={() => onLieu(e.lieu)}>
             <i aria-hidden="true" />
-            <span>{nomCourt(e.nom)}<span className="cache">, {e.activite}</span></span>
+            <span>{nomCourt(e.nom)}<span className="cache">, {e.activite}{!actif && ferme(e, k) && ", fermé"}</span></span>
             {actif && alertes(e).length > 0 && <b title={alertes(e).join(", ")}>!<span className="cache"> à prévoir : {alertes(e).join(", ")}</span></b>}
           </button>
         ))}
@@ -70,6 +76,7 @@ export default function Grille({
       </h2>
       <p className="lire">
         Chaque colonne est une demi-journée. Un point plein : l'espèce se reproduit à cette escale. Un cercle : elle s'y repose.
+        {k0 > 0 && " Les colonnes grises sont déjà faites."}
       </p>
       <div className="defile" tabIndex={0} role="region" aria-labelledby="titre-grille">
         <table className="grille" aria-labelledby="titre-grille">
@@ -86,14 +93,14 @@ export default function Grille({
           </tr>
           <tr className="moments">
             <td />
-            {colonnes.map((k) => <th key={k} scope="col">{k % 2 ? "matin" : "après-midi"}</th>)}
+            {colonnes.map((k) => <th key={k} scope="col" className={etat(k, false)}>{k % 2 ? "matin" : "après-midi"}</th>)}
             <th scope="col">Chances</th>
           </tr>
         </thead>
         <tbody>
           {voyage.id !== reel.id && (
             <tr className="programme reel">
-              <th scope="row">{reel.nom}{reel.escales[0].date !== voyage.escales[0].date && <small>dès le {dateCourte(reel.escales[0].date)}</small>}</th>
+              <th scope="row">{reel.nom}{suite && <small>plan prévu</small>}{reel.escales[0].date !== voyage.escales[0].date && <small>dès le {dateCourte(reel.escales[0].date)}</small>}</th>
               {programme(vrai, false)}
               <td />
             </tr>
@@ -109,9 +116,9 @@ export default function Grille({
             <tr className="groupe"><th scope="rowgroup" colSpan={nombre + 2}>{g.nom}</th></tr>
             {lignes.filter((l) => l.groupe === g.id).map((l) => (
               <tr key={l.id} className={l.chances === 0 ? "absente" : l.chances === 1 ? "fragile" : undefined}>
-                <th scope="row">{l.nom}{l.chances > 0 && !reel.especes.includes(l.id) && <small>absente du vrai voyage</small>}</th>
+                <th scope="row">{l.nom}{l.chances > 0 && !reel.especes.includes(l.id) && <small>absente {repere}</small>}</th>
                 {l.cases.map((c, i) => (
-                  <td key={i} className={i + 1 === kChoisi ? "vise" : undefined}>
+                  <td key={i} className={etat(i + 1, i + 1 === kChoisi)}>
                     {c && <i className={c}><span className="cache">{c === "reproduction" ? "se reproduit" : "se repose"}</span></i>}
                   </td>
                 ))}

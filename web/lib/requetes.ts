@@ -12,7 +12,7 @@ RETURN p.id AS id, p.name AS nom, p.type AS type, p.latitude AS latitude, p.long
 ORDER BY id`;
 
 export const VOYAGES = `MATCH (n:Ship)-[:HAS_SCENARIO]->(c:Scenario)
-RETURN c.id AS id, c.name AS nom, c.milles AS milles, c.heures_de_mer AS heures,
+RETURN c.id AS id, n.id AS navire, c.name AS nom, c.milles AS milles, c.heures_de_mer AS heures,
   c.carburant_t AS carburant, c.co2_t AS co2, c.especes AS nbEspeces, c.debarquements AS debarquements,
   c.sorties_zodiac AS sorties, c.monuments AS monuments, c.demi_journees_libres AS libres,
   c.risque_vent AS risqueVent, c.optimum_prouve AS prouve,
@@ -68,3 +68,30 @@ RETURN p.id AS id, p.name AS nom,
        WHEN hors_saison THEN c.texte END AS regle,
   toInteger(ceil(toFloat(s.passagers_max) / t.valeur)) AS groupes
 ORDER BY nom`;
+
+export const DISTANCES = `MATCH (a:Port)-[d:SEA_ROUTE]->(b:Port)
+RETURN a.id AS a, b.id AS b, d.milles AS milles, d.milles_sans_lemaire AS sansLemaire
+ORDER BY a, b`;
+
+export const REMPLACANTS = `// Site fermé : qui peut prendre sa place ce jour-là, sans enfreindre une règle ni mettre le navire en retard ?
+// $longueur vaut 'milles', ou 'milles_sans_lemaire' quand le chenal Lemaire est fermé
+MATCH (n:Ship)-[:HAS_SCENARIO]->(c:Scenario {id: $voyage})-[v:VISITS]->(f:Port {id: $ferme})
+MATCH (avant:Port {id: $avant})-[a1:SEA_ROUTE]-(f)-[a2:SEA_ROUTE]-(apres:Port {id: $apres})
+MATCH (avant)-[r1:SEA_ROUTE]-(p:LandingSite)-[r2:SEA_ROUTE]-(apres)
+WHERE NOT p.id IN $fermes AND NOT EXISTS { (c)-[:VISITS]->(p) }
+WITH n, c, f, p, substring(toString(v.date), 5) AS jour,
+  [r IN [r1, r2, a1, a2] | coalesce(r[$longueur], r.milles)] AS d
+WHERE d[0] <= $porteeAvant AND d[1] <= $porteeApres
+  AND NOT EXISTS {
+    MATCH (p)<-[:APPLIES_TO]-(g:Regulation)
+    WHERE (g.type = 'passagers_a_bord_max' AND n.passagers_max > g.valeur)
+       OR (g.type = 'saison_deconseillee' AND (jour >= g.debut OR jour <= g.fin)) }
+WITH p, d[0] + d[1] - d[2] - d[3] AS detour,
+  COLLECT { MATCH (f)<-[l:LIVES_AT]-(e:Species) WHERE l.presence <> 'possible' RETURN e.name ORDER BY e.name } AS offrait,
+  COLLECT { MATCH (p)<-[l:LIVES_AT]-(e:Species) WHERE l.presence <> 'possible' RETURN e.name ORDER BY e.name } AS offre,
+  COLLECT { MATCH (c)-[:VISITS]->(x:Port)<-[l:LIVES_AT]-(e:Species)
+            WHERE x <> f AND l.presence <> 'possible' RETURN DISTINCT e.name } AS ailleurs
+RETURN p.id AS id, p.name AS nom, round(detour, 1) AS detour,
+  [e IN offrait WHERE NOT e IN offre AND NOT e IN ailleurs] AS perdues,
+  [e IN offre WHERE NOT e IN offrait AND NOT e IN ailleurs] AS gagnees
+ORDER BY size(perdues), detour, id LIMIT 5`;

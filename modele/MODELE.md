@@ -83,6 +83,63 @@ Tous les optimums sont prouvés. Chaque plan garde les cinq sorties en zodiac du
 
 ![Carte des deux voyages](../resultats/carte_voyages.png)
 
+## Quand un site ferme
+
+En plein voyage, la glace, le vent ou un autre navire ferme un site. Où débarquer pendant les demi-journées qui restent ? C'est le même problème, en plus petit : les escales déjà faites ne bougent plus, et les sites fermés sont retirés.
+
+**Combien de temps un site reste fermé.** La cause le dit :
+
+| Cause | Le site est fermé |
+|---|---|
+| Glace | jusqu'à la fin du voyage |
+| Vent fort | toute la journée prévue |
+| Autre navire | pendant la demi-journée prévue (règle « un navire à la fois ») |
+
+**Ce que la suite doit offrir.** Le visiteur compare deux réponses :
+
+- « Tout garder » : autant d'escales, d'espèces et de monuments que le plan prévu ;
+- « Au plus court » : seulement autant que le vrai voyage.
+
+Les sorties en zodiac encore possibles restent obligatoires. Si une promesse est impossible à tenir, le solveur ne s'arrête pas : il perd le moins de choses possible (une escale, une espèce, un monument ou une sortie comptent pareil), puis fait le moins de milles.
+
+### Les formules dans la page
+
+Pour HiGHS, le solveur de la page, on écrit seulement des équations et des inégalités linéaires. « Si le navire va de $i$ à $j$, alors… » (contrainte 2 plus haut) n'en est pas une. On met donc le temps dans le graphe : un nœud $(i, k)$ veut dire « être au lieu $i$ à la demi-journée $k$ ». C'est un **graphe espace-temps**.
+
+- Un arc va de $(i, k)$ à $(j, k + \delta_{ij}(k))$. Son coût est $d_{ij}$. Un arc impossible, ou vers un site fermé, n'existe pas.
+- Deux sites à moins de 2 milles ont aussi un arc dans la même demi-journée, de $(i, k)$ à $(j, k)$. On n'en prend jamais deux de suite : deux sites au plus par demi-journée.
+- $x_a = 1$ si l'arc $a$ est choisi. $v_i$ compte les visites du lieu $i$ : la somme des arcs qui arrivent en $i$.
+- $s_c \ge 0$ : ce qui manque à la promesse $c$. $P$ = 2 000 milles, plus cher que n'importe quel détour.
+
+$$\min \sum_a d_a\, x_a + P \sum_c s_c$$
+
+1. Un seul chemin, de l'escale en cours jusqu'à Ushuaia : à chaque nœud, autant d'arcs qui arrivent que d'arcs qui repartent.
+2. Jamais deux fois le même lieu : $v_i \le 1$.
+3. Une espèce compte si on visite un de ses lieux : $z_e \le \sum_i a_{ie}\, v_i$.
+4. Les promesses : $\sum_i v_i + s_1 \ge N$, $\sum_e z_e + s_2 \ge E$, $\sum_i m_i v_i + s_3 \ge M$, et $v_i + s_i \ge 1$ pour chaque sortie en zodiac encore possible.
+
+$N$, $E$ et $M$ sont ce qui reste à offrir : le total promis, moins ce qui est déjà fait.
+
+Entre deux suites aussi courtes, la règle est celle de `noyau.py` : le plus d'espèces et de monuments, le moins de vent fort, puis les escales au plus tôt. Pour les trouver, on interdit la suite trouvée et on recommence, tant que la réponse est aussi courte.
+
+### Un exemple
+
+Le 3 janvier au soir, le navire est à Leith Cove et la glace ferme Pléneau Island (`python modele/suite.py choix 8 pleneau`).
+
+| Suite | Milles | Espèces | Escales |
+|---|---|---|---|
+| Prévue | 1 420,8 | 16 | 13 |
+| Tout garder | 1 497,4 (+ 76,6) | 16 | 13 |
+| Au plus court | 1 426,8 (+ 6,0) | 15, sans l'éléphant de mer | 13 |
+
+Après Pléneau, l'éléphant de mer ne se voit plus que dans les Shetland, loin au nord. Garder cette seule espèce coûte 70,6 milles.
+
+Le meilleur remplaçant direct, trouvé par la requête Cypher, est Yalour Islands : + 7,6 milles. Le solveur fait mieux (+ 6,0), car il change aussi l'ordre des autres escales.
+
+### Le chenal Lemaire
+
+Quand la glace ferme ce chenal, les distances changent. On a donc refait le calcul de Dijkstra avec ses cases fermées : 93 distances sur 496 augmentent, de 1,7 mille au plus, car le navire contourne l'île Booth par l'ouest.
+
 ## Les hypothèses
 
 | Hypothèse | Valeur | D'où elle vient |
@@ -104,6 +161,8 @@ Cela donne environ 29 kg de carburant par mille à 10 nœuds. C'est une estimati
 - Le modèle connaît tout à l'avance. Il ne voit ni la glace, ni la météo du jour. L'écart avec le vrai voyage est donc un gain possible, pas une erreur du capitaine.
 - Le vrai voyage proposait aussi du camping, du kayak et de l'alpinisme, qui demandent des lieux précis.
 - Les espèces viennent des fiches officielles, pas de ce que les passagers ont vu.
+- Quand un site ferme, le solveur suppose que rien d'autre ne fermera ensuite. S'il se trompe, on recalcule.
+- La carte des distances ne connaît ni la profondeur ni la glace. Si le chenal Lemaire est fermé, le vrai détour peut être plus long.
 - Les deux voyages sont mesurés de la même façon, par le plus court chemin entre leurs escales. Le navire réel fait environ 10 % de plus.
 
 ## Les vérifications
@@ -111,6 +170,7 @@ Cela donne environ 29 kg de carburant par mille à 10 nœuds. C'est une estimati
 - `noyau.controler` refait les calculs de chaque plan sans le solveur : temps, doublons, sites voisins, retour à Ushuaia.
 - Le vrai voyage respecte toutes les contraintes du modèle : la comparaison est donc possible.
 - Le résultat est solide : avec 50 % de marge au lieu de 10 %, ou à 8 nœuds au lieu de 10, le meilleur plan reste le même.
+- Site fermé : sur 100 cas tirés au hasard, HiGHS (graphe espace-temps) et OR-Tools (contraintes logiques) donnent la même suite. Quand il reste quatre demi-journées ou moins (51 cas), toutes les suites possibles ont aussi été essayées une par une, sans solveur : même résultat. Pour refaire ce contrôle : `python modele/suite.py --controle 100`, puis `npm run controle` dans `web/`.
 - Une seconde formulation, avec un graphe espace-temps, donne le même résultat pour « mêmes lieux, meilleur ordre ».
 
 ## Référence

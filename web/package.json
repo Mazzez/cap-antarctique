@@ -7,11 +7,13 @@
     "build": "next build",
     "start": "next start",
     "types": "tsc --noEmit",
+    "controle": "node --no-warnings controle/suite.mjs",
     "secours": "curl -sf http://localhost:3000/api/donnees -o data/secours.json && echo \"Copie de secours à jour\""
   },
   "dependencies": {
     "@fontsource/b612": "^5.0.0",
     "@fontsource/b612-mono": "^5.0.0",
+    "highs": "1.16.1",
     "neo4j-driver": "^6.3.2",
     "next": "^16.5.3",
     "react": "^19.3.1",

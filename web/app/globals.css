@@ -75,18 +75,24 @@ caption { text-align: left; }
 .route { fill: none; stroke: var(--route); stroke-width: 3; stroke-linejoin: round; stroke-linecap: round; }
 .route.traversee { stroke-width: 1.75; }
 .route.reelle { stroke: var(--reelle); stroke-width: 1.75; stroke-dasharray: 5 5; }
+.route.faite { stroke: var(--encre-2); stroke-width: 2; }
 .escale, .site { cursor: pointer; }
 .cible { fill: transparent; }
 .escale .point { fill: var(--route); stroke: var(--terre); stroke-width: 1.5; }
 .escale.zodiac .point { fill: var(--terre); stroke: var(--route); stroke-width: 2.5; }
+.escale.faite .point { fill: var(--encre-2); }
+.escale.faite.zodiac .point { fill: var(--terre); stroke: var(--encre-2); }
 .site .point { fill: var(--route); stroke: var(--terre); stroke-width: 1.5; }
 .site.discret .point { fill: var(--reelle); stroke: none; }
 .site.déconseillé .point, .site.interdit .point { fill: var(--terre); stroke: var(--alerte-vive); stroke-width: 2.5; }
 .croix { stroke: var(--alerte-vive); stroke-width: 2; fill: none; }
-.anneau { fill: none; stroke: var(--encre); stroke-width: 2; }
+.barrage { stroke: var(--alerte-vive); stroke-width: 3; fill: none; }
+.anneau, .carte .ici { fill: none; stroke: var(--encre); stroke-width: 2; }
+.carte .ici { stroke-width: 2.5; }
 .rappel { stroke: var(--encre-2); stroke-width: 0.75; }
 .nom { font-size: 13px; paint-order: stroke; stroke: var(--terre); stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; white-space: pre; }
 .nom.autre { fill: var(--encre-2) !important; }
+.nom.bloque { fill: var(--alerte) !important; }
 .nom.choisi { font-weight: 700; }
 .port rect { fill: var(--encre); }
 .port text { font-size: 13px; }
@@ -100,6 +106,7 @@ caption { text-align: left; }
 .cle.zodiac { background: var(--terre); }
 .cle.deconseille, .cle.interdit { background: var(--terre); border-color: var(--alerte-vive); }
 .cle.interdit { background: linear-gradient(45deg, transparent 42%, var(--alerte-vive) 42% 58%, transparent 58%), linear-gradient(-45deg, var(--terre) 42%, var(--alerte-vive) 42% 58%, var(--terre) 58%); }
+.cle.ici { width: 14px; height: 14px; border-color: var(--encre); }
 .cle.reelle { width: 24px; height: 0; border: 0; border-top: 2px dashed var(--reelle); border-radius: 0; }
 .echelle { margin-left: auto; text-align: right; }
 .echelle span { display: block; height: 6px; margin: 0 0 3px auto; border: solid var(--encre); border-width: 0 1.5px 1.5px; }
@@ -140,7 +147,45 @@ caption { text-align: left; }
 .reglages { display: flex; gap: 16px; flex-wrap: wrap; }
 .reglages label { display: grid; gap: 4px; font-size: 13px; color: var(--encre-2); }
 .reglages select, .reglages input { height: 36px; padding: 0 10px; border: 1px solid var(--cote); border-radius: 3px; background: var(--surface); color: var(--encre); font-size: 14px; }
+.reglages.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+.reglages.deux select { width: 100%; min-width: 0; padding: 0 4px; font-size: 13px; }
+.reglages .cocher { display: flex; align-items: center; gap: 8px; align-self: end; height: 36px; color: var(--encre); }
+.reglages .cocher input { height: auto; margin: 0; accent-color: var(--route); }
 .reponse { font-size: 16px; font-weight: 700; }
+.reglages + .reponse { margin-top: 16px; }
+
+/* La suite d'un voyage : prévue et recalculée */
+.suite { width: 100%; table-layout: fixed; font-size: 13px; }
+.suite tr > :first-child { width: 78px; }
+.suite th, .suite td { padding: 7px 8px; border-top: 1px solid var(--trait); vertical-align: top; }
+.suite thead th, .suite thead td { border-top: 0; }
+.suite tr > :first-child { padding-left: 0; color: var(--encre-2); }
+.suite thead label { display: flex; gap: 7px; align-items: baseline; cursor: pointer; }
+.suite thead input { margin: 0; accent-color: var(--route); transform: translateY(1px); }
+.suite .choisi { background: var(--route-pale); }
+.suite thead .choisi { font-weight: 700; }
+.suite small { display: block; font-size: 12px; line-height: 1.35; color: var(--encre-2); }
+.suite .bilan small { font-weight: 400; }
+.suite .perte { color: var(--alerte); }
+.bilan tr:first-child > * { border-top: 2px solid var(--trait); }
+.escale-suite { display: block; }
+.escale-suite + .escale-suite { margin-top: 6px; }
+.escale-suite button { padding: 0; border: 0; background: none; text-align: left; line-height: 1.35; }
+.escale-suite button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.escale-suite select { display: block; width: 100%; max-width: 128px; height: 26px; margin-top: 3px; padding: 0 4px; border: 1px solid var(--trait); border-radius: 3px; background: var(--surface); color: var(--encre-2); font-size: 12px; }
+.escale-suite.ferme button { color: var(--alerte); text-decoration: line-through; }
+.escale-suite.ferme select { border-color: var(--alerte-vive); color: var(--alerte); }
+.escale-suite.nouveau button { font-weight: 700; }
+.suite .libre, .suite .attente { color: var(--encre-2); }
+.detail summary { cursor: pointer; }
+.detail summary h3 { display: inline; }
+.detail details > * + * { margin-top: 6px; }
+.remplacants { width: 100%; font-size: 13px; }
+.remplacants th, .remplacants td { padding: 5px 0 5px 10px; border-top: 1px solid var(--trait); vertical-align: top; }
+.remplacants tr > :first-child { padding-left: 0; }
+.remplacants thead th { border-top: 0; color: var(--encre-2); }
+.remplacants tr > :nth-child(2) { text-align: right; white-space: nowrap; }
+.lien { padding: 0; border: 0; background: none; color: var(--route); text-decoration: underline; text-underline-offset: 3px; }
 
 /* Source et requête, sous chaque figure */
 .requete { margin-top: 18px; font-size: 13px; color: var(--encre-2); }
@@ -186,6 +231,10 @@ caption { text-align: left; }
 .fragile td:last-child { color: var(--alerte); font-weight: 700; }
 .absente th, .absente td:last-child { color: var(--encre-2); }
 .vise { background: var(--route-pale); }
+.fait { background: color-mix(in srgb, var(--trait) 32%, transparent); }
+.case.ferme { color: var(--alerte); text-decoration: line-through; }
+.reel .case.ferme { color: var(--alerte); }
+.reel .case.ferme i { background: none; border-color: var(--alerte-vive); }
 
 /* Zones et méthode */
 .etroite { max-width: 1060px; }

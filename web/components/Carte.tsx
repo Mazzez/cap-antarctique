@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { nomCourt } from "@/lib/format";
+import { demiJournee, nomCourt } from "@/lib/format";
 import { MILLE, projeter, type Point } from "@/lib/projection";
 import type { Compatibilite, Donnees, Voyage } from "@/lib/types";
 
@@ -9,6 +9,13 @@ interface Traces {
   cote: string;
   nord: string;
   chemins: Record<string, number[]>;
+  detours: Record<string, number[]>; // les mêmes routes, quand le chenal Lemaire est fermé
+}
+/** Une suite recalculée : ce qui est déjà fait, ce qui est fermé. */
+export interface VueSuite {
+  k0: number;
+  fermes: string[];
+  lemaire: boolean;
 }
 interface Vue {
   x: number;
@@ -24,6 +31,15 @@ interface Etiquette {
   classe: string;
 }
 
+/** Une étiquette placée : son cadre, son point d'attache, et un trait si elle est loin de son point. */
+interface Placee extends Etiquette {
+  r: number[];
+  tx: number;
+  ty: number;
+  ancre: "start" | "end";
+  trait: boolean;
+}
+
 const REGIONS: { nom: string; lat: number; lon: number; min: number; max: number; mer?: boolean }[] = [
   { nom: "Shetland du Sud", lat: -62.36, lon: -60.95, min: 0.1, max: 1.2, mer: true },
   { nom: "Île Anvers", lat: -64.56, lon: -63.75, min: 0.25, max: 2 },
@@ -32,23 +48,31 @@ const REGIONS: { nom: string; lat: number; lon: number; min: number; max: number
   { nom: "Terre de Feu", lat: -53.9, lon: -68.6, min: 0.01, max: 0.2 },
 ];
 
+const LEMAIRE = projeter(-65.101, -63.979);
+
 /** Suite de points entre deux lieux, dans le bon sens. */
-function chemin(t: Traces, a: string, b: string): Point[] {
-  const direct = t.chemins[`${a}|${b}`];
-  const plat = direct ?? t.chemins[`${b}|${a}`] ?? [];
+function chemin(t: Traces, a: string, b: string, sansLemaire: boolean): Point[] {
+  const lire = (cle: string) => (sansLemaire ? t.detours[cle] : undefined) ?? t.chemins[cle];
+  const direct = lire(`${a}|${b}`);
+  const plat = direct ?? lire(`${b}|${a}`) ?? [];
   const points: Point[] = [];
   for (let i = 0; i < plat.length; i += 2) points.push([plat[i], plat[i + 1]]);
   return direct ? points : points.reverse();
 }
 
-function route(t: Traces, v: Voyage) {
+/** La route d'un voyage, coupée après les `n` premières escales : ce qui est fait, ce qui reste. */
+function route(t: Traces, v: Voyage, n = 1, sansLemaire = false) {
   const lieux = v.escales.map((e) => e.lieu);
+  const troncons = lieux.slice(1).map((b, i) => chemin(t, lieux[i], b, sansLemaire && i + 1 >= n));
   return {
-    aller: chemin(t, "ushuaia", lieux[0]),
-    zone: lieux.slice(1).flatMap((b, i) => chemin(t, lieux[i], b)),
-    retour: chemin(t, lieux[lieux.length - 1], "ushuaia"),
+    aller: chemin(t, "ushuaia", lieux[0], false),
+    fait: troncons.slice(0, n - 1).flat(),
+    zone: troncons.slice(n - 1).flat(),
+    retour: chemin(t, lieux[lieux.length - 1], "ushuaia", sansLemaire),
   };
 }
+
+const faites = (v: Voyage, k0: number) => v.escales.filter((e) => demiJournee(e, v.escales[0].date) <= k0).length;
 
 /** Place chaque nom près de son point, sans chevauchement ; un nom facultatif sans place disparaît. */
 function placer(noms: Etiquette[], points: Point[], w: number, h: number) {
@@ -56,7 +80,7 @@ function placer(noms: Etiquette[], points: Point[], w: number, h: number) {
   const touche = (r: number[]) =>
     pris.reduce((s, p) => s + Math.max(0, Math.min(r[2], p[2]) - Math.max(r[0], p[0])) * Math.max(0, Math.min(r[3], p[3]) - Math.max(r[1], p[1])), 0) +
     (r[0] < 4 || r[2] > w - 4 || r[1] < 4 || r[3] > h - 4 ? 400 : 0);
-  return noms.flatMap((n) => {
+  return noms.flatMap((n): Placee[] => {
     if (n.x < 0 || n.x > w || n.y < 0 || n.y > h) return [];
     const l = n.texte.length * 7.3 + 4;
     let choix: { r: number[]; cout: number; d: number } | null = null;
@@ -75,18 +99,19 @@ function placer(noms: Etiquette[], points: Point[], w: number, h: number) {
     if (!choix || (!n.obligatoire && choix.cout > 4)) return [];
     pris.push(choix.r as [number, number, number, number]);
     const gauche = choix.r[0] >= n.x;
-    return [{ ...n, tx: gauche ? choix.r[0] + 2 : choix.r[2] - 2, ty: (choix.r[1] + choix.r[3]) / 2, ancre: gauche ? "start" : "end", trait: choix.d > 12 }];
+    return [{ ...n, r: choix.r, tx: gauche ? choix.r[0] + 2 : choix.r[2] - 2, ty: (choix.r[1] + choix.r[3]) / 2, ancre: gauche ? "start" : "end", trait: choix.d > 12 }];
   });
 }
 
 export default function Carte({
-  donnees, voyage, reel, mode, sites, choisi, onChoisir,
+  donnees, voyage, reel, mode, sites, suite, choisi, onChoisir,
 }: {
   donnees: Donnees;
   voyage: Voyage;
   reel: Voyage;
-  mode: "voyages" | "navire";
+  mode: "voyages" | "navire" | "suite";
   sites: Compatibilite[];
+  suite: VueSuite | null;
   choisi: string | null;
   onChoisir: (id: string | null) => void;
 }) {
@@ -151,10 +176,12 @@ export default function Carte({
     [w, h],
   );
 
-  const vueEscales = useCallback(
-    () => cadrer(voyage.escales.map((e) => position.get(e.lieu)!), Math.min(122, w * 0.14)),
-    [cadrer, voyage, position, w],
-  );
+  // Pendant un voyage, on regarde ce qui reste : l'escale en cours et les deux suites, prévue et recalculée.
+  const k0 = suite?.k0 ?? 0;
+  const vueEscales = useCallback(() => {
+    const reste = k0 ? [...voyage.escales.slice(faites(voyage, k0) - 1), ...reel.escales.slice(faites(reel, k0))] : voyage.escales;
+    return cadrer(reste.map((e) => position.get(e.lieu)!), Math.min(122, w * 0.14));
+  }, [cadrer, voyage, reel, k0, position, w]);
   const vueSites = useCallback(
     () => cadrer(donnees.lieux.filter((l) => l.type === "site").map((l) => position.get(l.id)!), 44),
     [cadrer, donnees.lieux, position],
@@ -193,37 +220,67 @@ export default function Carte({
       const r = el.getBoundingClientRect();
       zoomerRef.current(Math.exp(-e.deltaY * 0.01), e.clientX - r.left, e.clientY - r.top, false);
     };
+    // Safari n'envoie pas de molette quand on pince : il a ses propres événements, avec l'échelle du geste.
+    let echelle = 1;
+    const pincer = (e: Event) => {
+      e.preventDefault();
+      const { scale, clientX, clientY } = e as Event & { scale: number; clientX: number; clientY: number };
+      const r = el.getBoundingClientRect();
+      if (e.type === "gesturechange") zoomerRef.current(scale / echelle, clientX - r.left, clientY - r.top, false);
+      echelle = scale;
+    };
     el.addEventListener("wheel", molette, { passive: false });
-    return () => el.removeEventListener("wheel", molette);
+    el.addEventListener("gesturestart", pincer);
+    el.addEventListener("gesturechange", pincer);
+    return () => {
+      el.removeEventListener("wheel", molette);
+      el.removeEventListener("gesturestart", pincer);
+      el.removeEventListener("gesturechange", pincer);
+    };
   }, []);
 
   const glisse = useRef<{ x: number; y: number; v: Vue } | null>(null);
   const ecran = ([x, y]: Point): Point => [(x - vue.x) * vue.k + w / 2, (y - vue.y) * vue.k + h / 2];
   const ligne = (pts: Point[]) => pts.map((p) => ecran(p).map((c) => c.toFixed(1)).join(",")).join(" ");
 
-  const choisie = useMemo(() => (traces ? route(traces, voyage) : null), [traces, voyage]);
-  const vraie = useMemo(() => (traces ? route(traces, reel) : null), [traces, reel]);
+  const sansLemaire = suite?.lemaire ?? false;
+  const choisie = useMemo(() => (traces ? route(traces, voyage, k0 ? faites(voyage, k0) : 1, sansLemaire) : null), [traces, voyage, k0, sansLemaire]);
+  const vraie = useMemo(() => (traces ? route(traces, reel, k0 ? faites(reel, k0) : 1) : null), [traces, reel, k0]);
 
-  const enVoyage = mode === "voyages";
+  const enVoyage = mode !== "navire";
   const escales = enVoyage ? voyage.escales : [];
   const etapes = new Set(escales.map((e) => e.lieu));
   const statut = new Map(sites.map((s) => [s.id, s]));
-  const autres = donnees.lieux.filter((l) => l.type === "site" && !etapes.has(l.id));
+  const nbFaites = k0 ? faites(voyage, k0) : 0;
+  const ici = nbFaites ? voyage.escales[nbFaites - 1] : null;
+  const fermes = new Set(suite?.fermes);
+  const abandonnes = new Set(k0 ? reel.escales.map((e) => e.lieu).filter((id) => !etapes.has(id)) : []);
+  const autres = donnees.lieux.filter((l) => (l.type === "site" || abandonnes.has(l.id)) && !etapes.has(l.id));
+
+  const faite = new Set(voyage.escales.slice(0, nbFaites).map((e) => e.lieu));
+  if (ici) faite.delete(ici.lieu);
+  const barrage = sansLemaire && vue.k > 0.3 ? ecran(LEMAIRE) : null;
 
   const noms: Etiquette[] = [
+    ...(barrage ? [{ id: "lemaire", texte: "Chenal Lemaire, fermé", x: barrage[0], y: barrage[1], obligatoire: true, classe: "bloque" }] : []),
     ...escales.map((e) => {
       const [x, y] = ecran(position.get(e.lieu)!);
       return { id: e.lieu, texte: `${e.ordre}  ${nomCourt(e.nom)}`, x, y, obligatoire: vue.k > 0.3, classe: "etape" };
     }),
     ...autres.map((l) => {
       const [x, y] = ecran(position.get(l.id)!);
-      const bloque = !enVoyage && statut.get(l.id)?.statut !== "autorisé";
-      return { id: l.id, texte: nomCourt(l.nom), x, y, obligatoire: bloque, classe: bloque ? "bloque" : "autre" };
+      const bloque = enVoyage ? fermes.has(l.id) : statut.get(l.id)?.statut !== "autorisé";
+      return { id: l.id, texte: nomCourt(l.nom) + (enVoyage && bloque ? ", fermé" : ""), x, y, obligatoire: bloque || abandonnes.has(l.id), classe: bloque ? "bloque" : "autre" };
     }),
   ]
-    .filter((n) => n.classe !== "autre" || vue.k > (enVoyage ? 0.9 : 0.2))
+    .filter((n) => n.obligatoire || n.classe !== "autre" || vue.k > (enVoyage ? 0.9 : 0.2))
+    .filter((n) => !k0 || n.classe !== "etape" || vue.k > 0.6 || !faite.has(n.id))
     .sort((a, b) => Number(b.obligatoire) - Number(a.obligatoire));
-  const places = pret ? placer(noms, [...escales.map((e) => position.get(e.lieu)!), ...autres.map((l) => position.get(l.id)!)].map(ecran), w, h) : [];
+  const points = [...escales.map((e) => position.get(e.lieu)!), ...autres.map((l) => position.get(l.id)!), ...(barrage ? [LEMAIRE] : [])];
+  const places = pret ? placer(noms, points.map(ecran), w, h) : [];
+  const regions = REGIONS.filter((r) => vue.k >= r.min && vue.k <= r.max)
+    .map((r) => ({ ...r, p: ecran(projeter(r.lat, r.lon)), demi: r.nom.length * 3.8 }))
+    .filter(({ p, demi }) => !places.some((n) => n.r[0] < p[0] + demi && n.r[2] > p[0] - demi && n.r[1] < p[1] + 5 && n.r[3] > p[1] - 13));
 
   const echelle = [1, 2, 5, 10, 20, 50, 100, 200].find((m) => m * MILLE * vue.k > 60) ?? 200;
   const [ux, uy] = ecran(position.get("ushuaia") ?? [0, 0]);
@@ -247,7 +304,7 @@ export default function Carte({
       onPointerUp={() => (glisse.current = null)}
       onPointerCancel={() => (glisse.current = null)}
     >
-      <svg width={w} height={h} role="img" aria-label={enVoyage ? `Carte du voyage : ${voyage.nom}` : "Carte des 24 sites de débarquement"}>
+      <svg width={w} height={h} role="img" aria-label={k0 ? `Carte de la suite recalculée : ${voyage.nom}` : enVoyage ? `Carte du voyage : ${voyage.nom}` : "Carte des 24 sites de débarquement"}>
         {traces && (
           <g transform={`translate(${w / 2 - vue.x * vue.k} ${h / 2 - vue.y * vue.k}) scale(${vue.k})`}>
             <path className="terre" d={traces.nord} />
@@ -255,21 +312,22 @@ export default function Carte({
           </g>
         )}
 
-        {REGIONS.filter((r) => vue.k >= r.min && vue.k <= r.max).map((r) => {
-          const [x, y] = ecran(projeter(r.lat, r.lon));
-          return <text key={r.nom} className={r.mer ? "region mer" : "region"} x={x} y={y} textAnchor="middle">{r.nom}</text>;
-        })}
+        {regions.map((r) => (
+          <text key={r.nom} className={r.mer ? "region mer" : "region"} x={r.p[0]} y={r.p[1]} textAnchor="middle">{r.nom}</text>
+        ))}
 
         {enVoyage && vraie && voyage.id !== reel.id && (
-          <polyline className="route reelle" points={ligne([...vraie.aller, ...vraie.zone, ...vraie.retour])} />
+          <polyline className="route reelle" points={ligne([...(k0 ? [] : vraie.aller), ...vraie.zone, ...vraie.retour])} />
         )}
         {enVoyage && choisie && (
           <>
             <polyline className="route traversee" points={ligne(choisie.aller)} />
             <polyline className="route traversee" points={ligne(choisie.retour)} />
+            {choisie.fait.length > 0 && <polyline className="route faite" points={ligne(choisie.fait)} />}
             <polyline className="route" points={ligne(choisie.zone)} />
           </>
         )}
+        {barrage && <path className="barrage" d={`M${barrage[0] - 7} ${barrage[1] - 7}l14 14m0-14l-14 14`} />}
 
         {vue.k < 0.2 && (
           <g className="port">
@@ -284,13 +342,12 @@ export default function Carte({
 
         {autres.map((l) => {
           const [x, y] = ecran(position.get(l.id)!);
-          const s = statut.get(l.id);
-          const bloque = s && s.statut !== "autorisé";
+          const etat = !enVoyage ? (statut.get(l.id)?.statut ?? "autorisé") : fermes.has(l.id) ? "interdit" : "discret";
           return (
-            <g key={l.id} className={`site ${enVoyage ? "discret" : (s?.statut ?? "autorisé")}`} onClick={() => onChoisir(l.id)}>
+            <g key={l.id} className={`site ${etat}`} onClick={() => onChoisir(l.id)}>
               <circle className="cible" cx={x} cy={y} r={11} />
-              <circle className="point" cx={x} cy={y} r={enVoyage ? 3 : 5} />
-              {!enVoyage && bloque && s.statut === "interdit" && <path className="croix" d={`M${x - 3} ${y - 3}l6 6m0-6l-6 6`} />}
+              <circle className="point" cx={x} cy={y} r={etat === "discret" ? 3 : 5} />
+              {etat === "interdit" && <path className="croix" d={`M${x - 3} ${y - 3}l6 6m0-6l-6 6`} />}
               <title>{l.nom}</title>
             </g>
           );
@@ -298,19 +355,20 @@ export default function Carte({
         {escales.map((e) => {
           const [x, y] = ecran(position.get(e.lieu)!);
           return (
-            <g key={e.lieu} className={`escale ${e.activite === "zodiac" ? "zodiac" : "debarquement"}`} onClick={() => onChoisir(e.lieu)}>
+            <g key={e.lieu} className={`escale ${e.activite === "zodiac" ? "zodiac" : "debarquement"}${faite.has(e.lieu) ? " faite" : ""}`} onClick={() => onChoisir(e.lieu)}>
               <circle className="cible" cx={x} cy={y} r={12} />
               <circle className="point" cx={x} cy={y} r={5.5} />
               <title>{`${e.nom}, ${e.activite}`}</title>
             </g>
           );
         })}
+        {ici && <circle className="ici" cx={ecran(position.get(ici.lieu)!)[0]} cy={ecran(position.get(ici.lieu)!)[1]} r={10} />}
         {choisi && position.has(choisi) && (
           <circle className="anneau" cx={ecran(position.get(choisi)!)[0]} cy={ecran(position.get(choisi)!)[1]} r={12} />
         )}
 
         {places.map((p) => (
-          <text key={p.id} className={`nom ${p.classe}${p.id === choisi ? " choisi" : ""}`} x={p.tx} y={p.ty + 4.5} textAnchor={p.ancre as "start" | "end"}>
+          <text key={p.id} className={`nom ${p.classe}${p.id === choisi ? " choisi" : ""}`} x={p.tx} y={p.ty + 4.5} textAnchor={p.ancre}>
             {p.texte}
           </text>
         ))}
@@ -324,7 +382,9 @@ export default function Carte({
             <>
               <span><i className="cle debarquement" />Débarquement</span>
               <span><i className="cle zodiac" />Sortie en zodiac</span>
-              {voyage.id !== reel.id && <span><i className="cle reelle" />Vrai voyage</span>}
+              {voyage.id !== reel.id && <span><i className="cle reelle" />{suite ? "Plan prévu" : "Vrai voyage"}</span>}
+              {suite && <span><i className="cle ici" />Escale en cours</span>}
+              {fermes.size > 0 && <span><i className="cle interdit" />Fermé</span>}
             </>
           ) : (
             <>
@@ -343,7 +403,7 @@ export default function Carte({
         <button type="button" onClick={() => zoomer(1.6)} aria-label="Zoomer">+</button>
         <button type="button" onClick={() => zoomer(1 / 1.6)} aria-label="Dézoomer">−</button>
         <button type="button" className="large" onClick={() => { onChoisir(null); aller(enVoyage ? vueEscales() : vueSites()); }}>
-          {enVoyage ? "Les escales" : "Les sites"}
+          {suite ? "La suite" : enVoyage ? "Les escales" : "Les sites"}
         </button>
         {enVoyage && <button type="button" className="large" onClick={() => aller(vueRoute())}>Toute la route</button>}
       </div>

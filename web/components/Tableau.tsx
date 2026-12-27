@@ -1,21 +1,25 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
-import { COMPATIBLES, LIEUX, PROGRAMME, VOYAGES, ZONES } from "@/lib/requetes";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { COMPATIBLES, LIEUX, PROGRAMME, REMPLACANTS, VOYAGES, ZONES } from "@/lib/requetes";
 import type { Compatibilite, Donnees } from "@/lib/types";
 import Carte from "./Carte";
 import FicheLieu from "./FicheLieu";
 import Grille from "./Grille";
 import Navires from "./Navires";
 import Requete from "./Requete";
+import Suite, { EtatDuSite } from "./Suite";
 import Theme from "./Theme";
+import { useSuite } from "./useSuite";
 import { ChoixVoyage, DetailVoyage } from "./Voyages";
 import Zones from "./Zones";
 
 const heure = new Intl.DateTimeFormat("fr-FR", { hour: "2-digit", minute: "2-digit", timeZone: "Africa/Tunis" });
 const jourHeure = new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "Africa/Tunis" });
 const FICHES = "fiches des sites du Traité sur l'Antarctique";
+
+type Mode = "voyages" | "navire" | "suite";
 
 export default function Tableau({ donnees }: { donnees: Donnees }) {
   const routeur = useRouter();
@@ -25,7 +29,7 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
   const base = voyages.find((v) => v.id === "choix");
 
   const [idVoyage, setIdVoyage] = useState((base ?? reel).id);
-  const [mode, setMode] = useState<"voyages" | "navire">("voyages");
+  const [mode, setMode] = useState<Mode>("voyages");
   const [lieu, setLieu] = useState<string | null>(null);
   const [idNavire, setIdNavire] = useState("plancius");
   const [jour, setJour] = useState("2025-12-31");
@@ -35,6 +39,16 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
 
   const voyage = voyages.find((v) => v.id === idVoyage) ?? reel;
   const navire = navires.find((n) => n.id === idNavire) ?? navires[0];
+
+  // Pendant un voyage : le plan montré est la suite recalculée, comparée au plan prévu.
+  const suite = useSuite(donnees, reel, voyage, mode === "suite");
+  const enSuite = mode === "suite";
+  const montre = enSuite ? suite.affichee : voyage;
+  const compare = enSuite ? voyage : reel;
+  const vueSuite = useMemo(
+    () => (enSuite ? { k0: suite.situation.k0, fermes: Object.keys(suite.situation.fermetures), lemaire: suite.situation.lemaire } : null),
+    [enSuite, suite.situation],
+  );
 
   useEffect(() => {
     const arret = new AbortController();
@@ -61,12 +75,12 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
     setIdVoyage(id);
     setLieu(null);
   };
-  const choisirMode = (m: "voyages" | "navire") => {
+  const choisirMode = (m: Mode) => {
     setMode(m);
     setLieu(null);
   };
   const choisirDepuisGrille = (id: string) => {
-    setMode("voyages");
+    if (!enSuite) setMode("voyages");
     setLieu(id);
     haut.current?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
@@ -87,21 +101,26 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
 
       <main>
         <section className="console" ref={haut} aria-label="Carte et voyages">
-          <Carte donnees={donnees} voyage={voyage} reel={reel} mode={mode} sites={sites ?? []} choisi={lieu} onChoisir={setLieu} />
+          <Carte donnees={donnees} voyage={montre} reel={compare} mode={mode} sites={sites ?? []} suite={vueSuite} choisi={lieu} onChoisir={setLieu} />
           <div className="volet" ref={volet}>
             <h1>Où débarquer en Antarctique, et dans quel ordre ?</h1>
             <p className="intro">
-              Une croisière d'expédition choisit une escale par demi-journée, pendant une semaine. Le modèle cherche la route la plus courte qui offre au moins autant que le vrai voyage.
+              {enSuite
+                ? "En plein voyage, la glace, le vent ou un autre navire ferme un site. Le graphe donne les sites encore permis, le solveur refait la suite. Changez une escale dans la colonne « Prévu »."
+                : "Une croisière d'expédition choisit une escale par demi-journée, pendant une semaine. Le modèle cherche la route la plus courte qui offre au moins autant que le vrai voyage."}
             </p>
             <div className="onglets" role="group" aria-label="Que voulez-vous préparer ?">
               <button type="button" aria-pressed={mode === "voyages"} onClick={() => choisirMode("voyages")}>Comparer les voyages</button>
               <button type="button" aria-pressed={mode === "navire"} onClick={() => choisirMode("navire")}>Vérifier un navire</button>
+              <button type="button" aria-pressed={mode === "suite"} onClick={() => choisirMode("suite")}>Fermer un site</button>
             </div>
             {mode === "voyages" && <ChoixVoyage voyages={voyages} reel={reel} choisi={voyage} onChoisir={choisirVoyage} />}
             {lieu ? (
-              <FicheLieu id={lieu} donnees={donnees} voyage={voyage} onFermer={() => setLieu(null)} />
+              <FicheLieu id={lieu} donnees={donnees} voyage={montre} onFermer={() => setLieu(null)} action={enSuite && <EtatDuSite id={lieu} donnees={donnees} suite={suite} />} />
             ) : mode === "voyages" ? (
               <DetailVoyage voyage={voyage} reel={reel} base={base} onLieu={setLieu} />
+            ) : enSuite ? (
+              <Suite donnees={donnees} reel={reel} suite={suite} onVoyage={choisirVoyage} onLieu={setLieu} />
             ) : (
               <Navires navires={navires} navire={navire} onNavire={setIdNavire} jour={jour} onJour={setJour} sites={sites} onLieu={setLieu} />
             )}
@@ -109,6 +128,8 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
               <Requete source={`${FICHES} ; vent : NASA POWER`} cypher={LIEUX} />
             ) : mode === "voyages" ? (
               <Requete source="modèle du projet, écrit dans Neo4j ; journal de bord PLA25-26 (Oceanwide Expeditions) ; trait de côte du SCAR" cypher={VOYAGES} />
+            ) : enSuite ? (
+              <Requete source={`${FICHES} ; distances en mer calculées sur le trait de côte du SCAR ; solveur HiGHS (Université d'Édimbourg)`} cypher={REMPLACANTS} />
             ) : (
               <Requete source={`${FICHES} ; fiches des navires (Oceanwide Expeditions, HX)`} cypher={COMPATIBLES} />
             )}
@@ -116,7 +137,7 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
         </section>
 
         <section className="bande" aria-label="Programme et espèces">
-          <Grille donnees={donnees} voyage={voyage} reel={reel} choisi={lieu} onLieu={choisirDepuisGrille} />
+          <Grille donnees={donnees} voyage={montre} reel={compare} repere={enSuite ? "du plan prévu" : "du vrai voyage"} suite={vueSuite} choisi={lieu} onLieu={choisirDepuisGrille} />
           <Requete source={`${FICHES}, rubrique « Flora and fauna »`} cypher={PROGRAMME} />
         </section>
 
@@ -132,6 +153,13 @@ export default function Tableau({ donnees }: { donnees: Donnees }) {
           </p>
           <p>
             Le navire avance à 10 nœuds au plus, limite fixée pour protéger les baleines. Il dispose de 3 heures de mer à midi et de 15 heures la nuit.
+          </p>
+          <h3>Quand un site ferme</h3>
+          <p>
+            Les escales déjà faites ne bougent plus. Le solveur HiGHS, qui tourne dans votre navigateur, refait la suite avec les mêmes règles. S'il ne peut pas tout garder, il perd le moins de choses possible. Sur 100 cas tirés au hasard, il donne la même réponse qu'OR-Tools.
+          </p>
+          <p>
+            Cela arrive vraiment : le 1er janvier 2026, la glace du chenal Lemaire a ralenti le Plancius, et le débarquement de l'après-midi a été perdu.
           </p>
           <h3>Ce que le modèle ne voit pas</h3>
           <p>

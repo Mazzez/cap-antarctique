@@ -38,6 +38,7 @@ export interface Escale {
 
 export interface Voyage {
   id: string;
+  navire: string;
   nom: string;
   milles: number;
   heures: number;
@@ -82,6 +83,14 @@ export interface Espece {
   groupe: string;
 }
 
+/** Une route en mer entre deux lieux. sansLemaire : la longueur quand le chenal Lemaire est fermé, si elle change. */
+export interface Distance {
+  a: string;
+  b: string;
+  milles: number;
+  sansLemaire: number | null;
+}
+
 export interface Donnees {
   source: "neo4j" | "secours";
   luLe: string;
@@ -90,6 +99,7 @@ export interface Donnees {
   navires: Navire[];
   zones: Zone[];
   especes: Espece[];
+  distances: Distance[];
 }
 
 export interface Compatibilite {
@@ -98,4 +108,25 @@ export interface Compatibilite {
   statut: Statut;
   regle: string | null;
   groupes: number;
+}
+
+/** Une escale fermée, entre celle d'avant et celle d'après. Les portées : ce que le navire peut parcourir à temps. */
+export interface EscaleFermee {
+  voyage: string;
+  ferme: string;
+  avant: string;
+  apres: string;
+  porteeAvant: number;
+  porteeApres: number;
+  fermes: string[];
+  longueur: "milles" | "milles_sans_lemaire";
+}
+
+/** Un site permis qui peut prendre la place d'une escale fermée. */
+export interface Remplacant {
+  id: string;
+  nom: string;
+  detour: number;
+  perdues: string[];
+  gagnees: string[];
 }

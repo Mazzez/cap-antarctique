@@ -16,7 +16,7 @@ function ouvrir(): Driver {
 }
 
 /** Lance une requête en lecture seule et renvoie des objets simples. */
-export async function lire<T>(requete: string, parametres: Record<string, string> = {}): Promise<T[]> {
+export async function lire<T>(requete: string, parametres: Record<string, string | number | string[]> = {}): Promise<T[]> {
   const { records } = await ouvrir().executeQuery(requete, parametres, {
     database: process.env.NEO4J_DATABASE || undefined,
     routing: neo4j.routing.READ,

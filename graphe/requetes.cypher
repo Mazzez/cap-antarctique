@@ -47,15 +47,28 @@ RETURN p.id AS site, p.latitude AS latitude, p.longitude AS longitude, z.id AS z
   COLLECT { MATCH (e:Species)-[v:LIVES_AT]->(p) WHERE v.presence <> 'possible' RETURN e.id ORDER BY e.id } AS especes
 ORDER BY site;
 
-// Q5. Site fermé : par quoi remplacer Neko Harbour ?
-WITH 'neko' AS ferme
-MATCH (f:LandingSite {id: ferme})-[route:SEA_ROUTE]-(r:LandingSite)
-WITH f, r, route.milles AS milles,
-  COLLECT { MATCH (e:Species)-[v:LIVES_AT]->(f) WHERE v.presence <> 'possible' RETURN e.id } AS perdues,
-  COLLECT { MATCH (e:Species)-[v:LIVES_AT]->(r) WHERE v.presence <> 'possible' RETURN e.id } AS offertes
-WITH r, milles, size(perdues) AS total, size([x IN perdues WHERE x IN offertes]) AS retrouvees
-RETURN r.name AS remplacant, toString(retrouvees) + ' sur ' + toString(total) AS especes_retrouvees, milles AS milles_par_la_mer
-ORDER BY retrouvees DESC, milles LIMIT 5;
+// Q5. Site fermé : par quoi remplacer Pléneau Island, entre Petermann et Port Charcot ? (après modele/planifier.py)
+// Le navire peut faire 136 milles la nuit et 27 milles à midi.
+MATCH (n:Ship)-[:HAS_SCENARIO]->(c:Scenario {id: 'choix'})-[v:VISITS]->(f:Port {id: 'pleneau'})
+MATCH (avant:Port {id: 'petermann'})-[a1:SEA_ROUTE]-(f)-[a2:SEA_ROUTE]-(apres:Port {id: 'charcot'})
+MATCH (avant)-[r1:SEA_ROUTE]-(p:LandingSite)-[r2:SEA_ROUTE]-(apres)
+WHERE NOT EXISTS { (c)-[:VISITS]->(p) }
+WITH n, c, f, p, substring(toString(v.date), 5) AS jour,
+  [r1.milles, r2.milles, a1.milles, a2.milles] AS d
+WHERE d[0] <= 136.3 AND d[1] <= 27.2
+  AND NOT EXISTS {
+    MATCH (p)<-[:APPLIES_TO]-(g:Regulation)
+    WHERE (g.type = 'passagers_a_bord_max' AND n.passagers_max > g.valeur)
+       OR (g.type = 'saison_deconseillee' AND (jour >= g.debut OR jour <= g.fin)) }
+WITH p, d[0] + d[1] - d[2] - d[3] AS detour,
+  COLLECT { MATCH (f)<-[l:LIVES_AT]-(e:Species) WHERE l.presence <> 'possible' RETURN e.name ORDER BY e.name } AS offrait,
+  COLLECT { MATCH (p)<-[l:LIVES_AT]-(e:Species) WHERE l.presence <> 'possible' RETURN e.name ORDER BY e.name } AS offre,
+  COLLECT { MATCH (c)-[:VISITS]->(x:Port)<-[l:LIVES_AT]-(e:Species)
+            WHERE x <> f AND l.presence <> 'possible' RETURN DISTINCT e.name } AS ailleurs
+RETURN p.id AS id, p.name AS nom, round(detour, 1) AS detour,
+  [e IN offrait WHERE NOT e IN offre AND NOT e IN ailleurs] AS perdues,
+  [e IN offre WHERE NOT e IN offrait AND NOT e IN ailleurs] AS gagnees
+ORDER BY size(perdues), detour, id LIMIT 5;
 
 // Q6. Espèces rares : où faut-il aller pour les voir ?
 MATCH (e:Species)-[v:LIVES_AT]->(p:LandingSite)-[:IN_ZONE]->(z:WeatherZone)

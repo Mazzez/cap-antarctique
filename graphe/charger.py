@@ -52,7 +52,7 @@ CHARGEMENT = [
     ("distances.csv", """
         UNWIND $l AS r
         MATCH (a:Port {id: r.depart_id}), (b:Port {id: r.arrivee_id})
-        MERGE (a)-[d:SEA_ROUTE]->(b) SET d.milles = r.milles"""),
+        MERGE (a)-[d:SEA_ROUTE]->(b) SET d.milles = r.milles, d.milles_sans_lemaire = r.milles_sans_lemaire"""),
     ("especes.csv", "UNWIND $l AS r MERGE (n:Species {id: r.id}) SET n += r"),
     ("regles.csv", "UNWIND $l AS r MERGE (n:Regulation {id: r.id}) SET n += r"),
     ("vit_a.csv", """

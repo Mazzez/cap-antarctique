@@ -1,0 +1,3578 @@
+[
+ {
+  "voyage": "reel",
+  "demi_journee": 10,
+  "fermetures": {
+   "recess": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 14,
+   "monuments": 1,
+   "milles": 1472.5,
+   "plan": [
+    [
+     11,
+     "foyn"
+    ],
+    [
+     12,
+     "recess"
+    ],
+    [
+     13,
+     "elephant-point"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "glace",
+   "goudier": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1451.3,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 5,
+  "fermetures": {
+   "girard": "vent",
+   "leith": "vent",
+   "neko": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 3,
+   "milles": 1427.0,
+   "plan": [
+    [
+     6,
+     "leith"
+    ],
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "damoy"
+    ],
+    [
+     8,
+     "goudier"
+    ],
+    [
+     9,
+     "jougla"
+    ],
+    [
+     10,
+     "charcot"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "glace"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1440.6,
+   "plan": [
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 10,
+  "fermetures": {
+   "girard": "vent",
+   "charcot": "vent"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1451.4,
+   "plan": [
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1433.8,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 9,
+  "fermetures": {
+   "pleneau": "navire",
+   "charcot": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1426.7,
+   "plan": [
+    [
+     10,
+     "charcot"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 6,
+  "fermetures": {
+   "danco": "vent",
+   "leith": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1460.3,
+   "plan": [
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "georges"
+    ],
+    [
+     9,
+     "orne-harbour"
+    ],
+    [
+     10,
+     "foyn"
+    ],
+    [
+     11,
+     "portal"
+    ],
+    [
+     12,
+     "recess"
+    ],
+    [
+     13,
+     "elephant-point"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 8,
+  "fermetures": {
+   "charcot": "vent",
+   "girard": "navire"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1454.1,
+   "plan": [
+    [
+     9,
+     "paradise"
+    ],
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "petermann"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 8,
+  "fermetures": {
+   "girard": "vent",
+   "goudier": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1426.7,
+   "plan": [
+    [
+     9,
+     "damoy"
+    ],
+    [
+     9,
+     "jougla"
+    ],
+    [
+     10,
+     "charcot"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "glace",
+   "pendulum": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1433.8,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "vent",
+   "yalour": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1433.8,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 7,
+  "fermetures": {
+   "paradise": "navire",
+   "girard": "vent"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1462.2,
+   "plan": [
+    [
+     8,
+     "danco"
+    ],
+    [
+     9,
+     "charcot"
+    ],
+    [
+     10,
+     "girard"
+    ],
+    [
+     11,
+     "leith"
+    ],
+    [
+     12,
+     "paradise"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 5,
+  "fermetures": {
+   "pleneau": "vent",
+   "yankee": "glace"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1421.7,
+   "plan": [
+    [
+     6,
+     "danco"
+    ],
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "charcot"
+    ],
+    [
+     10,
+     "pleneau"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 9,
+  "fermetures": {
+   "charcot": "glace",
+   "petermann": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1440.6,
+   "plan": [
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 10,
+  "fermetures": {
+   "pleneau": "vent",
+   "charcot": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1504.8,
+   "plan": [
+    [
+     11,
+     "damoy"
+    ],
+    [
+     13,
+     "barrientos"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 10,
+  "fermetures": {
+   "pleneau": "vent"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 15,
+   "monuments": 3,
+   "milles": 1432.8,
+   "plan": [
+    [
+     11,
+     "petermann"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 7,
+  "fermetures": {
+   "girard": "navire",
+   "goudier": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1440.4,
+   "plan": [
+    [
+     8,
+     "danco"
+    ],
+    [
+     9,
+     "paradise"
+    ],
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 9,
+  "fermetures": {
+   "pleneau": "navire",
+   "petermann": "glace",
+   "barrientos": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 1,
+   "milles": 1431.0,
+   "plan": [
+    [
+     10,
+     "pleneau"
+    ],
+    [
+     11,
+     "yalour"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 10,
+  "fermetures": {
+   "pleneau": "navire",
+   "charcot": "vent",
+   "half-moon": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1431.2,
+   "plan": [
+    [
+     11,
+     "wordie"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 8,
+  "fermetures": {
+   "jougla": "navire"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1420.9,
+   "plan": [
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "petermann"
+    ],
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 6,
+  "fermetures": {
+   "girard": "vent",
+   "pleneau": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 14,
+   "monuments": 3,
+   "milles": 1448.8,
+   "plan": [
+    [
+     7,
+     "leith"
+    ],
+    [
+     8,
+     "paradise"
+    ],
+    [
+     9,
+     "damoy"
+    ],
+    [
+     9,
+     "jougla"
+    ],
+    [
+     10,
+     "girard"
+    ],
+    [
+     11,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "navire",
+   "telefon": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1438.9,
+   "plan": [
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 9,
+  "fermetures": {
+   "charcot": "glace",
+   "mikkelsen": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1451.3,
+   "plan": [
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "vent",
+   "goudier": "glace"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1425.5,
+   "plan": [],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 7,
+  "fermetures": {
+   "damoy": "navire",
+   "jougla": "vent"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1434.2,
+   "plan": [
+    [
+     8,
+     "paradise"
+    ],
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "pleneau"
+    ],
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "jougla"
+    ],
+    [
+     12,
+     "damoy"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "glace",
+   "barrientos": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1438.5,
+   "plan": [
+    [
+     12,
+     "wordie"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 9,
+  "fermetures": {
+   "girard": "vent"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1426.7,
+   "plan": [
+    [
+     10,
+     "charcot"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 6,
+  "fermetures": {
+   "girard": "navire",
+   "wordie": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1440.4,
+   "plan": [
+    [
+     7,
+     "cuverville"
+    ],
+    [
+     8,
+     "danco"
+    ],
+    [
+     9,
+     "paradise"
+    ],
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 9,
+  "fermetures": {
+   "charcot": "glace",
+   "petermann": "vent",
+   "mikkelsen": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1430.8,
+   "plan": [
+    [
+     10,
+     "wordie"
+    ],
+    [
+     11,
+     "petermann"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 10,
+  "fermetures": {
+   "pleneau": "navire",
+   "pendulum": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1424.3,
+   "plan": [
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 6,
+  "fermetures": {
+   "girard": "glace",
+   "paradise": "vent"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 14,
+   "monuments": 2,
+   "milles": 1407.4,
+   "plan": [
+    [
+     7,
+     "neko"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "paradise"
+    ],
+    [
+     10,
+     "goudier"
+    ],
+    [
+     10,
+     "jougla"
+    ],
+    [
+     11,
+     "damoy"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 5,
+  "fermetures": {
+   "neko": "glace",
+   "damoy": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1462.5,
+   "plan": [
+    [
+     6,
+     "charcot"
+    ],
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "georges"
+    ],
+    [
+     10,
+     "foyn"
+    ],
+    [
+     11,
+     "portal"
+    ],
+    [
+     12,
+     "recess"
+    ],
+    [
+     13,
+     "elephant-point"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 7,
+  "fermetures": {
+   "charcot": "vent",
+   "leith": "vent"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1445.2,
+   "plan": [
+    [
+     8,
+     "neko"
+    ],
+    [
+     9,
+     "leith"
+    ],
+    [
+     10,
+     "damoy"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 5,
+  "fermetures": {
+   "paradise": "vent",
+   "danco": "vent",
+   "wordie": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1451.1,
+   "plan": [
+    [
+     6,
+     "orne-islands"
+    ],
+    [
+     6,
+     "georges"
+    ],
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "petermann"
+    ],
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 7,
+  "fermetures": {
+   "petermann": "vent",
+   "yankee": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1421.7,
+   "plan": [
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "charcot"
+    ],
+    [
+     10,
+     "pleneau"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "ordre",
+  "demi_journee": 5,
+  "fermetures": {
+   "danco": "navire",
+   "barrientos": "glace"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1426.4,
+   "plan": [
+    [
+     6,
+     "leith"
+    ],
+    [
+     7,
+     "danco"
+    ],
+    [
+     8,
+     "cuverville"
+    ],
+    [
+     8,
+     "georges"
+    ],
+    [
+     9,
+     "orne-islands"
+    ],
+    [
+     10,
+     "foyn"
+    ],
+    [
+     11,
+     "portal"
+    ],
+    [
+     12,
+     "recess"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 10,
+  "fermetures": {
+   "girard": "navire",
+   "charcot": "glace",
+   "whalers": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1454.1,
+   "plan": [
+    [
+     11,
+     "petermann"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 6,
+  "fermetures": {
+   "danco": "navire",
+   "whalers": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1451.2,
+   "plan": [
+    [
+     7,
+     "danco"
+    ],
+    [
+     8,
+     "cuverville"
+    ],
+    [
+     9,
+     "paradise"
+    ],
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "ordre",
+  "demi_journee": 5,
+  "fermetures": {
+   "orne-islands": "navire"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1426.4,
+   "plan": [
+    [
+     6,
+     "leith"
+    ],
+    [
+     7,
+     "danco"
+    ],
+    [
+     8,
+     "cuverville"
+    ],
+    [
+     8,
+     "georges"
+    ],
+    [
+     9,
+     "orne-islands"
+    ],
+    [
+     10,
+     "foyn"
+    ],
+    [
+     11,
+     "portal"
+    ],
+    [
+     12,
+     "recess"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 9,
+  "fermetures": {
+   "leith": "navire",
+   "pendulum": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 18,
+   "monuments": 2,
+   "milles": 1452.4,
+   "plan": [
+    [
+     10,
+     "damoy"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 7,
+  "fermetures": {
+   "danco": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 2,
+   "milles": 1457.7,
+   "plan": [
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "paradise"
+    ],
+    [
+     10,
+     "goudier"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 9,
+  "fermetures": {
+   "charcot": "vent"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1451.3,
+   "plan": [
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "glace",
+   "orne-harbour": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1444.4,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1433.8,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "navire",
+   "half-moon": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1438.5,
+   "plan": [
+    [
+     12,
+     "wordie"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "ordre",
+  "demi_journee": 6,
+  "fermetures": {
+   "foyn": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1426.5,
+   "plan": [
+    [
+     7,
+     "danco"
+    ],
+    [
+     8,
+     "cuverville"
+    ],
+    [
+     8,
+     "georges"
+    ],
+    [
+     9,
+     "orne-islands"
+    ],
+    [
+     10,
+     "orne-harbour"
+    ],
+    [
+     11,
+     "portal"
+    ],
+    [
+     12,
+     "recess"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 11,
+  "fermetures": {
+   "foyn": "glace",
+   "elephant-point": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 12,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1456.2,
+   "plan": [
+    [
+     12,
+     "portal"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 8,
+  "fermetures": {
+   "recess": "vent"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 14,
+   "monuments": 2,
+   "milles": 1471.2,
+   "plan": [
+    [
+     9,
+     "foyn"
+    ],
+    [
+     10,
+     "recess"
+    ],
+    [
+     11,
+     "whalers"
+    ],
+    [
+     12,
+     "baily"
+    ],
+    [
+     13,
+     "elephant-point"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "ordre",
+  "demi_journee": 5,
+  "fermetures": {
+   "recess": "navire",
+   "danco": "glace"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1430.6,
+   "plan": [
+    [
+     6,
+     "leith"
+    ],
+    [
+     7,
+     "cuverville"
+    ],
+    [
+     7,
+     "georges"
+    ],
+    [
+     8,
+     "orne-islands"
+    ],
+    [
+     9,
+     "orne-harbour"
+    ],
+    [
+     10,
+     "foyn"
+    ],
+    [
+     11,
+     "recess"
+    ],
+    [
+     12,
+     "portal"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "ordre",
+  "demi_journee": 7,
+  "fermetures": {
+   "danco": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1434.7,
+   "plan": [
+    [
+     8,
+     "cuverville"
+    ],
+    [
+     8,
+     "georges"
+    ],
+    [
+     9,
+     "orne-islands"
+    ],
+    [
+     10,
+     "foyn"
+    ],
+    [
+     11,
+     "portal"
+    ],
+    [
+     12,
+     "recess"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 5,
+  "fermetures": {
+   "leith": "navire",
+   "paradise": "glace"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1426.7,
+   "plan": [
+    [
+     6,
+     "danco"
+    ],
+    [
+     7,
+     "leith"
+    ],
+    [
+     8,
+     "damoy"
+    ],
+    [
+     8,
+     "jougla"
+    ],
+    [
+     9,
+     "charcot"
+    ],
+    [
+     10,
+     "girard"
+    ],
+    [
+     11,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 8,
+  "fermetures": {
+   "girard": "vent",
+   "half-moon": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1421.7,
+   "plan": [
+    [
+     9,
+     "charcot"
+    ],
+    [
+     10,
+     "pleneau"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 5,
+  "fermetures": {
+   "girard": "navire"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1420.8,
+   "plan": [
+    [
+     6,
+     "danco"
+    ],
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "petermann"
+    ],
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 6,
+  "fermetures": {
+   "elephant-point": "vent",
+   "neko": "navire",
+   "portal": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 14,
+   "monuments": 2,
+   "milles": 1478.8,
+   "plan": [
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "foyn"
+    ],
+    [
+     10,
+     "recess"
+    ],
+    [
+     11,
+     "telefon"
+    ],
+    [
+     11,
+     "pendulum"
+    ],
+    [
+     12,
+     "baily"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "glace",
+   "pleneau": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1504.8,
+   "plan": [
+    [
+     11,
+     "damoy"
+    ],
+    [
+     13,
+     "barrientos"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "navire",
+   "damoy": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1438.5,
+   "plan": [
+    [
+     12,
+     "wordie"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 6,
+  "fermetures": {
+   "paradise": "glace",
+   "charcot": "vent",
+   "yalour": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 18,
+   "monuments": 3,
+   "milles": 1458.6,
+   "plan": [
+    [
+     7,
+     "cuverville"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "damoy"
+    ],
+    [
+     9,
+     "goudier"
+    ],
+    [
+     10,
+     "charcot"
+    ],
+    [
+     11,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 6,
+  "fermetures": {
+   "leith": "glace",
+   "pleneau": "vent",
+   "neko": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1422.3,
+   "plan": [
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "damoy"
+    ],
+    [
+     8,
+     "jougla"
+    ],
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "pleneau"
+    ],
+    [
+     11,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "glace",
+   "girard": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1447.2,
+   "plan": [
+    [
+     11,
+     "petermann"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "vent"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1451.3,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "ordre",
+  "demi_journee": 5,
+  "fermetures": {
+   "orne-islands": "vent",
+   "neko": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1426.9,
+   "plan": [
+    [
+     6,
+     "leith"
+    ],
+    [
+     7,
+     "cuverville"
+    ],
+    [
+     7,
+     "georges"
+    ],
+    [
+     8,
+     "orne-islands"
+    ],
+    [
+     9,
+     "orne-harbour"
+    ],
+    [
+     10,
+     "foyn"
+    ],
+    [
+     11,
+     "portal"
+    ],
+    [
+     12,
+     "recess"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "glace",
+   "half-moon": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1433.8,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 7,
+  "fermetures": {
+   "girard": "vent"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1421.7,
+   "plan": [
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "charcot"
+    ],
+    [
+     10,
+     "pleneau"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 10,
+  "fermetures": {
+   "girard": "glace",
+   "half-moon": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 14,
+   "monuments": 1,
+   "milles": 1407.1,
+   "plan": [
+    [
+     11,
+     "neko"
+    ],
+    [
+     12,
+     "orne-harbour"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 6,
+  "fermetures": {
+   "cuverville": "vent",
+   "girard": "navire"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1451.1,
+   "plan": [
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "petermann"
+    ],
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 9,
+  "fermetures": {
+   "danco": "navire",
+   "elephant-point": "navire"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 12,
+   "debarquements": 7,
+   "especes": 14,
+   "monuments": 1,
+   "milles": 1454.0,
+   "plan": [
+    [
+     10,
+     "georges"
+    ],
+    [
+     11,
+     "foyn"
+    ],
+    [
+     12,
+     "recess"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "vent",
+   "pleneau": "navire"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1431.0,
+   "plan": [
+    [
+     11,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 5,
+  "fermetures": {
+   "paradise": "vent",
+   "danco": "vent",
+   "wordie": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1427.0,
+   "plan": [
+    [
+     6,
+     "paradise"
+    ],
+    [
+     7,
+     "leith"
+    ],
+    [
+     8,
+     "damoy"
+    ],
+    [
+     8,
+     "jougla"
+    ],
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "pleneau"
+    ],
+    [
+     11,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1444.4,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "navire",
+   "girard": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1447.3,
+   "plan": [
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 6,
+  "fermetures": {
+   "pleneau": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1497.4,
+   "plan": [
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "charcot"
+    ],
+    [
+     11,
+     "damoy"
+    ],
+    [
+     13,
+     "barrientos"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 9,
+  "fermetures": {
+   "charcot": "navire",
+   "leith": "glace",
+   "half-moon": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 15,
+   "monuments": 3,
+   "milles": 1446.4,
+   "plan": [
+    [
+     10,
+     "damoy"
+    ],
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 6,
+  "fermetures": {
+   "paradise": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1438.9,
+   "plan": [
+    [
+     7,
+     "cuverville"
+    ],
+    [
+     8,
+     "danco"
+    ],
+    [
+     9,
+     "leith"
+    ],
+    [
+     10,
+     "paradise"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 7,
+  "fermetures": {
+   "charcot": "glace",
+   "girard": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1431.8,
+   "plan": [
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "pleneau"
+    ],
+    [
+     10,
+     "girard"
+    ],
+    [
+     11,
+     "petermann"
+    ],
+    [
+     12,
+     "wordie"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "ordre",
+  "demi_journee": 5,
+  "fermetures": {
+   "orne-islands": "vent"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1426.9,
+   "plan": [
+    [
+     6,
+     "leith"
+    ],
+    [
+     7,
+     "cuverville"
+    ],
+    [
+     7,
+     "georges"
+    ],
+    [
+     8,
+     "orne-islands"
+    ],
+    [
+     9,
+     "orne-harbour"
+    ],
+    [
+     10,
+     "foyn"
+    ],
+    [
+     11,
+     "portal"
+    ],
+    [
+     12,
+     "recess"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 10,
+  "fermetures": {
+   "girard": "glace",
+   "charcot": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1444.5,
+   "plan": [
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 10,
+  "fermetures": {
+   "pleneau": "glace",
+   "charcot": "navire",
+   "petermann": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1441.5,
+   "plan": [
+    [
+     11,
+     "yalour"
+    ],
+    [
+     12,
+     "wordie"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 6,
+  "fermetures": {
+   "paradise": "navire",
+   "pleneau": "glace"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1427.7,
+   "plan": [
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "damoy"
+    ],
+    [
+     9,
+     "jougla"
+    ],
+    [
+     10,
+     "charcot"
+    ],
+    [
+     11,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "glace",
+   "girard": "navire",
+   "goudier": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1454.1,
+   "plan": [
+    [
+     11,
+     "petermann"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "ordre",
+  "demi_journee": 8,
+  "fermetures": {
+   "recess": "glace",
+   "wordie": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 14,
+   "monuments": 1,
+   "milles": 1422.0,
+   "plan": [
+    [
+     9,
+     "cuverville"
+    ],
+    [
+     9,
+     "georges"
+    ],
+    [
+     10,
+     "orne-islands"
+    ],
+    [
+     11,
+     "orne-harbour"
+    ],
+    [
+     12,
+     "foyn"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1424.3,
+   "plan": [
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 5,
+  "fermetures": {
+   "damoy": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1427.2,
+   "plan": [
+    [
+     6,
+     "danco"
+    ],
+    [
+     7,
+     "leith"
+    ],
+    [
+     8,
+     "paradise"
+    ],
+    [
+     9,
+     "goudier"
+    ],
+    [
+     9,
+     "jougla"
+    ],
+    [
+     10,
+     "girard"
+    ],
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 6,
+  "fermetures": {
+   "danco": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 2,
+   "milles": 1458.5,
+   "plan": [
+    [
+     7,
+     "cuverville"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "paradise"
+    ],
+    [
+     10,
+     "goudier"
+    ],
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 5,
+  "fermetures": {
+   "jougla": "vent"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1420.8,
+   "plan": [
+    [
+     6,
+     "danco"
+    ],
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "leith"
+    ],
+    [
+     9,
+     "girard"
+    ],
+    [
+     10,
+     "petermann"
+    ],
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 7,
+  "fermetures": {
+   "girard": "glace",
+   "damoy": "glace"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 14,
+   "monuments": 2,
+   "milles": 1420.6,
+   "plan": [
+    [
+     8,
+     "paradise"
+    ],
+    [
+     9,
+     "pendulum"
+    ],
+    [
+     9,
+     "telefon"
+    ],
+    [
+     10,
+     "whalers"
+    ],
+    [
+     11,
+     "baily"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "vent"
+  },
+  "lemaire": true,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1440.6,
+   "plan": [
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "vent",
+   "petermann": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1438.9,
+   "plan": [
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 9,
+  "fermetures": {
+   "pleneau": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1426.7,
+   "plan": [
+    [
+     10,
+     "charcot"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 5,
+  "fermetures": {
+   "leith": "glace",
+   "neko": "glace"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 9,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1437.6,
+   "plan": [
+    [
+     6,
+     "orne-harbour"
+    ],
+    [
+     7,
+     "orne-islands"
+    ],
+    [
+     7,
+     "georges"
+    ],
+    [
+     8,
+     "cuverville"
+    ],
+    [
+     9,
+     "danco"
+    ],
+    [
+     10,
+     "paradise"
+    ],
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 5,
+  "fermetures": {
+   "pleneau": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 3,
+   "milles": 1496.8,
+   "plan": [
+    [
+     6,
+     "damoy"
+    ],
+    [
+     6,
+     "goudier"
+    ],
+    [
+     7,
+     "charcot"
+    ],
+    [
+     8,
+     "girard"
+    ],
+    [
+     9,
+     "leith"
+    ],
+    [
+     10,
+     "paradise"
+    ],
+    [
+     12,
+     "yankee"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "choix",
+  "demi_journee": 10,
+  "fermetures": {
+   "charcot": "vent",
+   "whalers": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1431.2,
+   "plan": [
+    [
+     11,
+     "wordie"
+    ],
+    [
+     12,
+     "pleneau"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 6,
+  "fermetures": {
+   "jougla": "vent",
+   "leith": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 10,
+   "especes": 16,
+   "monuments": 3,
+   "milles": 1423.8,
+   "plan": [
+    [
+     7,
+     "paradise"
+    ],
+    [
+     8,
+     "damoy"
+    ],
+    [
+     8,
+     "jougla"
+    ],
+    [
+     9,
+     "goudier"
+    ],
+    [
+     10,
+     "girard"
+    ],
+    [
+     11,
+     "pleneau"
+    ],
+    [
+     12,
+     "charcot"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 8,
+  "fermetures": {
+   "charcot": "glace",
+   "girard": "vent"
+  },
+  "lemaire": false,
+  "court": true,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1463.0,
+   "plan": [
+    [
+     9,
+     "pleneau"
+    ],
+    [
+     10,
+     "girard"
+    ],
+    [
+     11,
+     "leith"
+    ],
+    [
+     12,
+     "paradise"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "plus",
+  "demi_journee": 11,
+  "fermetures": {
+   "charcot": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 14,
+   "debarquements": 9,
+   "especes": 16,
+   "monuments": 2,
+   "milles": 1433.8,
+   "plan": [
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "janvier",
+  "demi_journee": 9,
+  "fermetures": {
+   "girard": "navire"
+  },
+  "lemaire": true,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 18,
+   "monuments": 1,
+   "milles": 1447.3,
+   "plan": [
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "charcot"
+    ],
+    [
+     12,
+     "girard"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "volcan",
+  "demi_journee": 7,
+  "fermetures": {
+   "charcot": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 2,
+   "milles": 1444.4,
+   "plan": [
+    [
+     8,
+     "danco"
+    ],
+    [
+     9,
+     "paradise"
+    ],
+    [
+     10,
+     "leith"
+    ],
+    [
+     11,
+     "girard"
+    ],
+    [
+     12,
+     "petermann"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 11,
+  "fermetures": {
+   "foyn": "glace",
+   "elephant-point": "glace",
+   "half-moon": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 12,
+   "debarquements": 8,
+   "especes": 15,
+   "monuments": 1,
+   "milles": 1456.2,
+   "plan": [
+    [
+     12,
+     "portal"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 9,
+  "fermetures": {
+   "danco": "glace"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 13,
+   "debarquements": 8,
+   "especes": 14,
+   "monuments": 1,
+   "milles": 1473.2,
+   "plan": [
+    [
+     10,
+     "georges"
+    ],
+    [
+     11,
+     "foyn"
+    ],
+    [
+     12,
+     "recess"
+    ],
+    [
+     13,
+     "elephant-point"
+    ]
+   ],
+   "prouve": true
+  }
+ },
+ {
+  "voyage": "reel",
+  "demi_journee": 12,
+  "fermetures": {
+   "elephant-point": "navire"
+  },
+  "lemaire": false,
+  "court": false,
+  "reponse": {
+   "escales": 12,
+   "debarquements": 7,
+   "especes": 14,
+   "monuments": 1,
+   "milles": 1465.9,
+   "plan": [],
+   "prouve": true
+  }
+ }
+]

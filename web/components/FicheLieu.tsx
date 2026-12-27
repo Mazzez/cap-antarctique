@@ -2,7 +2,7 @@ import { dateCourte, joursSurCent, nomCourt } from "@/lib/format";
 import type { Donnees, Voyage } from "@/lib/types";
 
 /** Tout ce que le graphe sait d'un lieu. */
-export default function FicheLieu({ id, donnees, voyage, onFermer }: { id: string; donnees: Donnees; voyage: Voyage; onFermer: () => void }) {
+export default function FicheLieu({ id, donnees, voyage, onFermer, action }: { id: string; donnees: Donnees; voyage: Voyage; onFermer: () => void; action?: React.ReactNode }) {
   const lieu = donnees.lieux.find((l) => l.id === id);
   if (!lieu) return null;
   const escale = voyage.escales.find((e) => e.lieu === id);
@@ -20,6 +20,7 @@ export default function FicheLieu({ id, donnees, voyage, onFermer }: { id: strin
         {zone?.nom}.{" "}
         {escale ? `Escale ${escale.ordre}, le ${dateCourte(escale.date)} ${escale.moment} : ${escale.activite === "zodiac" ? "sortie en zodiac" : "débarquement"}.` : "Pas dans ce voyage."}
       </p>
+      {action}
       {lieu.monument && <p>Monument historique : {lieu.monument}.</p>}
       {lieu.ventFort !== null && <p>{lieu.ventFort === 0 ? "Aucun jour de vent fort relevé début janvier." : `Vent fort ${joursSurCent(lieu.ventFort)}, début janvier.`}</p>}
 

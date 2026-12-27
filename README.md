@@ -43,6 +43,7 @@ python graphe/charger.py       # charge les données, puis les contrôle
 python modele/exemple.py       # l'exemple à trois sites
 python modele/planifier.py     # cherche les meilleurs voyages, écrit les scénarios
 python graphe/interroger.py    # lance les requêtes Q1 à Q7
+python modele/suite.py choix 8 pleneau    # un site ferme en plein voyage : quelle suite ?
 ```
 
 ## Lancer le site
@@ -58,6 +59,8 @@ npm run dev              # puis ouvrir http://localhost:3000
 
 Le site lit Neo4j à chaque visite. Si la base ne répond pas, il affiche `web/data/secours.json`. Pour refaire cette copie, site lancé et base en marche : `npm run secours`.
 
+L'onglet « Fermer un site » recalcule la suite d'un voyage dans le navigateur, avec le solveur HiGHS. Pour vérifier qu'il répond comme OR-Tools : `npm run controle` (Node 22.18 ou plus).
+
 Sur Vercel : importer ce dépôt, choisir `web` comme « Root Directory », et ajouter les quatre variables de `.env.example`.
 
 ## Les dossiers
@@ -70,8 +73,8 @@ Sur Vercel : importer ce dépôt, choisir `web` comme « Root Directory », et a
 | `graphe/captures.cypher` | Quatre vues du graphe |
 | `graphe/CAPTURES.md` | Deux captures, et ce qu'on y remarque |
 | `modele/` | Le modèle, l'exemple à trois sites et leurs [explications](modele/MODELE.md) |
-| `web/` | Le site : carte, voyages, programme, fiche des navires (Next.js) |
-| `resultats/` | Les scénarios (copie de secours) et la carte |
+| `web/` | Le site : carte, voyages, programme, fiche des navires, site fermé (Next.js) |
+| `resultats/` | Les scénarios (copie de secours), la carte et les cas du contrôle |
 
 ## Aide de l'IA
 
