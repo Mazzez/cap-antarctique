@@ -15,3 +15,51 @@ PLA25-26-13,PLA25-26,13,2026-01-05,matin,danco,recess,zodiac,35.5,
 PLA25-26-14,PLA25-26,14,2026-01-05,après-midi,recess,foyn,zodiac,14.0,
 PLA25-26-15,PLA25-26,15,2026-01-06,matin,foyn,elephant-point,débarquement,116.1,Site sans fiche officielle dans la liste
 PLA25-26-16,PLA25-26,16,2026-01-09,matin,elephant-point,ushuaia,arrivée,557.2,Traversée du passage de Drake
+OTL26-26-01,OTL26-26,1,2026-01-01,matin,ushuaia,elephant-point,débarquement,557.2,"Le titre du journal écrit « Elephant Island », mais le texte décrit Elephant Point"
+OTL26-26-02,OTL26-26,2,2026-01-01,après-midi,elephant-point,whalers,débarquement,23.1,
+OTL26-26-03,OTL26-26,3,2026-01-02,matin,whalers,melchior,zodiac,103.5,
+OTL26-26-04,OTL26-26,4,2026-01-02,après-midi,melchior,orne-islands,débarquement,21.7,
+OTL26-26-05,OTL26-26,5,2026-01-03,matin,orne-islands,myriad,zodiac,50.8,Kayak annulé à cause de la houle
+OTL26-26-06,OTL26-26,6,2026-01-03,après-midi,myriad,pleneau,zodiac,7.8,Icebergs échoués
+OTL26-26-07,OTL26-26,7,2026-01-04,matin,pleneau,yalour,débarquement,8.5,Le journal date ce jour du 7 janvier par erreur
+OTL26-26-08,OTL26-26,8,2026-01-04,après-midi,yalour,lemaire,zodiac,10.3,"Sortie au milieu du chenal, au milieu de la glace"
+OTL26-26-09,OTL26-26,9,2026-01-05,matin,lemaire,neko,débarquement,41.6,
+OTL26-26-10,OTL26-26,10,2026-01-05,après-midi,neko,paradise,zodiac,10.6,Autour de la base Brown
+OTL26-26-11,OTL26-26,11,2026-01-06,matin,paradise,damoy,débarquement,22.4,
+OTL26-26-12,OTL26-26,12,2026-01-06,après-midi,damoy,goudier,débarquement,1.3,Base de Port Lockroy
+OTL26-26-13,OTL26-26,13,2026-01-06,après-midi,goudier,jougla,débarquement,0.9,Une partie des passagers
+OTL26-26-14,OTL26-26,14,2026-01-07,matin,jougla,foyn,zodiac,44.6,
+OTL26-26-15,OTL26-26,15,2026-01-07,après-midi,foyn,palaver,débarquement,25.0,Forme de la visite non précisée dans le journal : débarquement supposé
+OTL26-26-16,OTL26-26,16,2026-01-10,matin,palaver,ushuaia,arrivée,628.0,Traversée du passage de Drake
+HDS26-26-01,HDS26-26,1,2026-01-11,matin,ushuaia,damoy,débarquement,669.5,"Traversée du passage de Drake, départ le 8 janvier"
+HDS26-26-02,HDS26-26,2,2026-01-11,après-midi,damoy,goudier,zodiac,1.3,"Port Lockroy vu depuis les zodiacs, sans débarquer"
+HDS26-26-03,HDS26-26,3,2026-01-12,matin,goudier,neko,débarquement,30.0,
+HDS26-26-04,HDS26-26,4,2026-01-12,après-midi,neko,paradise,zodiac,10.6,Skontorp Cove et base Brown
+HDS26-26-05,HDS26-26,5,2026-01-13,matin,paradise,lemaire,zodiac,31.9,
+HDS26-26-06,HDS26-26,6,2026-01-13,après-midi,lemaire,petermann,débarquement,7.2,
+HDS26-26-07,HDS26-26,7,2026-01-14,matin,petermann,spert,zodiac,116.2,
+HDS26-26-08,HDS26-26,8,2026-01-14,après-midi,spert,mikkelsen,débarquement,8.2,
+HDS26-26-09,HDS26-26,9,2026-01-15,matin,mikkelsen,telefon,débarquement,63.1,Arrivée dès 7 h
+HDS26-26-10,HDS26-26,10,2026-01-15,après-midi,telefon,edinburgh,zodiac,43.9,"Falaise de basalte, après un long trajet"
+HDS26-26-11,HDS26-26,11,2026-01-18,matin,edinburgh,ushuaia,arrivée,553.9,Traversée du passage de Drake
+PLA26-26-01,PLA26-26,1,2026-01-12,matin,ushuaia,elephant-point,débarquement,557.2,"Traversée du passage de Drake, départ le 9 janvier"
+PLA26-26-02,PLA26-26,2,2026-01-12,après-midi,elephant-point,whalers,débarquement,23.1,
+PLA26-26-03,PLA26-26,3,2026-01-13,matin,whalers,cuverville,débarquement,116.7,
+PLA26-26-04,PLA26-26,4,2026-01-13,après-midi,cuverville,danco,zodiac,3.2,26 randonneurs montent sur l'île
+PLA26-26-05,PLA26-26,5,2026-01-14,matin,danco,andvord,zodiac,7.8,
+PLA26-26-06,PLA26-26,6,2026-01-14,après-midi,andvord,orne-harbour,débarquement,14.9,
+PLA26-26-07,PLA26-26,7,2026-01-15,matin,orne-harbour,damoy,débarquement,28.6,
+PLA26-26-08,PLA26-26,8,2026-01-15,après-midi,damoy,goudier,débarquement,1.3,Zodiacs autour de Jougla Point en même temps
+PLA26-26-09,PLA26-26,9,2026-01-16,matin,goudier,half-moon,débarquement,172.6,Réveil tardif après une longue nuit de mer
+PLA26-26-10,PLA26-26,10,2026-01-16,après-midi,half-moon,edinburgh,zodiac,4.6,Falaise de basalte
+PLA26-26-11,PLA26-26,11,2026-01-19,matin,edinburgh,ushuaia,arrivée,553.9,Traversée du passage de Drake
+HDS27-26-01,HDS27-26,1,2026-01-21,matin,ushuaia,cuverville,débarquement,653.5,"Traversée du passage de Drake, départ le 18 janvier"
+HDS27-26-02,HDS27-26,2,2026-01-21,après-midi,cuverville,orne-harbour,débarquement,4.8,
+HDS27-26-03,HDS27-26,3,2026-01-22,matin,orne-harbour,fournier,zodiac,18.6,
+HDS27-26-04,HDS27-26,4,2026-01-22,après-midi,fournier,neko,débarquement,29.0,
+HDS27-26-05,HDS27-26,5,2026-01-23,matin,neko,pleneau,zodiac,44.5,Après le passage du chenal Lemaire en navire
+HDS27-26-06,HDS27-26,6,2026-01-23,après-midi,pleneau,petermann,débarquement,4.7,
+HDS27-26-07,HDS27-26,7,2026-01-24,matin,petermann,wilhelmina,zodiac,66.8,Débarquement prévu à Nansen Island impossible
+HDS27-26-08,HDS27-26,8,2026-01-24,après-midi,wilhelmina,punta-sucia,zodiac,40.1,"Remplace Foyn Harbour, fermé par la houle et le vent"
+HDS27-26-09,HDS27-26,9,2026-01-25,matin,punta-sucia,whalers,débarquement,73.9,
+HDS27-26-10,HDS27-26,10,2026-01-28,matin,whalers,ushuaia,arrivée,578.1,Traversée du passage de Drake

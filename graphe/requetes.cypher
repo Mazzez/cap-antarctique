@@ -76,8 +76,33 @@ WHERE v.presence <> 'possible'
 RETURN e.name AS espece, count(DISTINCT p) AS sites, collect(DISTINCT z.name) AS zones
 ORDER BY sites, espece;
 
-// Q7. Scénarios : le vrai voyage face aux plans du modèle (après modele/planifier.py)
-MATCH (c:Scenario)
+// Q7. Scénarios : le vrai voyage du Plancius face aux plans du modèle (après modele/planifier.py)
+MATCH (:Ship)-[:HAS_SCENARIO]->(c:Scenario)
 RETURN c.name AS scenario, c.milles AS milles, c.carburant_t AS carburant_t, c.especes AS especes, c.debarquements AS debarquements,
   c.monuments AS monuments, c.risque_vent AS escales_perdues_vent, c.optimum_prouve AS optimum_prouve
 ORDER BY c.ordre;
+
+// Q8. Cinq vrais voyages : quels débarquements le modèle change-t-il, et pour quel gain ? (après modele/cinq_voyages.py)
+MATCH (n:Ship)-[:SAILS]->(r:Route)-[:HAS_SCENARIO]->(vrai:Scenario {calcul: 'reel'})
+MATCH (r)-[:HAS_SCENARIO]->(modele:Scenario {calcul: 'choix'})
+RETURN r.id AS voyage, n.name AS navire, vrai.milles AS milles, modele.milles AS milles_modele,
+  round(100 * (modele.milles / vrai.milles - 1), 1) AS ecart_pct, vrai.especes AS especes, modele.especes AS especes_modele,
+  COLLECT { MATCH (vrai)-[v:VISITS]->(p:Port) WHERE NOT EXISTS { (modele)-[:VISITS]->(p) } RETURN p.name ORDER BY v.ordre } AS quittes,
+  COLLECT { MATCH (modele)-[v:VISITS]->(p:Port) WHERE NOT EXISTS { (vrai)-[:VISITS]->(p) } RETURN p.name ORDER BY v.ordre } AS choisis
+ORDER BY r.debut;
+
+// Q9. Une espèce de plus : combien de milles coûte-t-elle, et laquelle ? (après modele/compromis.py)
+MATCH (n:Ship)-[:SAILS]->(r:Route)-[:HAS_SCENARIO]->(c:Scenario {calcul: 'compromis'})
+OPTIONAL MATCH (r)-[:HAS_SCENARIO]->(a:Scenario {calcul: 'compromis'}) WHERE a.especes < c.especes
+WITH n, r, c, a ORDER BY a.especes DESC
+WITH n, r, c, head(collect(a)) AS avant // le plan qui montre un peu moins d'espèces
+RETURN r.id AS voyage, n.name AS navire, c.especes AS especes, c.milles AS milles, round(c.milles - avant.milles, 1) AS cout,
+  COLLECT { MATCH (c)-[:SHOWS]->(e:Species) WHERE avant IS NOT NULL AND NOT EXISTS { (avant)-[:SHOWS]->(e) } RETURN e.name } AS en_plus,
+  COLLECT { MATCH (avant)-[:SHOWS]->(e:Species) WHERE NOT EXISTS { (c)-[:SHOWS]->(e) } RETURN e.name } AS en_moins
+ORDER BY r.debut, especes;
+
+// Q10. Pourquoi pas ce site ? Les milles à ajouter pour l'imposer au plan « même service » (après modele/compromis.py)
+MATCH (r:Route)-[:HAS_SCENARIO]->(:Scenario {calcul: 'choix'})-[x:REJECTS]->(p:Port)
+RETURN p.name AS site, count(*) AS refus, min(x.surcout) AS le_moins_cher, max(x.surcout) AS le_plus_cher,
+  collect(CASE WHEN x.surcout IS NULL THEN r.id END) AS impossible
+ORDER BY le_moins_cher, site;

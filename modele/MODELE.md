@@ -138,7 +138,107 @@ Le meilleur remplaçant direct, trouvé par la requête Cypher, est Yalour Islan
 
 ### Le chenal Lemaire
 
-Quand la glace ferme ce chenal, les distances changent. On a donc refait le calcul de Dijkstra avec ses cases fermées : 93 distances sur 496 augmentent, de 1,7 mille au plus, car le navire contourne l'île Booth par l'ouest.
+Quand la glace ferme ce chenal, les distances changent. On a donc refait le calcul de Dijkstra avec ses cases fermées : 133 distances sur 861 augmentent, car le navire contourne l'île Booth par l'ouest. L'écart est de 1,7 mille au plus, sauf pour une sortie dans le chenal lui-même (6,3 milles au plus).
+
+## Sur cinq vrais voyages
+
+Les réglages du modèle viennent d'un seul voyage, PLA25-26. Tiennent-ils pour d'autres ? On les applique sans les changer à quatre voyages de plus de la même saison, faits par trois navires (`python modele/cinq_voyages.py`).
+
+| Voyage | Navire | Demi-journées | Vrai voyage | Meilleur ordre | Sites au choix | Écart | Espèces | Journal de bord |
+|---|---|---|---|---|---|---|---|---|
+| PLA25-26 | Plancius | 13 | 1 489,6 | 1 454,0 | **1 420,8** | − 68,8 (4,6 %) | 14 → 16 | 1 656 (+ 11,2 %) |
+| OTL26-26 | Ortelius | 14 | 1 557,3 | 1 509,4 | **1 489,8** | − 67,5 (4,3 %) | 14 → 15 | 1 723 (+ 10,6 %) |
+| HDS26-26 | Hondius | 10 | 1 535,8 | 1 490,9 | **1 461,0** | − 74,8 (4,9 %) | 11 → 14 | non donné |
+| PLA26-26 | Plancius | 10 | 1 483,9 | 1 468,8 | **1 468,8** | − 15,1 (1,0 %) | 13 → 13 | 1 591 (+ 7,2 %) |
+| HDS27-26 | Hondius | 9 | 1 514,0 | 1 482,5 | **1 461,0** | − 53,0 (3,5 %) | 15 → 15 | non donné |
+| Total | | | 7 580,6 | 7 405,6 | **7 301,4** | − 279,2 (3,7 %) | | |
+
+Les distances sont en milles, d'Ushuaia à Ushuaia. Tous les optimums sont prouvés.
+
+### Ce que veut dire « même service »
+
+Chaque plan offre au moins autant que le vrai voyage :
+
+- **débarquements, espèces et monuments**, comme pour le premier voyage ;
+- **demi-journées occupées.** Sans cette règle, le modèle serre deux débarquements dans la même demi-journée et en laisse une ou deux vides. Il gagne 96 milles de plus sur les quatre voyages ajoutés, mais les passagers y perdent ;
+- **un débarquement sur le continent**, si le vrai voyage en a fait un. C'est la comparaison qui a montré ce manque. Les cinq vrais voyages en font au moins un, et trois plans du modèle l'oubliaient. Trois sites l'annoncent dans leur fiche officielle (« Continental landing ») : Neko Harbour, Orne Harbour et Portal Point. Les autres sont sur des îles. Cette règle coûte 2,2 milles en tout ;
+- **les mêmes sorties en zodiac**, la même arrivée et le même retour.
+
+Le plan publié de PLA25-26 respectait déjà les deux nouvelles règles : ses résultats ne changent pas.
+
+### Trois choix pour comparer honnêtement
+
+- **Un trajet que le navire a vraiment fait reste permis.** 46 trajets réels sur 50 respectent la règle de temps du modèle. Les quatre autres étaient plus longs : Telefon Bay – Edinburgh Hill, Goudier – Half Moon, Fournier Bay – Neko, Wilhelmina Bay – Punta Sucia. Sans ce choix, trois vrais voyages seraient « impossibles » pour le modèle.
+- **Les lieux du vrai voyage restent au choix**, même sans fiche officielle (Elephant Point, Palaver Point). « Sites au choix » ne peut donc jamais être pire que « meilleur ordre ».
+- **Les sites permis sont lus jour par jour.** Hannah Point est déconseillé jusqu'au 15 janvier : il s'ouvre le dernier jour de PLA26-26, et pendant tout HDS27-26.
+
+Une sortie en zodiac devant un site officiel (Goudier, Danco, Pléneau) compte pour ses espèces, mais pas comme un débarquement, ni pour son monument.
+
+### Ce qu'on remarque
+
+- **L'ordre des escales donne plus de la moitié du gain** : 175,0 milles sur 279,2, sans changer un seul lieu.
+- **Le modèle refait souvent le même échange.** Il débarque à Port Charcot dans quatre plans sur cinq, alors qu'aucun groupe principal n'y est allé. Il abandonne toujours Neko Harbour, choisi par quatre vrais voyages. Port Charcot a 11 espèces régulières et un monument. Neko Harbour en a 4, au fond d'une baie. Pour le continent, le modèle préfère Orne Harbour ou Portal Point.
+- **Pourquoi les vrais navires vont-ils à Neko ?** Sa fiche cite d'abord ses glaciers. Le modèle ne compte pas la beauté d'un lieu.
+- **La marge de 10 % reste réaliste.** Réglée sur le premier voyage, elle vaut 9,7 % en moyenne sur les trois journaux qui donnent la distance.
+- **PLA26-26 était déjà presque parfait** : 1 % de gain seulement.
+
+### Le solveur
+
+Le premier modèle (contraintes logiques, CP-SAT) prouve vite l'optimum de PLA25-26, mais, sur la machine de test, il ne trouve aucun plan pour l'Ortelius en cinq minutes. Ces voyages sont donc écrits avec le graphe espace-temps décrit plus haut (`modele/espace_temps.py`), et résolus par HiGHS, livré avec OR-Tools. Le départage est le même : à milles égaux, le plus d'espèces et de monuments, le moins de vent fort, puis au plus tôt.
+
+## Compromis et refus
+
+`python modele/compromis.py` répond à deux questions, pour chacun des cinq voyages. Les promesses du « même service » restent les mêmes, sauf le nombre d'espèces.
+
+### Une espèce de plus : combien de milles ?
+
+On remplace la promesse « au moins autant d'espèces » par $\sum_e z_e \ge E$, et on augmente $E$ de 1 à chaque fois. C'est la méthode ε-contrainte. On garde un plan seulement si aucun autre ne montre autant d'espèces avec moins de milles : ces plans forment le **front de Pareto**.
+
+| Voyage | 13 espèces | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|
+| PLA25-26 | | | | 1 420,8 | | |
+| OTL26-26 | | | 1 489,8 | 1 500,5 (+ 10,7) | | |
+| HDS26-26 | | 1 461,0 | 1 464,1 (+ 3,1) | 1 468,9 (+ 4,8) | | |
+| PLA26-26 | 1 468,8 | 1 474,5 (+ 5,7) | 1 478,3 (+ 3,8) | 1 510,4 (+ 32,1) | | |
+| HDS27-26 | | | 1 461,0 | 1 467,7 (+ 6,7) | 1 470,9 (+ 3,2) | 1 474,5 (+ 3,6) |
+
+Entre parenthèses : les milles de plus que le plan d'avant. Le premier plan de chaque ligne est le plan « même service ». Le dernier montre le plus d'espèces possible.
+
+### Pourquoi pas ce site ?
+
+Le graphe dit d'abord si une règle ferme le site pendant tout le voyage. Sinon, on impose le site ($v_i = 1$) et on cherche le voyage le plus court. La différence avec le plan « même service » est le coût du site. Elle est rangée dans le graphe : `(:Scenario)-[:REJECTS {surcout}]->(:Port)`.
+
+Ces coûts ne s'additionnent pas : chaque site est imposé seul, et tout le reste du voyage est refait autour de lui.
+
+### Deux méthodes, la même réponse
+
+**Avec un solveur.** HiGHS et le graphe espace-temps donnent le plan de chaque compromis.
+
+**Sans solveur, par programmation dynamique** (`explorer`, dans `modele/compromis.py`). On construit tous les voyages, demi-journée par demi-journée. Un état dit où est le navire ($j$), à quelle demi-journée ($k$) et quels lieux il a déjà vus ($V$). Deux débuts de voyage dans le même état ont le même avenir : on garde seulement le plus court.
+
+$$C(k, j, V) = \min_{i \in V \setminus \{j\}} \; C(k', i, V \setminus \{j\}) + d_{ij} \qquad \text{avec } k = k' + \delta_{ij}(k')$$
+
+L'état retient aussi les demi-journées occupées et le deuxième site d'une même demi-journée. À la fin, une seule lecture donne le meilleur voyage pour chaque nombre d'espèces, et le meilleur voyage qui passe par chaque site. Un solveur devrait recommencer pour chaque question.
+
+Pour aller vite, on abandonne un début de voyage quand il ne peut plus réussir :
+
+- il n'a plus le temps de faire toutes les sorties en zodiac et de rentrer ;
+- il a laissé trop de demi-journées vides ;
+- même au mieux, il finit plus long que le vrai voyage. Cette dernière coupe est levée quand une réponse peut se trouver au-delà.
+
+Il reste de 0,3 à 34 millions d'états par voyage, traités en 10 secondes au plus. Le programme s'arrête si les deux méthodes ne donnent pas les mêmes milles.
+
+### Ce qu'on remarque
+
+- **PLA25-26 n'a pas de compromis.** Son plan le plus court montre déjà les 16 espèces que les sites permis peuvent offrir.
+- **Le coût d'une espèce n'est pas régulier** : 3 à 11 milles le plus souvent, mais 32,1 milles pour le manchot Adélie dans PLA26-26. Dans le graphe, il se reproduit sur trois sites seulement, tous dans la zone « Lemaire et Penola ». Il faut descendre jusqu'à Port Charcot.
+- **Un site refusé est rarement loin.** Sur 83 refus chiffrés ou impossibles, 43 coûtent moins de 10 milles, dont 22 moins de 5.
+- **Neko Harbour**, absent de tous les plans « sites au choix », coûterait de 1,6 à 10,4 milles de plus. On peut donc le garder pour ses glaciers, presque sans allonger la route.
+- **Trois refus sont impossibles à lever** sans perdre une promesse : D'Hainaut Island (OTL26-26 et PLA26-26), et Hannah Point (PLA26-26), que la règle de saison ouvre seulement le dernier jour. Sans cette règle, Hannah Point coûterait 10,9 milles.
+
+## À vous de jouer
+
+Dans cet onglet, le visiteur compose son voyage, une escale par demi-journée. Pour chaque trajet, la requête `VERIFIER` demande au graphe la règle qui bloque l'arrivée et le temps de mer. La page applique ensuite les mêmes règles que `noyau.controler` : temps de trajet, sites voisins, arrivée et retour. Un voyage possible est comparé au vrai voyage et au plan « sites au choix ».
 
 ## Les hypothèses
 
@@ -159,6 +259,9 @@ Cela donne environ 29 kg de carburant par mille à 10 nœuds. C'est une estimati
 ## Les limites
 
 - Le modèle connaît tout à l'avance. Il ne voit ni la glace, ni la météo du jour. L'écart avec le vrai voyage est donc un gain possible, pas une erreur du capitaine.
+- Il suppose que chaque site est libre. En vrai, les navires de l'IAATO réservent leurs créneaux : le meilleur plan n'était peut-être plus disponible.
+- La durée d'une escale est la même pour tous les navires. Le Hondius a 170 passagers : il débarque en deux groupes, ce qui prend plus de temps.
+- Le vent fort est mesuré du 28 décembre au 12 janvier. Pour les voyages plus tardifs, c'est une approximation.
 - Le vrai voyage proposait aussi du camping, du kayak et de l'alpinisme, qui demandent des lieux précis.
 - Les espèces viennent des fiches officielles, pas de ce que les passagers ont vu.
 - Quand un site ferme, le solveur suppose que rien d'autre ne fermera ensuite. S'il se trompe, on recalcule.
@@ -168,10 +271,17 @@ Cela donne environ 29 kg de carburant par mille à 10 nœuds. C'est une estimati
 ## Les vérifications
 
 - `noyau.controler` refait les calculs de chaque plan sans le solveur : temps, doublons, sites voisins, retour à Ushuaia.
-- Le vrai voyage respecte toutes les contraintes du modèle : la comparaison est donc possible.
+- Le vrai voyage PLA25-26 respecte toutes les contraintes du modèle : la comparaison est donc possible. Pour les quatre autres, voir « Trois choix pour comparer honnêtement ».
 - Le résultat est solide : avec 50 % de marge au lieu de 10 %, ou à 8 nœuds au lieu de 10, le meilleur plan reste le même.
 - Site fermé : sur 100 cas tirés au hasard, HiGHS (graphe espace-temps) et OR-Tools (contraintes logiques) donnent la même suite. Quand il reste quatre demi-journées ou moins (51 cas), toutes les suites possibles ont aussi été essayées une par une, sans solveur : même résultat. Pour refaire ce contrôle : `python modele/suite.py --controle 100`, puis `npm run controle` dans `web/`.
-- Une seconde formulation, avec un graphe espace-temps, donne le même résultat pour « mêmes lieux, meilleur ordre ».
+- Cinq vrais voyages, `python modele/cinq_voyages.py --controle` (environ 10 min sur une machine lente) :
+  - PLA25-26 refait avec le graphe espace-temps et HiGHS : mêmes milles que CP-SAT, pour les deux calculs ;
+  - « mêmes lieux, meilleur ordre » refait sans solveur, par programmation dynamique : mêmes milles pour les cinq voyages ;
+  - Palaver Point compté comme une sortie en zodiac, car le journal n'est pas clair : les résultats ne changent pas.
+  - « sites au choix » sans la règle du continent, puis sans celle des demi-journées : ce que coûte chacune.
+- « Sites au choix » a aussi été résolu avec un troisième solveur, SCIP : mêmes milles pour les quatre voyages ajoutés.
+- Compromis et refus : `python modele/compromis.py` compare lui-même HiGHS et la programmation dynamique, qui retrouve aussi le plan « sites au choix » des cinq voyages. Pour HDS26-26, PLA26-26 et HDS27-26, les 52 refus ont en plus été recalculés un par un avec HiGHS : mêmes milles.
+- « À vous de jouer » : 3 000 voyages tirés au hasard ont été jugés par la page, puis par `noyau.controler`. Même verdict à chaque fois. Parmi les 886 voyages possibles et complets, aucun n'est plus court que le modèle.
 
 ## Référence
 

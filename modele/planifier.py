@@ -30,7 +30,7 @@ WITH s, p, b, c, substring($jour, 5) AS md
 RETURN p.id AS id, p.name AS nom, p.type AS type, p.latitude AS latitude, p.longitude AS longitude, p.part_vent_fort AS risque,
   CASE WHEN s.passagers_max > b.valeur THEN b.texte
        WHEN md >= c.debut OR md <= c.fin THEN c.texte END AS blocage,
-  EXISTS { (:HistoricSite)-[:LOCATED_AT]->(p) } AS monument,
+  EXISTS { (:HistoricSite)-[:LOCATED_AT]->(p) } AS monument, coalesce(p.continent, false) AS continent,
   COLLECT { MATCH (e:Species)-[v:LIVES_AT]->(p) WHERE v.presence <> 'possible' RETURN e.id ORDER BY e.id } AS especes
 ORDER BY id"""
 
@@ -40,16 +40,18 @@ WHERE l.activite IN ['débarquement', 'zodiac']
 RETURN toString(l.date) AS date, l.moment AS moment, l.activite AS activite, p.id AS lieu ORDER BY l.ordre"""
 
 
-def lire_graphe(q, jour):
-    navire = q("MATCH (s:Ship {id: $navire}) RETURN s {.*} AS s", navire=NAVIRE)[0]["s"]
+def lire_graphe(q, jour, id_navire=NAVIRE, route=ROUTE):
+    navire = q("MATCH (s:Ship {id: $navire}) RETURN s {.*} AS s", navire=id_navire)[0]["s"]
     limite = q("MATCH (g:Regulation {type: 'vitesse_max'}) RETURN min(g.valeur) AS v")[0]["v"]
-    vrai = [dict(r) for r in q(VRAI_VOYAGE, route=ROUTE)]
+    vrai = [dict(r) for r in q(VRAI_VOYAGE, route=route)]
     zodiac = {r["lieu"] for r in vrai if r["activite"] == "zodiac"}
     fiches = {}
-    for r in q(LIEUX, navire=NAVIRE, jour=jour):
+    for r in q(LIEUX, navire=id_navire, jour=jour):
         f = dict(r)
         f["especes"] = set(f["especes"])
         f["debarquement"] = f["id"] not in zodiac
+        for c in ("monument", "continent"):  # un monument se visite à terre, et on pose le pied sur le continent
+            f[c] = f[c] and f["debarquement"]
         fiches[f["id"]] = f
     milles = {a: {a: 0.0} for a in [PORT, *fiches]}
     for r in q("MATCH (a:Port)-[d:SEA_ROUTE]->(b:Port) RETURN a.id AS a, b.id AS b, d.milles AS m"):
@@ -57,12 +59,19 @@ def lire_graphe(q, jour):
     return navire, min(navire["vitesse_noeuds"], limite), vrai, fiches, milles
 
 
+def demi_journees(vrai):
+    """Les escales d'un vrai voyage, avec leur demi-journée (1 : premier matin), et la date du premier jour."""
+    premier = date.fromisoformat(vrai[0]["date"])
+    demi = {"matin": 1, "après-midi": 2}
+    return [(2 * (date.fromisoformat(r["date"]) - premier).days + demi[r["moment"]], r["lieu"]) for r in vrai], premier
+
+
 def bilan(plan, fiches, milles, nb, navire, vitesse):
-    """Les indicateurs d'un voyage."""
+    """Les indicateurs d'un voyage. Sans puissance publiée, le carburant reste inconnu (None), jamais 0."""
     noms = [a for _, a in plan]
     route = [PORT, *noms, PORT]
     total = sum(milles[a][b] for a, b in zip(route, route[1:]))
-    kg = 0
+    kg = None
     if navire.get("puissance_kw"):
         puissance = navire["puissance_kw"] * (vitesse / navire["vitesse_max_noeuds"]) ** 3
         kg = total * puissance * CONSO_SPECIFIQUE / vitesse
@@ -71,15 +80,38 @@ def bilan(plan, fiches, milles, nb, navire, vitesse):
         "milles": round(total, 1),
         "milles_zone": round(sum(milles[a][b] for a, b in zip(noms, noms[1:])), 1),
         "heures_de_mer": round(heures(total, vitesse), 1),
-        "carburant_t": round(kg / 1000, 1),
-        "co2_t": round(kg * CO2_PAR_KG / 1000, 1),
+        "carburant_t": kg and round(kg / 1000, 1),
+        "co2_t": kg and round(kg * CO2_PAR_KG / 1000, 1),
         "especes": len(especes),
         "debarquements": sum(fiches[a]["debarquement"] for a in noms),
         "sorties_zodiac": sum(not fiches[a]["debarquement"] for a in noms),
         "monuments": sum(fiches[a]["monument"] for a in noms),
+        "continent": sum(fiches[a]["continent"] for a in noms),
         "demi_journees_libres": nb - len({k for k, _ in plan}),
         "risque_vent": round(sum(fiches[a]["risque"] for a in noms), 2),
     }, especes
+
+
+def decrire(plan, fiches, milles, premier):
+    """Les escales d'un plan : date, moment, activité, et milles depuis l'escale d'avant."""
+    escales, avant = [], PORT
+    for k, a in plan:
+        escales.append({
+            "ordre": len(escales) + 1, "lieu": a, "nom": fiches[a]["nom"],
+            "date": str(premier + timedelta(days=(k - 1) // 2)), "moment": "matin" if k % 2 else "après-midi",
+            "activite": "débarquement" if fiches[a]["debarquement"] else "zodiac", "milles": milles[avant][a],
+        })
+        avant = a
+    return escales
+
+
+def ranger(q, route, s):
+    """Écrit un scénario dans le graphe, relié au vrai voyage qu'il remplace, à ses escales et à ses espèces."""
+    simples = {k: v for k, v in s.items() if k not in ("escales", "liste_especes", "nom") and v is not None}
+    q("MATCH (r:Route {id: $route}) CREATE (r)-[:HAS_SCENARIO]->(c:Scenario) SET c = $p, c.name = $nom", route=route, p=simples, nom=s["nom"])
+    q("""MATCH (c:Scenario {id: $id}) UNWIND $l AS e MATCH (p:Port {id: e.lieu})
+         CREATE (c)-[:VISITS {ordre: e.ordre, date: date(e.date), moment: e.moment, activite: e.activite, milles: e.milles}]->(p)""", id=s["id"], l=s["escales"])
+    q("MATCH (c:Scenario {id: $id}) UNWIND $l AS x MATCH (e:Species {id: x}) CREATE (c)-[:SHOWS]->(e)", id=s["id"], l=s["liste_especes"])
 
 
 def main():
@@ -91,9 +123,7 @@ def main():
     with pilote:
         navire, vitesse, vrai, hiver, milles = lire_graphe(q, "2025-12-31")
         ete = lire_graphe(q, "2026-01-20")[3]  # même voyage après la mi-janvier : les règles de saison changent
-        premier = date.fromisoformat(vrai[0]["date"])
-        demi = {"matin": 1, "après-midi": 2}
-        plan_reel = [(2 * (date.fromisoformat(r["date"]) - premier).days + demi[r["moment"]], r["lieu"]) for r in vrai]
+        plan_reel, premier = demi_journees(vrai)
         nb = plan_reel[-1][0]
         reference = (plan_reel[0][1], plan_reel[-1][1])
         reel, _ = bilan(plan_reel, hiver, milles, nb, navire, vitesse)
@@ -136,26 +166,16 @@ def main():
             if erreurs:
                 raise SystemExit(f"{nom} : " + " ; ".join(erreurs))
             ind, especes = bilan(plan, fiches, milles, nb, navire, vitesse)
-            escales, avant = [], PORT
-            for k, a in plan:
-                escales.append({
-                    "ordre": len(escales) + 1, "lieu": a, "nom": fiches[a]["nom"],
-                    "date": str(jour + timedelta(days=(k - 1) // 2)), "moment": "matin" if k % 2 else "après-midi",
-                    "activite": "débarquement" if fiches[a]["debarquement"] else "zodiac", "milles": milles[avant][a],
-                })
-                avant = a
-            sortie.append({"id": cle, "ordre": n, "nom": nom, "optimum_prouve": prouve, **ind, "escales": escales, "liste_especes": especes})
+            sortie.append({"id": cle, "calcul": cle, "ordre": n, "nom": nom, "optimum_prouve": prouve, **ind, "escales": decrire(plan, fiches, milles, jour), "liste_especes": especes})
             preuve = "-" if prouve is None else f"prouvé, {duree:.0f} s" if prouve else f"non prouvé (borne {borne:.0f})"
             print(f"{nom:<41}{ind['milles']:>8.1f}{ind['milles'] - reel['milles']:>+8.1f}{ind['carburant_t']:>9.1f}{ind['especes']:>6}{ind['debarquements']:>9}{ind['monuments']:>8}{ind['risque_vent']:>7.2f}  {preuve}")
 
-        # Résultats dans le graphe : chaque scénario est relié à ses escales et à ses espèces.
-        q("MATCH (c:Scenario) DETACH DELETE c")
+        # Résultats dans le graphe : chaque scénario est relié à son vrai voyage, à ses escales et à ses espèces.
+        # Le lien direct avec le navire distingue ces six scénarios de ceux de cinq_voyages.py.
+        q("MATCH (:Ship)-[:HAS_SCENARIO]->(c:Scenario) DETACH DELETE c")
         for s in sortie:
-            simples = {k: v for k, v in s.items() if k not in ("escales", "liste_especes", "nom") and v is not None}
-            q("""MATCH (n:Ship {id: $navire}) CREATE (n)-[:HAS_SCENARIO]->(c:Scenario) SET c = $p, c.name = $nom""", navire=NAVIRE, p=simples, nom=s["nom"])
-            q("""MATCH (c:Scenario {id: $id}) UNWIND $l AS e MATCH (p:Port {id: e.lieu})
-                 CREATE (c)-[:VISITS {ordre: e.ordre, date: date(e.date), moment: e.moment, activite: e.activite, milles: e.milles}]->(p)""", id=s["id"], l=s["escales"])
-            q("MATCH (c:Scenario {id: $id}) UNWIND $l AS x MATCH (e:Species {id: x}) CREATE (c)-[:SHOWS]->(e)", id=s["id"], l=s["liste_especes"])
+            ranger(q, ROUTE, s)
+            q("MATCH (n:Ship {id: $navire}), (c:Scenario {id: $id}) CREATE (n)-[:HAS_SCENARIO]->(c)", navire=NAVIRE, id=s["id"])
 
     meilleur = next(s for s in sortie if s["id"] == "choix")
     print("\nLe plan « même service, sites au choix »")

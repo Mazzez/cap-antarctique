@@ -23,7 +23,7 @@ from noyau import PORT, PROCHE, decalage, fin, heures, optimiser  # noqa: E402
 from planifier import lire_graphe  # noqa: E402
 
 ESCALES = """
-MATCH (c:Scenario)-[v:VISITS]->(p:Port)
+MATCH (:Ship)-[:HAS_SCENARIO]->(c:Scenario)-[v:VISITS]->(p:Port)
 RETURN c.id AS voyage, toString(v.date) AS date, v.moment AS moment, p.id AS lieu ORDER BY c.ordre, v.ordre"""
 
 ROUTES = """

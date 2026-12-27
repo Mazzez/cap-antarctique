@@ -41,7 +41,8 @@ def optimiser(lieux, milles, nb, reference, vitesse, demandes, temps_max=120, de
     milles     milles[a][b], distance en mer entre deux lieux
     nb         nombre de demi-journées dans la zone
     reference  (première, dernière) escale du vrai voyage : elles fixent l'arrivée et le retour
-    demandes   {debarquements, especes, monuments, imposes} et, si besoin, escales (débarquements et sorties)
+    demandes   {debarquements, especes, monuments, imposes} et, si besoin, escales (débarquements et sorties),
+               continent (débarquements sur le continent) et demi_journees (combien il faut en occuper)
     depart     None pour un voyage entier. Pour recalculer une suite (voir suite.py) : (demi-journée, lieu)
                de la dernière escale faite. Les demandes deviennent souples : si tout garder est
                impossible, le plan perd le moins de choses possible.
@@ -133,6 +134,10 @@ def optimiser(lieux, milles, nb, reference, vitesse, demandes, temps_max=120, de
     demander(sum(y[i] for i, l in enumerate(lieux) if l["debarquement"]), demandes["debarquements"])
     if "escales" in demandes:
         demander(sum(y), demandes["escales"])
+    if "continent" in demandes:
+        demander(sum(y[i] for i, l in enumerate(lieux) if l["continent"]), demandes["continent"])
+    if "demi_journees" in demandes:  # deux sites voisins n'occupent qu'une demi-journée
+        demander(sum(y) - sum(ensemble), demandes["demi_journees"])
     for i, a in enumerate(ids):
         if a in demandes["imposes"]:
             demander(y[i], 1)
@@ -172,8 +177,12 @@ def _lire(solveur, ids, y, t, ensemble):
     return [(k, a) for k, _, a in sorted(choisis)]
 
 
-def controler(plan, fiches, milles, nb, reference, vitesse):
-    """Refait les calculs sans le solveur. Renvoie la liste des problèmes trouvés (vide si tout va bien)."""
+def controler(plan, fiches, milles, nb, reference, vitesse, permis=None):
+    """Refait les calculs sans le solveur. Renvoie la liste des problèmes trouvés (vide si tout va bien).
+
+    permis : les trajets que le vrai navire a faits malgré la règle de temps (voir cinq_voyages.py).
+    """
+    permis = permis or {}
     problemes = []
     noms = [a for _, a in plan]
     if len(set(noms)) != len(noms):
@@ -183,7 +192,7 @@ def controler(plan, fiches, milles, nb, reference, vitesse):
         if k1 == k2:
             if d > PROCHE or not (fiches[a]["debarquement"] and fiches[b]["debarquement"]):
                 problemes.append(f"{a} et {b} ne tiennent pas dans la même demi-journée")
-        elif heures(d, vitesse) > debut(k2) - fin(k1):
+        elif heures(d, vitesse) > debut(k2) - fin(k1) and k2 - k1 < permis.get((a, b, k1 % 2), nb):
             problemes.append(f"pas assez de temps entre {a} et {b}")
     if any(sum(k == q for k, _ in plan) > 2 for q in range(1, nb + 1)):
         problemes.append("plus de deux sites dans la même demi-journée")

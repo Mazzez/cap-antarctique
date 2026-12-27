@@ -1,2 +1,6 @@
 id,name,navire_id,debut,fin,distance_journal_milles,source
 PLA25-26,Antarctica Basecamp,plancius,2025-12-28,2026-01-09,1656,https://oceanwide-expeditions.com/trip-log/pla25-26-trip-log-antarctica-basecamp
+OTL26-26,Antarctica Basecamp,ortelius,2025-12-29,2026-01-10,1723,https://oceanwide-expeditions.com/trip-log/otl26-26-trip-log-antarctica-basecamp-free-camping-kayaking-snowshoe-hiking-mountaineering-photo-workshop
+HDS26-26,Antarctica Discovery and Learning,hondius,2026-01-08,2026-01-18,,https://oceanwide-expeditions.com/trip-log/hds26-26-trip-log-antarctica-discovery-and-learning-voyage
+PLA26-26,Antarctica Discovery and Learning,plancius,2026-01-09,2026-01-19,1591,https://oceanwide-expeditions.com/trip-log/pla26-26-trip-log-antarctica-discovery-and-learning-voyage
+HDS27-26,Antarctica Discovery and Learning,hondius,2026-01-18,2026-01-28,,https://oceanwide-expeditions.com/trip-log/hds27-26-trip-log-antarctica-discovery-and-learning-voyage

@@ -41,7 +41,7 @@ CHARGEMENT = [
     ("sites.csv", """
         UNWIND $l AS r
         MERGE (n:Port {id: r.id})
-        SET n += r {.name, .type, .latitude, .longitude, .no_fiche, .revision, .source},
+        SET n += r {.name, .type, .latitude, .longitude, .no_fiche, .revision, .source}, n.continent = r.continent = 1,
             n.position = point({latitude: r.latitude, longitude: r.longitude})
         FOREACH (_ IN CASE WHEN r.type = 'site' THEN [1] ELSE [] END | SET n:LandingSite)
         WITH n, r MATCH (z:WeatherZone {id: r.zone_id})

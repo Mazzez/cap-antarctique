@@ -6,7 +6,7 @@
 CALL db.schema.visualization();
 
 // Vue 1. Le voyage réel du Plancius (28 décembre 2025 - 9 janvier 2026)
-MATCH vue = (:Ship {id: 'plancius'})-[:SAILS]->(:Route)-[:HAS_LEG]->(:Leg)-[:ARRIVES_AT]->(:Port)
+MATCH vue = (:Ship {id: 'plancius'})-[:SAILS]->(:Route {id: 'PLA25-26'})-[:HAS_LEG]->(:Leg)-[:ARRIVES_AT]->(:Port)
 RETURN vue;
 
 // Vue 2. Hannah Point : toutes ses espèces et toutes ses règles
